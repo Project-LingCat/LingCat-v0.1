@@ -1,5 +1,6 @@
 import { AvailableChatSettings, Code, IChat, IChatAdmin, IChatSettings, IMessageEntity, IUser, LingCatProto, Methods, Package } from "lingcat-protocol"
 import type { ISendPackageFunction } from "./ISendPackageFunction.ts"
+import type ConnectionRegistry from "./ConnectionRegistry.ts"
 import TokenManager from "./TokenManager.ts"
 import UserChatLinker from "../data/UserChatLinker.ts"
 import sendError from "./sendError.ts"
@@ -80,7 +81,7 @@ function requestKeyFor(user_id: string, request_id: Uint8Array) {
 
 
 export default class ChatApi {
-    static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, clients_emiter: { [k: string]: { [k: string]: (mPackage: Package) => void } } = {}) {
+    static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, connections: ConnectionRegistry) {
         switch (mPackage.method_id) {
             /**
              * ===============================
@@ -115,7 +116,7 @@ export default class ChatApi {
                 // 重试同一个请求时只返回原消息，不再广播一次
                 if (result.created) {
                     const members = await UserChatLinker.queryUsersOfChat(data.chatId)
-                    members.forEach((v) => broadcastToUserClients(clients_emiter, v, (func) => {
+                    members.forEach((v) => broadcastToUserClients(connections, v, (func) => {
                         func(Package.encode({
                             method_id: Methods.Receive_Chat_Message_Event,
                             flags: 0,
@@ -339,7 +340,7 @@ export default class ChatApi {
                 await UserChatLinker.setUserChatFavourited(user_id, data.chatId, data.favourited)
 
                 // 收藏状态变化后刷新该用户的所有客户端，让「全部 / 收藏」列表即时同步。
-                broadcastToUserClients(clients_emiter, user_id, (func) => func(Package.encode({
+                broadcastToUserClients(connections, user_id, (func) => func(Package.encode({
                     method_id: Methods.Update_My_Chats_Event,
                     flags: 0,
                     data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
@@ -461,7 +462,7 @@ export default class ChatApi {
                     time,
                 })
 
-                broadcastToUserClients(clients_emiter, creator_id, (func) => func(Package.encode({
+                broadcastToUserClients(connections, creator_id, (func) => func(Package.encode({
                     method_id: Methods.Update_My_Chats_Event,
                     flags: 0,
                     data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
@@ -513,7 +514,7 @@ export default class ChatApi {
                     time,
                 })
 
-                    ; (await UserChatLinker.queryUsersOfChat(data.chatId)).forEach((v) => broadcastToUserClients(clients_emiter, v, (func) => {
+                    ; (await UserChatLinker.queryUsersOfChat(data.chatId)).forEach((v) => broadcastToUserClients(connections, v, (func) => {
                         func(Package.encode({
                             method_id: Methods.Receive_Chat_Message_Event,
                             flags: 0,
@@ -866,7 +867,7 @@ export default class ChatApi {
             
                 const editedAt = Date.now()
                 ;(await UserChatLinker.queryUsersOfChat(data.chatId)).forEach((v) =>
-                    broadcastToUserClients(clients_emiter, v, (func) => {
+                    broadcastToUserClients(connections, v, (func) => {
                         func(Package.encode({
                             method_id: Methods.Message_Edited_Event,
                             flags: 0,

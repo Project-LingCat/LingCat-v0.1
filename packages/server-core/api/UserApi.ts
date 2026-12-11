@@ -1,5 +1,6 @@
 import { Code, LingCatProto, Methods, Package } from 'lingcat-protocol'
 import type { ISendPackageFunction } from './ISendPackageFunction.ts'
+import type ConnectionRegistry from './ConnectionRegistry.ts'
 import UserDataBase from '../data/UserDataBase.ts'
 import TokenManager from './TokenManager.ts'
 import FileManager from '../data/FileManager.ts'
@@ -10,7 +11,7 @@ import UserRemarkDataBase from '../data/UserRemarkDataBase.ts'
 import { broadcastToUserClients } from './broadcaster.ts'
 
 export default class UserApi {
-    static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, clients_emiter: { [k: string]: { [k: string]: (mPackage: Package) => void } } = {}) {
+    static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, connections: ConnectionRegistry) {
         switch (mPackage.method_id) {
             /**
              * ===============================
@@ -241,7 +242,7 @@ export default class UserApi {
                 await UserRemarkDataBase.set(user_id, data.targetUserId, data.remark)
 
                 // 广播给自己的所有设备 (多设备同步)
-                broadcastToUserClients(clients_emiter, user_id, (emit) => emit(Package.encode({
+                broadcastToUserClients(connections, user_id, (emit) => emit(Package.encode({
                     method_id: Methods.User_Remarks_Changed_Event,
                     flags: 0,
                     data: LingCatProto.methods.User_Remarks_Changed_Event.encode({}).finish(),
@@ -298,8 +299,7 @@ export default class UserApi {
                 const ids = Array.from(new Set(data.userIds ?? [])).slice(0, 500)
                 const statuses = ids.map((id) => ({
                     userId: id,
-                    // clients_emiter[user_id] 存在且至少有一个已授权会话即在线
-                    online: !!clients_emiter[id] && Object.keys(clients_emiter[id]).length > 0,
+                    online: connections.isOnline(id),
                 }))
 
                 sendPackage(Package.encode({

@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import { AccessToken, RoomConfiguration, RoomServiceClient } from 'livekit-server-sdk'
 import { Code, LingCatProto, Methods, Package, type IChatSettings } from 'lingcat-protocol'
 import type { ISendPackageFunction } from './ISendPackageFunction.ts'
+import type ConnectionRegistry from './ConnectionRegistry.ts'
 import TokenManager from './TokenManager.ts'
 import UserChatLinker from '../data/UserChatLinker.ts'
 import ChatDataBase from '../data/ChatDataBase.ts'
@@ -20,8 +21,6 @@ export interface IMeeting {
     title?: string
     created_at: number
 }
-
-type ClientsEmiter = { [k: string]: { [k: string]: (mPackage: Package) => void } }
 
 // 无活跃参与者后的空闲超时 (活跃房间由 poller 每 5s 续期)
 const MEETING_IDLE_TIMEOUT_MS = 1000 * 60 * 30
@@ -84,19 +83,19 @@ class MeetingStore {
 
 const store = new MeetingStore()
 
-function broadcastToUserClients(clients_emiter: ClientsEmiter, user_id: string, func: (emit: (mPackage: Package) => void) => void) {
-    Object.values(clients_emiter[user_id] || []).forEach(func)
+function broadcastToUserClients(connections: ConnectionRegistry, user_id: string, func: (emit: (mPackage: Package) => void) => void) {
+    connections.sendToUser(user_id, func)
 }
 
-async function broadcastToChatMembers(clients_emiter: ClientsEmiter, chat_id: string, build: () => Package) {
+async function broadcastToChatMembers(connections: ConnectionRegistry, chat_id: string, build: () => Package) {
     const members = await UserChatLinker.queryUsersOfChat(chat_id)
-    members.forEach((user_id) => broadcastToUserClients(clients_emiter, user_id, (emit) => emit(build())))
+    members.forEach((user_id) => broadcastToUserClients(connections, user_id, (emit) => emit(build())))
 }
 
 /**
  * 以系统消息的形式向对话成员广播 (持久化到聊天记录, 离线成员回来也能看到)
  */
-async function broadcastSystemMessage(clients_emiter: ClientsEmiter, chat_id: string, text: string) {
+async function broadcastSystemMessage(connections: ConnectionRegistry, chat_id: string, text: string) {
     const time = Date.now()
     const msg_id = await MessageDataBase.addMessage({
         text,
@@ -106,7 +105,7 @@ async function broadcastSystemMessage(clients_emiter: ClientsEmiter, chat_id: st
     })
 
     const members = await UserChatLinker.queryUsersOfChat(chat_id)
-    members.forEach((user_id) => broadcastToUserClients(clients_emiter, user_id, (emit) => {
+    members.forEach((user_id) => broadcastToUserClients(connections, user_id, (emit) => {
         emit(Package.encode({
             method_id: Methods.Receive_Chat_Message_Event,
             flags: 0,
@@ -162,7 +161,7 @@ async function countRoomParticipants(room: string): Promise<number | undefined> 
 }
 
 export default class MeetingApi {
-    static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, clients_emiter: ClientsEmiter = {}) {
+    static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, connections: ConnectionRegistry) {
         switch (mPackage.method_id) {
             /**
              * ===============================
@@ -184,10 +183,10 @@ export default class MeetingApi {
                 // 仅"新会议"时写入系统消息, 避免重复点击刷屏
                 if (!existing) {
                     const starter = await UserDataBase.queryUserById(user_id)
-                    await broadcastSystemMessage(clients_emiter, data.chatId, `${starter?.nickname || '有人'} 发起了会议`)
+                    await broadcastSystemMessage(connections, data.chatId, `${starter?.nickname || '有人'} 发起了会议`)
                 }
 
-                await broadcastToChatMembers(clients_emiter, data.chatId, () => Package.encode({
+                await broadcastToChatMembers(connections, data.chatId, () => Package.encode({
                     method_id: Methods.Meeting_Started_Event,
                     flags: 0,
                     data: LingCatProto.methods.Meeting_Started_Event.encode({
@@ -305,7 +304,7 @@ export default class MeetingApi {
 
                 await store.remove(meeting.id)
 
-                await broadcastSystemMessage(clients_emiter, data.chatId, '会议已结束')
+                await broadcastSystemMessage(connections, data.chatId, '会议已结束')
 
                 // 尝试直接解散 LiveKit 房间 (失败不影响协议响应)
                 try {
@@ -315,7 +314,7 @@ export default class MeetingApi {
                     console.log('[Meeting] 解散 LiveKit 房间失败 (可能已自行关闭):', e)
                 }
 
-                await broadcastToChatMembers(clients_emiter, data.chatId, () => Package.encode({
+                await broadcastToChatMembers(connections, data.chatId, () => Package.encode({
                     method_id: Methods.Meeting_Ended_Event,
                     flags: 0,
                     data: LingCatProto.methods.Meeting_Ended_Event.encode({
@@ -350,7 +349,7 @@ export default class MeetingApi {
                 await store.updateTitle(meeting.id, title)
                 await store.touch(meeting.id)
 
-                await broadcastToChatMembers(clients_emiter, data.chatId, () => Package.encode({
+                await broadcastToChatMembers(connections, data.chatId, () => Package.encode({
                     method_id: Methods.Meeting_Title_Changed_Event,
                     flags: 0,
                     data: LingCatProto.methods.Meeting_Title_Changed_Event.encode({
@@ -506,10 +505,10 @@ class MeetingParticipantPoller {
 
     private timer?: ReturnType<typeof setInterval>
 
-    start(clients_emiter: ClientsEmiter) {
+    start(connections: ConnectionRegistry) {
         if (this.timer) return
         this.timer = setInterval(() => {
-            this.tick(clients_emiter).catch(e => console.warn('[Poller] tick failed', e))
+            this.tick(connections).catch(e => console.warn('[Poller] tick failed', e))
         }, POLL_INTERVAL_MS)
     }
 
@@ -520,7 +519,7 @@ class MeetingParticipantPoller {
         }
     }
 
-    private async tick(clients_emiter: ClientsEmiter) {
+    private async tick(connections: ConnectionRegistry) {
         if (!config.livekit_enabled) return
         const meetings = await MeetingDataBase.getAll()
         if (meetings.length === 0) {
@@ -584,7 +583,7 @@ class MeetingParticipantPoller {
                         identities,
                         at: now,
                     })
-                    await this.broadcast(clients_emiter, meeting, data)
+                    await this.broadcast(connections, meeting, data)
                 } else {
                     prev.at = now  // 刷新时间戳
                 }
@@ -611,11 +610,11 @@ class MeetingParticipantPoller {
     }
 
     private async broadcast(
-        clients_emiter: ClientsEmiter,
+        connections: ConnectionRegistry,
         meeting: { id: string, chat_id: string, room: string },
         participants: Array<{ identity: string, userId?: string, nickname?: string, remark?: string, avatarFileHash?: string }>,
     ) {
-        await broadcastToChatMembers(clients_emiter, meeting.chat_id, () => Package.encode({
+        await broadcastToChatMembers(connections, meeting.chat_id, () => Package.encode({
             method_id: Methods.Meeting_Participants_Changed_Event,
             flags: 0,
             data: LingCatProto.methods.Meeting_Participants_Changed_Event.encode({

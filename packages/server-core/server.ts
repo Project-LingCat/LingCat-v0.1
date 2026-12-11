@@ -28,6 +28,8 @@ import E2EApi from './api/E2EApi.ts'
 import StickerApi from './api/StickerApi.ts'
 import UploadSessionManager from './data/UploadSessionManager.ts'
 import MessageDataBase from './data/MessageDataBase.ts'
+import ConnectionRegistry from './api/ConnectionRegistry.ts'
+import MethodRegistry from './api/MethodRegistry.ts'
 
 export default function createLingCatServer(base_data_path: string) {
     if (!fileExists(`${base_data_path}/key/`)) {
@@ -359,7 +361,16 @@ export default function createLingCatServer(base_data_path: string) {
 
     console.log('[Server]', '服务端公钥 Hex:', publicKeyHex)
 
-    const clients_emiter: { [k: string]: { [k: string]: (mPackage: Package) => void } } = {}
+    const connections = new ConnectionRegistry()
+    const methods = new MethodRegistry()
+        .register(({ sendPackage, mPackage }) => ServerApi.onCall(sendPackage, mPackage))
+        .register(({ sendPackage, mPackage, connections }) => UserApi.onCall(sendPackage, mPackage, connections))
+        .register(({ sendPackage, mPackage, connections }) => ChatApi.onCall(sendPackage, mPackage, connections))
+        .register(({ sendPackage, mPackage, connections }) => MeetingApi.onCall(sendPackage, mPackage, connections))
+        .register(({ sendPackage, mPackage }) => OAuthApi.onCall(sendPackage, mPackage))
+        .register(({ sendPackage, mPackage }) => FileApi.onCall(sendPackage, mPackage))
+        .register(({ sendPackage, mPackage }) => E2EApi.onCall(sendPackage, mPackage))
+        .register(({ sendPackage, mPackage }) => StickerApi.onCall(sendPackage, mPackage))
 
     wsServer.on('connection', async (client, req) => {
         const keyPair = SecureKey.All_generateExchangeKeyPair()
@@ -397,8 +408,8 @@ export default function createLingCatServer(base_data_path: string) {
             if (keyRecv) {
                 new Uint8Array(keyRecv).fill(0)
             }
-            if (user_id_after_authorzied && session_id && clients_emiter[user_id_after_authorzied]) {
-                delete clients_emiter[user_id_after_authorzied][session_id]
+            if (user_id_after_authorzied && session_id) {
+                connections.unregister(user_id_after_authorzied, session_id)
             }
         })
 
@@ -468,9 +479,7 @@ export default function createLingCatServer(base_data_path: string) {
                                 return sendError(sendPackage, mPackage.method_id, 'Session id should be provided')
                             session_id = data.sessionId
 
-                            if (clients_emiter[user_id_after_authorzied] == null)
-                                clients_emiter[user_id_after_authorzied] = {}
-                            clients_emiter[user_id_after_authorzied][session_id] = sendPackage
+                            connections.register(user_id_after_authorzied, session_id, sendPackage)
 
                             sendPackage(Package.encode({
                                 method_id: Methods.Authorize_Response,
@@ -482,17 +491,14 @@ export default function createLingCatServer(base_data_path: string) {
                         }
                     }
 
-                    // 若没有一个命中, 则报 Not_Found 错误
-                    if (!(
-                        await ServerApi.onCall(sendPackage, mPackage) ||
-                        await UserApi.onCall(sendPackage, mPackage, clients_emiter) ||
-                        await ChatApi.onCall(sendPackage, mPackage, clients_emiter) ||
-                        await MeetingApi.onCall(sendPackage, mPackage, clients_emiter) ||
-                        await OAuthApi.onCall(sendPackage, mPackage) ||
-                        await FileApi.onCall(sendPackage, mPackage) || 
-                        await E2EApi.onCall(sendPackage, mPackage) ||
-                        await StickerApi.onCall(sendPackage, mPackage)
-                    )) {
+                    // 若没有一个模块处理, 则报 Not_Found 错误
+                    if (!await methods.dispatch({
+                        sendPackage,
+                        mPackage,
+                        connections,
+                        userId: user_id_after_authorzied,
+                        sessionId: session_id,
+                    })) {
                         console.log('[Server] Method not found:', mPackage.method_id)
                         sendError(sendPackage, mPackage.method_id, 'Method not found', Code.Not_Found)
                     }
@@ -509,7 +515,7 @@ export default function createLingCatServer(base_data_path: string) {
         })
     })
 
-    meetingParticipantPoller.start(clients_emiter)
+    meetingParticipantPoller.start(connections)
     UploadSessionManager.start()
 
     async function close() {
@@ -521,6 +527,7 @@ export default function createLingCatServer(base_data_path: string) {
         })
         await new Promise<void>((resolve) => wsServer.close(() => resolve()))
         await new Promise<void>((resolve) => httpServer.close(() => resolve()))
+        connections.clear()
         await MessageDataBase.close()
     }
 

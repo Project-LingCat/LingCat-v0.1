@@ -1,5 +1,6 @@
-import { Package } from "lingcat-protocol";
+import type { Package } from "lingcat-protocol";
+import type ConnectionRegistry from './ConnectionRegistry.ts'
 
-export function broadcastToUserClients(clients_emiter: { [k: string]: { [k: string]: (mPackage: Package) => void } }, user_id: string, func: (func: (mPackage: Package) => void) => void) {
-    Object.values(clients_emiter[user_id] || []).forEach(func)
+export function broadcastToUserClients(connections: ConnectionRegistry, user_id: string, func: (func: (mPackage: Package) => void) => void) {
+    connections.sendToUser(user_id, func)
 }
