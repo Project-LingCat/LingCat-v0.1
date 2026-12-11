@@ -48,9 +48,9 @@ npm run server
 默认仍使用 SQLite。自研消息引擎支持嵌入式和独立 HTTP RPC 两种运行方式，负责消息历史、编辑和会话最新消息；用户、会话成员和文件元数据仍在 SQLite。请在**新的测试实例**中启用：已有 SQLite 消息的实例会拒绝切换，目前没有历史迁移工具。
 
 - **嵌入式**：在 `lingcat_data/config.json` 中添加 `"message_storage": { "mode": "embedded" }`，然后正常启动服务端。日志写入 `lingcat_data/message_storage/`。
-- **独立 RPC**：为两个进程配置同一个随机 `LINGCAT_STORAGE_TOKEN`（至少 32 个可见 ASCII 字符）。在仓库根目录运行 `npm run storage-server`，或进入 `storage_server/` 运行 `npm start`。再在灵猫的 `lingcat_data/config.json` 中添加 `"message_storage": { "mode": "remote", "url": "http://127.0.0.1:3602" }` 并运行 `npm run server`。
+- **独立 RPC**：为两个进程配置同一个随机 `LINGCAT_STORAGE_TOKEN`（至少 32 个可见 ASCII 字符）。在仓库根目录运行 `npm run storage-server`，或进入 `apps/storage-server/` 运行 `npm start`。再在灵猫的 `lingcat_data/config.json` 中添加 `"message_storage": { "mode": "remote", "url": "http://127.0.0.1:3602" }` 并运行 `npm run server`。
 
-存储服务端由 [`storage_server/config.ts`](storage_server/config.ts) 读取 `lingcat_storage/config.json`，可配置自己的监听地址和数据目录：
+存储服务端由 [`apps/storage-server/config.ts`](apps/storage-server/config.ts) 读取 `lingcat_storage/config.json`，可配置自己的监听地址和数据目录：
 
 ```json
 {
@@ -211,17 +211,28 @@ http {
 
 ```
 LingCat/
-├── android/         Android 客户端
-├── web_client/       Web 端 (React + Vite)
-├── client_protocol/ 客户端协议实现
-├── protocol/        协议定义 (Protobuf + TypeScript)
-├── main_server/      主服务入口：监听和进程生命周期
-├── main_server_core/ 主服务实现：HTTP、WS 和现有业务代码
-├── storage_server/   独立存储服务入口、配置和 HTTP RPC 接入
-├── storage_engine/   可嵌入的消息日志引擎
-├── server_storage_api/ 存储接口、数据类型和 HTTP RPC 客户端
-├── shared/          共享工具
-└── lingcat_data/    数据 (数据库 / 密钥 / 上传文件)
+├── apps/
+│   ├── main-server/             主服务入口：监听和进程生命周期
+│   ├── storage-server/          独立存储服务入口、配置和 HTTP RPC 接入
+│   ├── web-client/              Web 端 (React + Vite)
+│   ├── android/                 Android 客户端
+│   ├── desktop-electron/        Electron 桌面端
+│   └── desktop-native/          .NET 原生桌面端
+├── packages/
+│   ├── server-core/             主服务实现：HTTP、WS 和现有业务代码
+│   ├── storage-engine/          可嵌入的消息日志引擎
+│   ├── storage-api/             存储接口、数据类型和 HTTP RPC 客户端
+│   ├── protocol/                协议定义 (Protobuf + TypeScript)
+│   ├── client-protocol/         客户端协议实现
+│   ├── client-protocol-csharp/  C# 客户端协议
+│   └── shared/                  共享工具
+├── vendor/
+│   ├── mdui-patched/            魔改 MDUI
+│   ├── mewui-material/          MewUI Material 组件
+│   └── livekit-mewui/           LiveKit MewUI 绑定
+├── assets/                      图标和设计资源
+├── test/                        集成与存储测试
+└── lingcat_data/                运行时数据 (数据库 / 密钥 / 上传文件)
 ```
 
 

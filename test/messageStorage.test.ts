@@ -9,8 +9,8 @@ import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
 import { JournalMessageStore } from 'lingcat-storage-engine'
 import { HttpMessageStore, MESSAGE_RPC_PREFIX as prefix } from 'lingcat-server-storage-api'
-import { createMessageRpcApp } from '../storage_server/messageRpc.ts'
-import { loadStorageConfig } from '../storage_server/config.ts'
+import { createMessageRpcApp } from '../apps/storage-server/messageRpc.ts'
+import { loadStorageConfig } from '../apps/storage-server/config.ts'
 
 const token = 'test-only-storage-token-at-least-32-chars'
 const message = { chat_id: 'chat', text: 'hello', time: 1_700_000_000_000 }
@@ -117,7 +117,7 @@ for (const mode of ['embedded', 'remote'] as const) test(`${mode}: SQLite chat l
         url = await listen(t, createServer(createMessageRpcApp(engine, token)))
     }
     await writeFile(join(dir, 'lingcat_data', 'config.json'), JSON.stringify({ message_storage: { mode, url } }))
-    const modules = new URL('../main_server_core/data/', import.meta.url)
+    const modules = new URL('../packages/server-core/data/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
         const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', modules))});

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import LingCatClient from '../client_protocol/LingCatClient.ts'
+import LingCatClient from '../packages/client-protocol/LingCatClient.ts'
 import { LingCatProto, Methods, Package, SecureKey } from 'lingcat-protocol'
 
 class Socket extends EventTarget {
