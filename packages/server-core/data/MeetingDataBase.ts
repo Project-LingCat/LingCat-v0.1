@@ -10,21 +10,7 @@ export interface IMeetingRecord {
     last_active_at?: number | null
 }
 
-const tableName = 'Meetings';
-(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.string('id').primary()
-    table.string('chat_id').notNullable().index('idx_meetings_chat')
-    table.string('room').notNullable()
-    table.string('starter_user_id').notNullable()
-    table.string('title')
-    table.integer('created_at').notNullable()
-    table.integer('last_active_at')
-})
-if (!(await db.schema.hasColumn(tableName, 'last_active_at'))) {
-    await db.schema.alterTable(tableName, (table) => {
-        table.integer('last_active_at')
-    })
-}
+const tableName = 'Meetings'
 
 export default class MeetingDataBase {
     static async create(m: IMeetingRecord) {

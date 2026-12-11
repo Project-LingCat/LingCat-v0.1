@@ -8,16 +8,7 @@ export interface IOAuthIdentity {
     created_at: number
 }
 
-const tableName = 'OAuthIdentities';
-(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.increments('key_id').primary()
-    table.string('provider').notNullable()
-    table.string('subject').notNullable()
-    table.string('user_id').notNullable()
-    table.integer('created_at').notNullable()
-    table.unique(['provider', 'subject'], 'idx_unique_provider_subject')
-    table.index('user_id', 'idx_oauth_user_id')
-})
+const tableName = 'OAuthIdentities'
 
 export default class OAuthIdentity {
     static async getUserIdBySubject(provider: string, subject: string) {

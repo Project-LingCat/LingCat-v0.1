@@ -7,13 +7,6 @@ export interface IServerUserRemark {
 }
 
 const tableName = 'UserRemarks'
-;(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.string('user_id').notNullable()
-    table.string('target_user_id').notNullable()
-    table.string('remark').notNullable()
-    table.primary(['user_id', 'target_user_id'])
-    table.index('user_id', 'idx_user_remarks_user_id')
-})
 
 export default class UserRemarkDataBase {
     /** 设置备注（空字符串 = 删除） */

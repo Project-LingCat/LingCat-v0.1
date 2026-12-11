@@ -21,6 +21,7 @@ export function createMessageRpcApp(store: MessageStore, token: string) {
         let result: unknown
         switch (req.params.operation) {
             case 'append': result = await store.append(body.requestId, body.message); break
+            case 'append-result': result = await store.appendResult(body.requestId, body.message); break
             case 'list':
                 check(body.page && typeof body.page === 'object' && !Array.isArray(body.page), 'Invalid message page')
                 result = await store.list(body.chatId, body.page)

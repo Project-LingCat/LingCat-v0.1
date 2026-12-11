@@ -5,7 +5,8 @@
     "exports": {
         ".": "./server.ts",
         "./config": "./config.ts",
-        "./database": "./data/db.ts"
+        "./database": "./data/db.ts",
+        "./migrate": "./data/migrate.ts"
     },
     "dependencies": {
         "busboy": "^1.6.0",

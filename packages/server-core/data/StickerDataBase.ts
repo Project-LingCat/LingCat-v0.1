@@ -5,36 +5,6 @@ const packsTable = 'StickerPacks'
 const stickersTable = 'Stickers'
 const linksTable = 'UserStickerPacks'
 
-;(!await db.schema.hasTable(packsTable)) && await db.schema.createTable(packsTable, (table) => {
-    table.string('id').primary()
-    table.string('title').notNullable()
-    table.string('author_user_id').notNullable()
-    table.string('cover_file_hash')
-    table.integer('created_at').notNullable()
-    table.integer('updated_at').notNullable()
-
-    table.index('author_user_id', 'idx_sticker_pack_author')
-})
-
-;(!await db.schema.hasTable(stickersTable)) && await db.schema.createTable(stickersTable, (table) => {
-    table.string('pack_id').notNullable()
-    table.string('hash').notNullable()
-    table.string('mime').notNullable()
-    table.string('emoji')
-    table.integer('sort').notNullable().defaultTo(0)
-
-    table.primary(['pack_id', 'hash'])
-    table.index('pack_id', 'idx_sticker_pack')
-})
-
-;(!await db.schema.hasTable(linksTable)) && await db.schema.createTable(linksTable, (table) => {
-    table.string('user_id').notNullable()
-    table.string('pack_id').notNullable()
-    table.integer('created_at').notNullable()
-
-    table.primary(['user_id', 'pack_id'])
-    table.index('user_id', 'idx_user_sticker_pack')
-})
 
 export interface StickerContentInput {
     hash: string

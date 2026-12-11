@@ -7,18 +7,6 @@ export interface IServerUserE2EKey extends IUserE2EKey {
 }
 
 const tableName = 'UserE2EKeys'
-;(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.string('user_id').notNullable()
-    table.integer('key_version').notNullable()
-    table.string('public_key').notNullable()
-    table.text('encrypted_private_key').notNullable()
-    table.string('kdf_salt').notNullable()
-    table.string('kdf_params').notNullable()
-    table.string('priv_nonce').notNullable()
-    table.bigInteger('created_at').notNullable()
-    
-    table.primary(['user_id', 'key_version'])
-})
 
 export default class UserE2EKeyDataBase {
     static async save(record: Omit<IServerUserE2EKey, 'created_at'>) {

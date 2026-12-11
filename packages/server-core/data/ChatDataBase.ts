@@ -1,29 +1,14 @@
-import knex from 'knex'
-import { base_data_path } from '../config.ts'
+import type { Knex } from 'knex'
 import { Code, type IChat, type ChatType, AvailableChatSettings } from 'lingcat-protocol'
 import crypto from 'node:crypto'
 import { db } from "./db.ts"
+import DirectChatDataBase from "./DirectChatDataBase.ts"
 
 interface IServerChat extends IChat {
     created_at: number
 }
 
-const tableName = 'Chats';
-(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.increments('key_id').primary()
-    table.string('id').unique().notNullable()
-    table.string('chat_unique').unique()
-    table.string('title')
-    table.string('description')
-    table.string('avatar_file_hash')
-    table.string('type').notNullable()
-    table.string('settings').defaultTo('{}').notNullable()
-    table.integer('created_at').notNullable()
-    table.integer('last_message_id').defaultTo(0).notNullable()
-    table.integer('last_message_time').defaultTo(0).notNullable()
-    table.index('last_message_time', 'idx_chats_last_msg_time')
-    // table.index('type', 'idx_chats_type')
-})
+const tableName = 'Chats'
 
 export default class ChatDataBase {
     static async createGroup({
@@ -46,13 +31,20 @@ export default class ChatDataBase {
         a: string
         b: string
     }) {
-        const id = [a, b].sort().join('_')
+        const [userA, userB] = [a, b].sort()
+        const id = [userA, userB].join('_')
         const chat = await this.queryChatById(id)
-        if (chat != null) return chat.id
-        return await this.createChat({
+        if (chat != null) {
+            await DirectChatDataBase.upsert(chat.id, userA, userB)
+            return chat.id
+        }
+
+        const chatId = await this.createChat({
             type: 'private',
             id,
         })
+        await DirectChatDataBase.upsert(chatId, userA, userB)
+        return chatId
     }
     static async createChat({
         type,
@@ -94,8 +86,8 @@ export default class ChatDataBase {
         return await this.queryChatById(id_or_unique) || await this.queryChatByUnique(id_or_unique)
     }
 
-    static async updateLastMessage(id: string, msg_id: number, msg_time: number) {
-        await db<IServerChat>(tableName)
+    static async updateLastMessage(id: string, msg_id: number, msg_time: number, trx: Knex | Knex.Transaction = db) {
+        await trx<IServerChat>(tableName)
             .update({
                 last_message_id: msg_id,
                 last_message_time: msg_time

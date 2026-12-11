@@ -1,5 +1,3 @@
-import knex from 'knex'
-import { base_data_path } from '../config.ts'
 import { Code, type IUser } from 'lingcat-protocol'
 import crypto from 'node:crypto'
 import { db } from "./db.ts"
@@ -11,17 +9,7 @@ interface IServerUser extends IUser {
 
 export type { IServerUser }
 
-const tableName = 'Users';
-(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.increments('key_id').primary()
-    table.string('id').unique().notNullable()
-    table.string('username').unique()
-    table.string('nickname').notNullable()
-    table.string('password').notNullable()
-    table.string('description')
-    table.string('avatar_file_hash')
-    table.integer('created_at').notNullable()
-})
+const tableName = 'Users'
 
 export default class UserDataBase {
     static async createUser({

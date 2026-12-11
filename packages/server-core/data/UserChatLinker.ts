@@ -1,16 +1,20 @@
-import knex from "knex"
-import { base_data_path } from "../config.ts"
 import { db } from "./db.ts"
 import { IChat, IMessageEntity } from "lingcat-protocol"
 import ChatDataBase from "./ChatDataBase.ts"
 import UserDataBase from "./UserDataBase.ts"
 import MessageDataBase from "./MessageDataBase.ts"
+import DirectChatDataBase from "./DirectChatDataBase.ts"
+import GroupDataBase from "./GroupDataBase.ts"
 
 interface IUserChatLink {
-    seq: number
     user_id: string
     chat_id: string
     favorited_by_user: boolean
+    last_read_message_id: number
+    is_pinned: boolean
+    is_muted: boolean
+    is_archived: boolean
+    joined_at: number
 }
 
 export type { IUserChatLink }
@@ -40,17 +44,8 @@ async function hydrateLatest(chats: IChat[]) {
     }).sort((a, b) => b.last_message_time - a.last_message_time || a.id.localeCompare(b.id))
 }
 
-const tableName = 'UserChatLinker';
-(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.increments('seq').primary()
-    table.string('user_id').notNullable()
-    table.string('chat_id').notNullable()
-    table.boolean('favorited_by_user').notNullable().defaultTo(false)
-
-    table.index('user_id', 'idx_ucl_user_id')
-    table.index('chat_id', 'idx_ucl_chat_id')
-    table.unique(['user_id', 'chat_id'], 'idx_unique_user_chat')
-})
+const tableName = 'ChatMembers'
+const legacyTableName = 'UserChatLinker'
 
 export default class UserChatLinker {
     static async queryChatsOfUser(user_id: string, options: {
@@ -58,47 +53,23 @@ export default class UserChatLinker {
         offset?: number
     }) {
         const { limit = 20, offset = 0 } = options
-        const query = db(tableName + ' as ucl')
+        const chats = await db(tableName + ' as ucl')
             .join('Chats as c', 'ucl.chat_id', 'c.id')
-            .leftJoin('Messages as m', function () {
-                this.on('c.last_message_id', '=', 'm.id')
-                    .andOn('c.id', '=', 'm.chat_id')
-            })
             .where('ucl.user_id', user_id)
-            // 按时间从新到旧排列
-            .orderBy('c.last_message_time', 'desc')
-            .select('c.*', 'm.text as last_message_text', 'm.entities as last_message_entities', 'ucl.favorited_by_user as favourited')
-        if (MessageDataBase.experimental) {
-            return (await hydrateLatest((await query).map(r => ({ ...r, favourited: !!r.favourited })))).slice(offset, offset + limit)
-        }
-        // console.log(query)
-        return ((await query.limit(limit).offset(offset)).map(r => ({
-            ...r,
-            favourited: !!r.favourited,
-            last_message_text: maskSpoilerForPreview(r.last_message_text || '', r.last_message_entities || '[]'),
-        })) as IChat[])
+            .select('c.*', 'ucl.favorited_by_user as favourited')
+        return (await hydrateLatest(chats.map(r => ({ ...r, favourited: !!r.favourited })))).slice(offset, offset + limit)
     }
     static async queryFavouriteChatsOfUser(user_id: string, options: {
         limit?: number
         offset?: number
     }) {
         const { limit = 20, offset = 0 } = options
-        const query = db(tableName + ' as ucl')
+        const chats = await db(tableName + ' as ucl')
             .join('Chats as c', 'ucl.chat_id', 'c.id')
-            .leftJoin('Messages as m', function () {
-                this.on('c.last_message_id', '=', 'm.id')
-                    .andOn('c.id', '=', 'm.chat_id')
-            })
             .where('ucl.user_id', user_id)
             .andWhere('ucl.favorited_by_user', true)
-            // 按时间从新到旧排列
-            .orderBy('c.last_message_time', 'desc')
-            .select('c.*', 'm.text as last_message_text', 'ucl.favorited_by_user as favourited')
-        if (MessageDataBase.experimental) {
-            return (await hydrateLatest((await query).map(r => ({ ...r, favourited: true })))).slice(offset, offset + limit)
-        }
-        // console.log(query)
-        return (await query.limit(limit).offset(offset)).map(r => ({ ...r, favourited: true })) as IChat[]
+            .select('c.*', 'ucl.favorited_by_user as favourited')
+        return (await hydrateLatest(chats.map(r => ({ ...r, favourited: true })))).slice(offset, offset + limit)
     }
     // DeepSeek
     static async searchChatsOfUser(user_id: string, keyword: string) {
@@ -107,11 +78,7 @@ export default class UserChatLinker {
 
         // 1. 搜索群聊（匹配 title 或 chat_unique）
         const groupChats = await db('Chats as c')
-            .join('UserChatLinker as ucl', 'c.id', 'ucl.chat_id')
-            .leftJoin('Messages as m', function () {
-                this.on('c.last_message_id', '=', 'm.id')
-                    .andOn('c.id', '=', 'm.chat_id');
-            })
+            .join('ChatMembers as ucl', 'c.id', 'ucl.chat_id')
             .where('ucl.user_id', user_id)
             .andWhere('c.type', 'group')
             .andWhere(function () {
@@ -119,20 +86,16 @@ export default class UserChatLinker {
                     .orWhere('c.chat_unique', 'like', kw)
                     .orWhere('c.id', 'like', kw)
             })
-            .select('c.*', 'm.text as last_message_text', 'ucl.favorited_by_user as favourited')
+            .select('c.*', 'ucl.favorited_by_user as favourited')
 
         // 2. 搜索私聊（通过 UserChatLinker 找到对方，再匹配对方昵称/用户名）
         const privateChats = await db('Chats as c')
             // 我
-            .join('UserChatLinker as ucl1', 'c.id', 'ucl1.chat_id')
+            .join('ChatMembers as ucl1', 'c.id', 'ucl1.chat_id')
             // 对方
-            .join('UserChatLinker as ucl2', 'c.id', 'ucl2.chat_id')
+            .join('ChatMembers as ucl2', 'c.id', 'ucl2.chat_id')
             // 对方用户信息
             .join('Users as u', 'u.id', 'ucl2.user_id')
-            .leftJoin('Messages as m', function () {
-                this.on('c.last_message_id', '=', 'm.id')
-                    .andOn('c.id', '=', 'm.chat_id');
-            })
             .where('ucl1.user_id', user_id)
             // 排除自己
             .andWhere('ucl2.user_id', '!=', user_id)
@@ -142,7 +105,7 @@ export default class UserChatLinker {
                     .orWhere('u.username', 'like', kw)
                     .orWhere('u.id', 'like', kw)
             })
-            .select('c.*', 'm.text as last_message_text', 'ucl1.favorited_by_user as favourited')
+            .select('c.*', 'ucl1.favorited_by_user as favourited')
 
         const currentUser = await UserDataBase.queryUserById(user_id)!
         let selfChat: IChat | undefined
@@ -160,17 +123,14 @@ export default class UserChatLinker {
                 selfChat = (await ChatDataBase.queryChatById(selfChatId))
                 selfChat!.avatar_file_hash = currentUser?.avatar_file_hash
                 selfChat!.title = currentUser?.nickname
-                if (!MessageDataBase.experimental) selfChat!.last_message_text = (await MessageDataBase.getMessages(selfChatId, { limit: 1 }))[0]?.text
                 selfChat!.favourited = await this.isUserChatFavourited(user_id, selfChatId)
             }
         }
 
-        // 3. 合并结果，按最新消息时间降序
+        // 3. 合并结果，由消息存储补齐会话摘要并按最新消息排序
         const all = [...groupChats, ...privateChats].map(r => ({ ...r, favourited: !!r.favourited })) as IChat[]
         selfChat && all.push(selfChat)
-        if (MessageDataBase.experimental) return hydrateLatest(all)
-        all.sort((a, b) => (b.last_message_time || 0) - (a.last_message_time || 0))
-        return all
+        return hydrateLatest(all)
     }
 
     static async queryUsersOfChat(chat_id: string) {
@@ -190,8 +150,12 @@ export default class UserChatLinker {
     }
 
     static async getAnotherUserInPrivateChat(chat_id: string, my_user_id: string) {
-        // 如果是自己的私聊, 返回自己
-        // 反之, 返回对方
+        const direct = await DirectChatDataBase.queryByChatId(chat_id)
+        if (direct) {
+            return direct.user_a_id === my_user_id ? direct.user_b_id : direct.user_a_id
+        }
+
+        // 自己的私聊没有 DirectChats 行，退回成员表判断
         const users = await this.queryUsersOfChat(chat_id)
         if (users.length == 1)
             return my_user_id
@@ -199,11 +163,25 @@ export default class UserChatLinker {
     }
 
     static async linkUserAndChat(user_id: string, chat_id: string) {
+        const chat = await ChatDataBase.queryChatById(chat_id)
+        const now = Date.now()
+
         await db<IUserChatLink>(tableName)
             .insert({
                 user_id,
-                chat_id
+                chat_id,
+                joined_at: now,
             })
+            .onConflict(['user_id', 'chat_id'])
+            .ignore()
+
+        if (chat?.type === 'group') {
+            await GroupDataBase.addMember(chat_id, user_id, 'member', '{}', now)
+        }
+
+        // 过渡期双写旧表，回滚或旧版本读取仍然可用
+        await db(legacyTableName)
+            .insert({ user_id, chat_id })
             .onConflict(['user_id', 'chat_id'])
             .ignore()
     }
@@ -212,10 +190,23 @@ export default class UserChatLinker {
         await db(tableName)
             .update({ favorited_by_user: favorite })
             .where({ user_id, chat_id })
+        await db(legacyTableName)
+            .update({ favorited_by_user: favorite })
+            .where({ user_id, chat_id })
     }
 
     static async unlinkUserAndChat(user_id: string, chat_id: string) {
+        const chat = await ChatDataBase.queryChatById(chat_id)
+
         await db(tableName)
+            .where({ user_id, chat_id })
+            .del()
+
+        if (chat?.type === 'group') {
+            await GroupDataBase.removeMember(chat_id, user_id)
+        }
+
+        await db(legacyTableName)
             .where({ user_id, chat_id })
             .del()
     }

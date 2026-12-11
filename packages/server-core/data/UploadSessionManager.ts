@@ -1,4 +1,3 @@
-import knex from "knex"
 import { base_data_path } from "../config.ts"
 import crypto from 'node:crypto'
 import fs from 'node:fs'
@@ -6,26 +5,6 @@ import node_path from 'node:path'
 import { db } from "./db.ts"
 
 const tableName = 'UploadSessions'
-
-await (async () => {
-    if (!await db.schema.hasTable(tableName)) {
-        await db.schema.createTable(tableName, (table) => {
-            table.uuid('upload_id').primary()
-            table.string('user_id').notNullable()
-            table.bigInteger('total_size').notNullable()
-            table.bigInteger('offset').defaultTo(0)
-            table.string('file_name').notNullable()
-            table.string('mime').notNullable()
-            table.string('belong_to_chat_id')
-            table.string('expected_hash')
-            table.string('status').defaultTo('pending')
-            table.string('temp_path').notNullable()
-            table.bigInteger('created_at').notNullable()
-            table.bigInteger('updated_at').notNullable()
-            table.bigInteger('expires_at').notNullable()
-        })
-    }
-})()
 
 export default class UploadSessionManager {
     static getTempDir() {
@@ -107,8 +86,18 @@ export default class UploadSessionManager {
             await this.deleteSession(session.upload_id)
         }
     }
-}
 
-// 启动时执行一次清理，之后每小时清理一次
-UploadSessionManager.cleanupExpired().catch(console.error)
-setInterval(() => UploadSessionManager.cleanupExpired().catch(console.error), 3600_000)
+    private static timer?: ReturnType<typeof setInterval>
+
+    static start() {
+        if (this.timer) return
+        void this.cleanupExpired().catch(console.error)
+        this.timer = setInterval(() => this.cleanupExpired().catch(console.error), 3600_000)
+        this.timer.unref?.()
+    }
+
+    static stop() {
+        if (this.timer) clearInterval(this.timer)
+        this.timer = undefined
+    }
+}

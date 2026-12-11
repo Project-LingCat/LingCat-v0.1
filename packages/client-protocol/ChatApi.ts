@@ -427,12 +427,15 @@ export default class ChatApi {
         text,
         entities,
         timeout,
+        request_id,
     }: {
         access_token: string
         chat_id: string
         text: string
         entities?: IMessageEntity[]
         timeout?: number
+        /** 重试时复用同一个 request_id 可获得幂等结果 */
+        request_id?: Uint8Array
     }) {
         return decodeOrThrow<LingCatProto.methods.Send_Chat_Message_Response>(
             LingCatProto.methods.Send_Chat_Message_Response,
@@ -450,6 +453,7 @@ export default class ChatApi {
                     })),
                 }).finish(),
                 timeout,
+                request_id,
             })).data
         ).id
     }

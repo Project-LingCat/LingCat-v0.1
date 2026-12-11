@@ -1,4 +1,4 @@
-import { check, StorageInputError, type IMessage, type IMessageEntity, type MessagePage,
+import { check, StorageInputError, type AppendResult, type IMessage, type IMessageEntity, type MessagePage,
     type MessageStore, type MessageSummary, type NewMessage } from './MessageStore.ts'
 
 export const MESSAGE_RPC_PREFIX = '/internal/storage/v1/messages'
@@ -36,6 +36,7 @@ export class HttpMessageStore implements MessageStore {
     }
 
     append(requestId: string, message: NewMessage) { return this.call<number>('append', { requestId, message }, 2) }
+    appendResult(requestId: string, message: NewMessage) { return this.call<AppendResult>('append-result', { requestId, message }, 2) }
     list(chatId: string, page: MessagePage) { return this.call<IMessage[]>('list', { chatId, page }) }
     latest(chatIds: string[]) { return this.call<MessageSummary[]>('latest', { chatIds }) }
     async edit(chatId: string, id: number, text: string, entities?: IMessageEntity[]) {

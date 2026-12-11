@@ -1,11 +1,8 @@
-import knex from 'knex'
-import { base_data_path } from '../config.ts'
-import { Code, type IChat, type ChatType, AvailableChatSettings, AvailableChatAdminPermissions, type AvailableChatAdminPermission, type AdminRole, IChatAdmin } from 'lingcat-protocol'
-import crypto from 'node:crypto'
+import { Code, AvailableChatAdminPermissions, type AvailableChatAdminPermission, type AdminRole, type IChatAdmin } from 'lingcat-protocol'
 import { db } from "./db.ts"
+import GroupDataBase from './GroupDataBase.ts'
 
 interface IChatAdminLink {
-    key_id: number
     chat_id: string
     user_id: string
     role: AdminRole
@@ -14,74 +11,62 @@ interface IChatAdminLink {
 
 export type { IChatAdminLink }
 
-const tableName = 'ChatAdminLinker';
-(!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
-    table.increments('key_id').primary()
-    // 联合删除
-    table.string('chat_id').notNullable().references('id').inTable('Chats').onDelete('CASCADE')
-    table.string('user_id').notNullable().references('id').inTable('Users').onDelete('CASCADE')
-    table.string('role').defaultTo('admin')
-    // 权能
-    table.json('permissions').defaultTo('{}')
-
-    table.unique(['chat_id', 'user_id'], 'idx_unique_chat_admin')
-    table.index('chat_id', 'idx_chat_admins_chat')
-})
+const legacyTableName = 'ChatAdminLinker'
 
 export default class ChatAdminLinker {
     static async isAdmin(chat_id: string, user_id: string) {
-        const record = await db<IChatAdminLink>(tableName)
-            .where({ chat_id, user_id })
-            .first()
-        return !!record
+        const member = await GroupDataBase.queryMember(chat_id, user_id)
+        return member?.role === 'owner' || member?.role === 'admin'
     }
+
     static async isOwner(chat_id: string, user_id: string) {
-        const record = await db<IChatAdminLink>(tableName)
-            .where({ chat_id, user_id, role: 'owner' })
-            .first()
-        return !!record
+        const group = await GroupDataBase.queryByChatId(chat_id)
+        if (group?.owner_id === user_id) return true
+        const member = await GroupDataBase.queryMember(chat_id, user_id)
+        return member?.role === 'owner'
     }
+
     static async getUserPermissions(chat_id: string, user_id: string): Promise<Record<AvailableChatAdminPermission, boolean>> {
-        const record = await db<IChatAdminLink>(tableName)
-            .where({ chat_id, user_id })
-            .select('permissions', 'role')
-            .first()
-        if (!record) return {}
-        if (record.role === 'owner') {
-            const perm = {}
+        if (await this.isOwner(chat_id, user_id)) {
+            const perm = {} as Record<AvailableChatAdminPermission, boolean>
             AvailableChatAdminPermissions.forEach((v) => perm[v] = true)
             return perm
         }
-        return JSON.parse(record.permissions || '{}')
+
+        const member = await GroupDataBase.queryMember(chat_id, user_id)
+        if (!member || member.role !== 'admin') return {}
+        return JSON.parse(member.permissions || '{}')
     }
+
     static async checkAdminPermission(chat_id: string, user_id: string, permission: string) {
-        const record = await db<IChatAdminLink>(tableName)
-            .where({ chat_id, user_id })
-            .select('permissions', 'role')
-            .first()
-        if (!record) return false
+        if (await this.isOwner(chat_id, user_id)) return true
 
-        if (record.role == 'owner') return true
+        const member = await GroupDataBase.queryMember(chat_id, user_id)
+        if (!member || member.role !== 'admin') return false
 
-        const perms = JSON.parse(record.permissions || '{}')
+        const perms = JSON.parse(member.permissions || '{}')
         return perms[permission] == true
     }
+
     static async queryAdminsOfChat(chat_id: string) {
-        const rows = await db(tableName + ' as cal')
-            .join('Users as u', 'cal.user_id', 'u.id')
-            .where('cal.chat_id', chat_id)
+        const rows = await db('GroupMembers as gm')
+            .join('Users as u', 'gm.user_id', 'u.id')
+            .where('gm.group_id', chat_id)
+            .whereIn('gm.role', ['owner', 'admin'])
             .select(
                 'u.*',
-                'cal.role',
-                'cal.permissions',
-                'cal.chat_id as belong_to_chat_id'
+                'gm.role',
+                'gm.permissions',
+                'gm.group_id as belong_to_chat_id'
             ) as IChatAdmin[]
+
         const ownerPermissions = {}
         AvailableChatAdminPermissions.forEach((v) => ownerPermissions[v] = true)
         const ownerIndex = rows.findIndex((v) => v.role == 'owner')
         ownerIndex != -1 && (rows[ownerIndex].permissions = JSON.stringify(ownerPermissions))
         return rows
     }
+
     static async updateAdminPermissions(chat_id: string, user_id: string, permissions: string) {
         let permsObj: Record<string, boolean>
         try {
@@ -114,23 +99,45 @@ export default class ChatAdminLinker {
             }
         }
 
-        await db<IChatAdminLink>(tableName)
+        await db('GroupMembers')
+            .update({ permissions: JSON.stringify(permsObj) })
+            .where({ group_id: chat_id, user_id })
+
+        await db<IChatAdminLink>(legacyTableName)
             .update({ permissions: JSON.stringify(permsObj) })
             .where({ user_id, chat_id })
     }
-    static async addAdmin(chat_id: string, user_id: string, role?: AdminRole) {
-        await db<IChatAdminLink>(tableName)
-            .insert({
-                user_id,
-                chat_id,
-                role,
-            })
+
+    static async addAdmin(chat_id: string, user_id: string, role: AdminRole = 'admin') {
+        await GroupDataBase.ensureForChat(chat_id)
+
+        const existing = await GroupDataBase.queryMember(chat_id, user_id)
+        if (existing) {
+            await db('GroupMembers')
+                .update({ role })
+                .where({ group_id: chat_id, user_id })
+        } else {
+            await GroupDataBase.setRole(chat_id, user_id, role, '{}')
+        }
+
+        if (role === 'owner') {
+            await GroupDataBase.updateOwner(chat_id, user_id)
+        }
+
+        await db<IChatAdminLink>(legacyTableName)
+            .insert({ user_id, chat_id, role })
             .onConflict(['user_id', 'chat_id'])
-            .ignore()
+            .merge(['role'])
     }
+
     static async removeAdmin(chat_id: string, user_id: string) {
         if (await this.isOwner(chat_id, user_id)) return
-        await db(tableName)
+
+        await db('GroupMembers')
+            .update({ role: 'member', permissions: '{}' })
+            .where({ group_id: chat_id, user_id })
+
+        await db(legacyTableName)
             .where({ user_id, chat_id })
             .del()
     }

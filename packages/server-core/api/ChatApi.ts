@@ -6,6 +6,7 @@ import sendError from "./sendError.ts"
 import MessageDataBase from "../data/MessageDataBase.ts"
 import WebSocket from "ws"
 import ChatDataBase from "../data/ChatDataBase.ts"
+import GroupDataBase from "../data/GroupDataBase.ts"
 import UserDataBase from "../data/UserDataBase.ts"
 import ChatAdminLinker from "../data/ChatAdminLinker.ts"
 import { db } from "../data/db.ts"
@@ -71,6 +72,11 @@ function protoEntityToIMessageEntity(
     }
 }
 
+function requestKeyFor(user_id: string, request_id: Uint8Array) {
+    if (!request_id || request_id.length === 0) return undefined
+    return user_id + ':' + Buffer.from(request_id).toString('hex')
+}
+
 
 
 export default class ChatApi {
@@ -97,15 +103,19 @@ export default class ChatApi {
 
                 const entities = (data.entities ?? []).map(protoEntityToIMessageEntity)
 
-                const msg_id = await MessageDataBase.addMessage({
+                const result = await MessageDataBase.addMessageResult({
                     text: data.text,
                     chat_id: data.chatId,
                     sender_user_id: user_id,
                     entities,
                     time,
-                })
+                }, requestKeyFor(user_id, mPackage.request_id))
+                const msg_id = result.id
 
-                    ; (await UserChatLinker.queryUsersOfChat(data.chatId)).forEach((v) => broadcastToUserClients(clients_emiter, v, (func) => {
+                // 重试同一个请求时只返回原消息，不再广播一次
+                if (result.created) {
+                    const members = await UserChatLinker.queryUsersOfChat(data.chatId)
+                    members.forEach((v) => broadcastToUserClients(clients_emiter, v, (func) => {
                         func(Package.encode({
                             method_id: Methods.Receive_Chat_Message_Event,
                             flags: 0,
@@ -114,7 +124,7 @@ export default class ChatApi {
                                     text: data.text,
                                     chatId: data.chatId,
                                     senderUserId: user_id,
-                                    time: Date.now(),
+                                    time,
                                     id: msg_id,
                                     entities,
                                 }
@@ -126,6 +136,7 @@ export default class ChatApi {
                             data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
                         })), 50)
                     }))
+                }
 
                 sendPackage(Package.encode({
                     method_id: Methods.Send_Chat_Message_Response,
@@ -166,7 +177,7 @@ export default class ChatApi {
                     chat.last_message_id = 0
                     chat.last_message_text = undefined
                     chat.last_message_time = 0
-                } else if (MessageDataBase.experimental) {
+                } else {
                     const latest = (await MessageDataBase.latest([chat.id])).get(chat.id)
                     chat.last_message_id = latest?.id ?? 0
                     chat.last_message_time = latest?.time ?? 0
@@ -432,6 +443,12 @@ export default class ChatApi {
                     title: data.title.trim(),
                     unique: data.unique || undefined,
                 })
+                await GroupDataBase.create({
+                    id: chat_id,
+                    chat_id,
+                    name: data.title.trim(),
+                    owner_id: creator_id,
+                })
 
                 await UserChatLinker.linkUserAndChat(creator_id, chat_id)
                 await ChatAdminLinker.addAdmin(chat_id, creator_id, 'owner')
@@ -612,6 +629,7 @@ export default class ChatApi {
 
                 if (data.title) {
                     await ChatDataBase.updateTitle(chat.id, data.title.trim())
+                    await GroupDataBase.updateName(chat.id, data.title.trim())
                 }
                 if (data.unique) {
                     await ChatDataBase.updateUnique(chat.id, data.unique.trim())

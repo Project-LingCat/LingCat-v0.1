@@ -15,22 +15,10 @@ interface IServerFile extends IFile {
 
 export type { IServerFile }
 
-const tableName = 'FilesMap';
+const tableName = 'FilesMap'
 
 /** 初版只接受静态透明位图; 动图 WebP 会正常播放, 不做拦截 */
 const STICKER_MIME = new Set<string>(['image/png', 'image/webp'])
-const filesTableExists = await db.schema.hasTable(tableName)
-if (!filesTableExists) {
-    await db.schema.createTable(tableName, (table) => {
-        table.increments('key_id').primary()
-        table.string('hash').unique().notNullable()
-        table.string('first_upload_file_name')
-        table.string('belong_to_chat_id')
-        table.integer('uploaded_at').notNullable()
-        table.string('mime').notNullable()
-        table.integer('last_used_time')
-    })
-}
 
 export default class FileManager {
     static async queryFileByHash(hash: string) {

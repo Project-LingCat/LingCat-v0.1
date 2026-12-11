@@ -81,18 +81,19 @@ export default class LingCatClient {
         return this.getFileUrlByHash(hash) + '?file_access_token=' + file_access_token
     }
 
-    invoke(option: { method_id: number, data: Uint8Array, flags?: number, timeout?: number }) {
+    invoke(option: { method_id: number, data: Uint8Array, flags?: number, timeout?: number, request_id?: Uint8Array }) {
         return this.invoke_internal({
             ...option,
             mPackage: Package.encode({
                 method_id: option.method_id,
                 flags: option.flags || 0,
                 data: option.data,
+                request_id: option.request_id,
             }).encrypt(this.session.sendSeq++, this.session.keySend!)
         })
     }
 
-    invokeUnEncrypted(option: { method_id: number, data: Uint8Array, flags?: number, timeout?: number }) {
+    invokeUnEncrypted(option: { method_id: number, data: Uint8Array, flags?: number, timeout?: number, request_id?: Uint8Array }) {
         return this.invoke_internal({
             ...option,
             mPackage: Package.encode({

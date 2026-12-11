@@ -7,7 +7,13 @@ import { check, checkEntities, checkKey, type IMessage, type IMessageEntity, typ
 type RecordV1 = { op: 'append'; requestId: string; message: IMessage } |
     { op: 'edit'; chatId: string; id: number; text: string; entities?: IMessageEntity[]; at: number }
 
-const fingerprint = (message: NewMessage) => createHash('sha256').update(JSON.stringify(message)).digest('hex')
+const fingerprint = (message: NewMessage) => createHash('sha256').update(JSON.stringify({
+    chat_id: message.chat_id,
+    sender_user_id: message.sender_user_id ?? null,
+    system: message.system ?? false,
+    text: message.text,
+    entities: message.entities ?? [],
+})).digest('hex')
 
 export class JournalMessageStore implements MessageStore {
     private chats = new Map<string, IMessage[]>()
@@ -90,6 +96,10 @@ export class JournalMessageStore implements MessageStore {
     }
 
     append(requestId: string, input: NewMessage) {
+        return this.appendResult(requestId, input).then((result) => result.id)
+    }
+
+    appendResult(requestId: string, input: NewMessage) {
         checkKey(requestId)
         checkKey(input?.chat_id)
         check(typeof input.text === 'string' && Number.isSafeInteger(input.time) && input.time >= 0 &&
@@ -103,12 +113,12 @@ export class JournalMessageStore implements MessageStore {
             const previous = this.requests.get(message.chat_id)?.get(requestId)
             if (previous) {
                 check(previous.payload === fingerprint(message), 'Request ID already used with a different message')
-                return previous.id
+                return { id: previous.id, created: false }
             }
             const id = (this.chats.get(message.chat_id)?.length ?? 0) + 1
             check(id <= 0xffffffff, 'Message ID limit reached')
             await this.commit({ op: 'append', requestId, message: { ...message, id } })
-            return id
+            return { id, created: true }
         })
     }
 
