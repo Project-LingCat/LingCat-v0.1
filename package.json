@@ -2,10 +2,14 @@
     "name": "lingcat",
     "version": "0.0.0",
     "workspaces": [
-        "./server",
+        "./main_server_core",
+        "./main_server",
+        "./storage_server",
+        "./storage_engine",
+        "./server_storage_api",
         "./protocol",
         "./client_protocol",
-        "./client",
+        "./web_client",
         "./test",
         "./shared",
         "./mdui_patched",
@@ -13,10 +17,12 @@
     ],
     "scripts": {
         "start": "npm run build-client && npm run server",
-        "server": "npx tsx ./server/main.ts",
+        "server": "tsx ./main_server/main.ts",
+        "storage-server": "tsx ./storage_server/main.ts",
+        "test-storage": "tsx --test ./test/messageStorage.test.ts",
         "test": "node ./test/main.js",
-        "build-client": "cd client && npm run build",
-        "build-web-for-electron": "cd client && npm run build-for-electron",
+        "build-client": "npm run build --workspace lingcat-client",
+        "build-web-for-electron": "npm run build-for-electron --workspace lingcat-client",
         "start-electron": "npm run build-web-for-electron && cd desktop_electron && npm run start",
         "start-desktop-native": "cd desktop_native && dotnet run",
         "build-desktop-native": "cd desktop_native && dotnet publish -c Release",
@@ -25,7 +31,7 @@
         "generate-proto": "npx pbjs -t static-module -w esm -o ./protocol/lingcat-proto.js -d ./protocol/classes.proto ./protocol/methods.proto",
         "generate-proto-android": "protoc -I=./protocol --java_out=lite:./android/app/src/main/java/ ./protocol/*.proto",
         "generate-proto-csharp": "protoc -I=./protocol --csharp_out=./client_protocol_csharp/Proto/ ./protocol/*.proto",
-        "typecheck": "tsc -p client/tsconfig.json --noEmit"
+        "typecheck": "tsc -p web_client/tsconfig.json --noEmit"
     },
     "devDependencies": {
         "protobufjs-cli": "^2.4.2",

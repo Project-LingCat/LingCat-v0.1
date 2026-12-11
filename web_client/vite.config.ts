@@ -1,11 +1,20 @@
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
-import { base_data_path, config } from "../server/config.ts"
 import { nodePolyfills } from "vite-plugin-node-polyfills"
 import fs from "node:fs"
 import { execSync } from "node:child_process"
 
-const path = base_data_path + "/page"
+const dataPath = new URL('../lingcat_data/', import.meta.url)
+const path = '../lingcat_data/page'
+
+function readBasePath(): string {
+  try {
+    const config = JSON.parse(fs.readFileSync(new URL('config.json', dataPath), 'utf8'))
+    return typeof config.base_path === 'string' ? config.base_path : ''
+  } catch {
+    return ''
+  }
+}
 
 // 只为 Web 构建清理输出目录；桌面构建输出到 desktop_electron/frontend, 不应清掉服务端页面
 if (process.env.BUILD_FOR_DESKTOP != 'true') {
@@ -49,7 +58,7 @@ const protocolVersion = readVersion('../protocol/package.json')
 //   ''          → '/'
 //   '/lingcat'  → '/lingcat/'
 //   '/lingcat/' → '/lingcat/'
-const basePath = (config.base_path || '').replace(/\/+$/, '')
+const basePath = readBasePath().replace(/\/+$/, '')
 
 const isDesktopBuild = process.env.BUILD_FOR_DESKTOP == 'true'
 

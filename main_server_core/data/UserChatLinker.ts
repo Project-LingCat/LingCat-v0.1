@@ -31,6 +31,15 @@ function maskSpoilerForPreview(text: string, entitiesJson: string): string {
     return out
 }
 
+async function hydrateLatest(chats: IChat[]) {
+    const latest = await MessageDataBase.latest(chats.map(chat => chat.id))
+    return chats.map(chat => {
+        const message = latest.get(chat.id)
+        return { ...chat, last_message_id: message?.id ?? 0, last_message_time: message?.time ?? 0,
+            last_message_text: maskSpoilerForPreview(message?.text ?? '', JSON.stringify(message?.entities ?? [])) }
+    }).sort((a, b) => b.last_message_time - a.last_message_time || a.id.localeCompare(b.id))
+}
+
 const tableName = 'UserChatLinker';
 (!await db.schema.hasTable(tableName)) && await db.schema.createTable(tableName, (table) => {
     table.increments('seq').primary()
@@ -49,7 +58,7 @@ export default class UserChatLinker {
         offset?: number
     }) {
         const { limit = 20, offset = 0 } = options
-        const query = await db(tableName + ' as ucl')
+        const query = db(tableName + ' as ucl')
             .join('Chats as c', 'ucl.chat_id', 'c.id')
             .leftJoin('Messages as m', function () {
                 this.on('c.last_message_id', '=', 'm.id')
@@ -59,10 +68,11 @@ export default class UserChatLinker {
             // 按时间从新到旧排列
             .orderBy('c.last_message_time', 'desc')
             .select('c.*', 'm.text as last_message_text', 'm.entities as last_message_entities', 'ucl.favorited_by_user as favourited')
-            .limit(limit)
-            .offset(offset)
+        if (MessageDataBase.experimental) {
+            return (await hydrateLatest((await query).map(r => ({ ...r, favourited: !!r.favourited })))).slice(offset, offset + limit)
+        }
         // console.log(query)
-        return (query.map(r => ({
+        return ((await query.limit(limit).offset(offset)).map(r => ({
             ...r,
             favourited: !!r.favourited,
             last_message_text: maskSpoilerForPreview(r.last_message_text || '', r.last_message_entities || '[]'),
@@ -73,7 +83,7 @@ export default class UserChatLinker {
         offset?: number
     }) {
         const { limit = 20, offset = 0 } = options
-        const query = await db(tableName + ' as ucl')
+        const query = db(tableName + ' as ucl')
             .join('Chats as c', 'ucl.chat_id', 'c.id')
             .leftJoin('Messages as m', function () {
                 this.on('c.last_message_id', '=', 'm.id')
@@ -84,10 +94,11 @@ export default class UserChatLinker {
             // 按时间从新到旧排列
             .orderBy('c.last_message_time', 'desc')
             .select('c.*', 'm.text as last_message_text', 'ucl.favorited_by_user as favourited')
-            .limit(limit)
-            .offset(offset)
+        if (MessageDataBase.experimental) {
+            return (await hydrateLatest((await query).map(r => ({ ...r, favourited: true })))).slice(offset, offset + limit)
+        }
         // console.log(query)
-        return query.map(r => ({ ...r, favourited: true })) as IChat[]
+        return (await query.limit(limit).offset(offset)).map(r => ({ ...r, favourited: true })) as IChat[]
     }
     // DeepSeek
     static async searchChatsOfUser(user_id: string, keyword: string) {
@@ -149,7 +160,7 @@ export default class UserChatLinker {
                 selfChat = (await ChatDataBase.queryChatById(selfChatId))
                 selfChat!.avatar_file_hash = currentUser?.avatar_file_hash
                 selfChat!.title = currentUser?.nickname
-                selfChat!.last_message_text = (await MessageDataBase.getMessages(selfChatId, { limit: 1 }))[0].text
+                if (!MessageDataBase.experimental) selfChat!.last_message_text = (await MessageDataBase.getMessages(selfChatId, { limit: 1 }))[0]?.text
                 selfChat!.favourited = await this.isUserChatFavourited(user_id, selfChatId)
             }
         }
@@ -157,6 +168,7 @@ export default class UserChatLinker {
         // 3. 合并结果，按最新消息时间降序
         const all = [...groupChats, ...privateChats].map(r => ({ ...r, favourited: !!r.favourited })) as IChat[]
         selfChat && all.push(selfChat)
+        if (MessageDataBase.experimental) return hydrateLatest(all)
         all.sort((a, b) => (b.last_message_time || 0) - (a.last_message_time || 0))
         return all
     }

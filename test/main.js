@@ -1,5 +1,5 @@
 import createLingCatServer from 'lingcat-server'
-import { base_data_path } from '../server/config.ts'
+import { base_data_path } from 'lingcat-server/config'
 createLingCatServer(base_data_path).httpServer.listen(3601)
 
 import LingCatClient from 'lingcat-client-protocol'

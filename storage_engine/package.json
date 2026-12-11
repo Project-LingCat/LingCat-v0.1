@@ -1,0 +1,10 @@
+{
+    "name": "lingcat-storage-engine",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "exports": "./JournalMessageStore.ts",
+    "dependencies": {
+        "lingcat-server-storage-api": "*"
+    }
+}

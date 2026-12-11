@@ -166,6 +166,10 @@ export default class ChatApi {
                     chat.last_message_id = 0
                     chat.last_message_text = undefined
                     chat.last_message_time = 0
+                } else if (MessageDataBase.experimental) {
+                    const latest = (await MessageDataBase.latest([chat.id])).get(chat.id)
+                    chat.last_message_id = latest?.id ?? 0
+                    chat.last_message_time = latest?.time ?? 0
                 }
 
                 sendPackage(Package.encode({

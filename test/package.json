@@ -5,6 +5,8 @@
     "dependencies": {
         "lingcat-server": "*",
         "lingcat-protocol": "*",
-        "lingcat-client-protocol": "*"
+        "lingcat-client-protocol": "*",
+        "lingcat-server-storage-api": "*",
+        "lingcat-storage-engine": "*"
     }
 }

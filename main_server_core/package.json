@@ -2,7 +2,11 @@
     "name": "lingcat-server",
     "version": "0.1.0",
     "type": "module",
-    "exports": "./server.ts",
+    "exports": {
+        ".": "./server.ts",
+        "./config": "./config.ts",
+        "./database": "./data/db.ts"
+    },
     "dependencies": {
         "busboy": "^1.6.0",
         "cookie-parser": "^1.4.7",
@@ -11,7 +15,9 @@
         "jsonwebtoken": "^9.0.3",
         "knex": "^3.2.10",
         "lingcat-protocol": "*",
+        "lingcat-server-storage-api": "*",
         "lingcat-shared": "*",
+        "lingcat-storage-engine": "*",
         "livekit-server-sdk": "^2.19.1",
         "openid-client": "^6.8.8",
         "sqlite3": "^6.0.1",

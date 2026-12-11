@@ -1,6 +1,6 @@
-import { base_data_path, config } from './config.ts'
-import createLingCatServer from './server.ts'
-import { db } from './data/db.ts'
+import createLingCatServer from 'lingcat-server'
+import { base_data_path, config } from 'lingcat-server/config'
+import { db } from 'lingcat-server/database'
 
 const server = createLingCatServer(base_data_path)
 

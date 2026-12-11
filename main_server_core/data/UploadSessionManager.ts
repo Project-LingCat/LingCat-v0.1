@@ -7,7 +7,7 @@ import { db } from "./db.ts"
 
 const tableName = 'UploadSessions'
 
-;(async () => {
+await (async () => {
     if (!await db.schema.hasTable(tableName)) {
         await db.schema.createTable(tableName, (table) => {
             table.uuid('upload_id').primary()

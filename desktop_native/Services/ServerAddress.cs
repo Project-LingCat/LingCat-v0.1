@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace LingCat_Desktop.Services;
 
 /// <summary>
-/// 服务端地址规范化，移植自 client/lib/serverAddress.ts。
+/// 服务端地址规范化，移植自 web_client/lib/serverAddress.ts。
 /// </summary>
 internal static partial class ServerAddress
 {

@@ -27,6 +27,7 @@ import { registerOAuthRoutes, enabledProviders } from './oauth.ts'
 import E2EApi from './api/E2EApi.ts'
 import StickerApi from './api/StickerApi.ts'
 import UploadSessionManager from './data/UploadSessionManager.ts'
+import MessageDataBase from './data/MessageDataBase.ts'
 
 export default function createLingCatServer(base_data_path: string) {
     if (!fileExists(`${base_data_path}/key/`)) {
@@ -518,6 +519,7 @@ export default function createLingCatServer(base_data_path: string) {
         })
         await new Promise<void>((resolve) => wsServer.close(() => resolve()))
         await new Promise<void>((resolve) => httpServer.close(() => resolve()))
+        await MessageDataBase.close()
     }
 
     return {

@@ -11,6 +11,8 @@ export interface LingCatServerConfig {
     hostname?: string
     token_secret?: string
     max_file_size?: number
+    /** 远程模式的 url 是独立存储服务的 HTTP(S) 地址；省略此项时使用 SQLite。 */
+    message_storage?: { mode: 'embedded' } | { mode: 'remote'; url: string }
 
     site_title: string
     /** 部署子路径 (如 '/lingcat'); 用于拼接 OAuth 回调地址, 根路径留空 */
