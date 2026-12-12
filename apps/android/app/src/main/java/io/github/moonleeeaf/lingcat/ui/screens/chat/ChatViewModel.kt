@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.UUID
 import lingcat.classes.Classes.IMessage
 import lingcat.classes.Classes.IUser
 import lingcat.client_protocol.ChatApi
@@ -712,10 +713,10 @@ class ChatViewModel : ViewModel() {
                 }
 
                 // 3. 发起网络请求
-                val remoteHistory = withContext(Dispatchers.IO) {
-                    ChatApi.getChatMessages(client, token, chatId, null, null, 50)
+                val remotePage = withContext(Dispatchers.IO) {
+                    ChatApi.getChatMessagesPage(client, token, chatId, null, null, 50)
                 }
-                val reversedRemote = remoteHistory.reversed()
+                val reversedRemote = remotePage.messages.reversed()
 
                 if (reversedRemote.isNotEmpty()) {
                     // 存入数据库
@@ -733,6 +734,7 @@ class ChatViewModel : ViewModel() {
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         messages = combined,
+                        hasMore = remotePage.hasMore,
                         errorMsg = null
                     )
                 } else {
@@ -938,9 +940,10 @@ class ChatViewModel : ViewModel() {
                     )
                 } else {
                     // 2. 本地断层或没数据，走网络
-                    val olderMessages = withContext(Dispatchers.IO) {
-                        ChatApi.getChatMessages(client, token, chatId, oldestMsgId, null, 50)
+                    val olderPage = withContext(Dispatchers.IO) {
+                        ChatApi.getChatMessagesPage(client, token, chatId, oldestMsgId, null, 50)
                     }
+                    val olderMessages = olderPage.messages
 
                     if (olderMessages.isNotEmpty()) {
                         withContext(Dispatchers.IO) {
@@ -953,7 +956,7 @@ class ChatViewModel : ViewModel() {
                         _uiState.value = _uiState.value.copy(
                             messages = newList,
                             isLoadingMore = false,
-                            hasMore = olderMessages.size >= 50
+                            hasMore = olderPage.hasMore
                         )
                     } else {
                         _uiState.value = _uiState.value.copy(isLoadingMore = false, hasMore = false)
@@ -1285,7 +1288,7 @@ class ChatViewModel : ViewModel() {
                 } else if (tempId != null) {
                     // ★ 修复 3：走新建消息接口
                     val newMsgId = withContext(Dispatchers.IO) {
-                        ChatApi.sendChatMessage(client, token, chatId, finalText, finalEntities)
+                        ChatApi.sendChatMessage(client, token, chatId, finalText, finalEntities, UUID.randomUUID().toString())
                     }
 
                     withContext(Dispatchers.Main) {

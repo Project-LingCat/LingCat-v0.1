@@ -329,8 +329,21 @@ public static class ChatApi
         uint? Limit = null,
         int TimeoutMs = 20000);
 
+    public sealed record ChatMessagesPage(
+        IReadOnlyList<Message> Messages,
+        bool HasMore,
+        uint? NextCursor);
+
     /// <summary>获取对话的消息。</summary>
     public static async Task<IReadOnlyList<Message>> GetChatMessagesAsync(
+        LingCatClient client,
+        GetChatMessagesOptions options)
+    {
+        return (await GetChatMessagesPageAsync(client, options).ConfigureAwait(false)).Messages;
+    }
+
+    /// <summary>获取一页消息和历史游标。</summary>
+    public static async Task<ChatMessagesPage> GetChatMessagesPageAsync(
         LingCatClient client,
         GetChatMessagesOptions options)
     {
@@ -350,7 +363,10 @@ public static class ChatApi
             ProtoMethods.Get_Chat_Messages_Response.Parser,
             options.TimeoutMs).ConfigureAwait(false);
 
-        return response.Messages.Select(ProtoMapping.ToMessage).ToArray();
+        return new ChatMessagesPage(
+            response.Messages.Select(ProtoMapping.ToMessage).ToArray(),
+            response.HasMore,
+            response.HasNextCursor ? response.NextCursor : null);
     }
 
     public sealed record SendChatMessageOptions(
@@ -358,6 +374,7 @@ public static class ChatApi
         string ChatId,
         string Text,
         IReadOnlyList<MessageEntity>? Entities = null,
+        string? ClientMessageId = null,
         int TimeoutMs = 20000);
 
     /// <summary>发送消息，返回该消息的 ID。</summary>
@@ -375,6 +392,10 @@ public static class ChatApi
         if (options.Entities is not null)
         {
             request.Entities.AddRange(options.Entities.Select(ProtoMapping.ToProto));
+        }
+        if (!string.IsNullOrWhiteSpace(options.ClientMessageId))
+        {
+            request.ClientMessageId = options.ClientMessageId;
         }
 
         var response = await client.InvokeAndDecodeAsync(

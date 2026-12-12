@@ -32,6 +32,19 @@ public final class ChatApi {
         }
     }
 
+    /** 消息分页结果 */
+    public static class ChatMessagesPage {
+        public final List<IMessage> messages;
+        public final boolean hasMore;
+        public final Integer nextCursor;
+
+        public ChatMessagesPage(List<IMessage> messages, boolean hasMore, Integer nextCursor) {
+            this.messages = messages;
+            this.hasMore = hasMore;
+            this.nextCursor = nextCursor;
+        }
+    }
+
     // ============================================================
     //                      内部工具
     // ============================================================
@@ -408,6 +421,18 @@ public final class ChatApi {
                                                  Integer limit,
                                                  long timeoutMs)
             throws InterruptedException, ExecutionException, TimeoutException {
+        return getChatMessagesPage(client, accessToken, chatId, before, after, limit, timeoutMs).messages;
+    }
+
+    /** 拉取一页消息和历史游标 */
+    public static ChatMessagesPage getChatMessagesPage(LingCatClient client,
+                                                       String accessToken,
+                                                       String chatId,
+                                                       Integer before,
+                                                       Integer after,
+                                                       Integer limit,
+                                                       long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
         lingcat.methods.Methods.Get_Chat_Messages_Request.Builder b =
                 lingcat.methods.Methods.Get_Chat_Messages_Request.newBuilder()
                         .setAccessToken(accessToken)
@@ -419,8 +444,22 @@ public final class ChatApi {
         byte[] data = await(client, Methods.Get_Chat_Messages_Request,
                 b.build().toByteArray(), timeoutMs).data;
 
-        return decode(lingcat.methods.Methods.Get_Chat_Messages_Response.parser(), data)
-                .getMessagesList();
+        lingcat.methods.Methods.Get_Chat_Messages_Response response =
+                decode(lingcat.methods.Methods.Get_Chat_Messages_Response.parser(), data);
+        return new ChatMessagesPage(
+                response.getMessagesList(),
+                response.getHasMore(),
+                response.hasNextCursor() ? response.getNextCursor() : null);
+    }
+
+    public static ChatMessagesPage getChatMessagesPage(LingCatClient client,
+                                                       String accessToken,
+                                                       String chatId,
+                                                       Integer before,
+                                                       Integer after,
+                                                       Integer limit)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return getChatMessagesPage(client, accessToken, chatId, before, after, limit, DEFAULT_TIMEOUT_MS);
     }
 
     public static List<IMessage> getChatMessages(LingCatClient client,
@@ -441,6 +480,17 @@ public final class ChatApi {
                                       List<lingcat.classes.Classes.IMessageEntity> entities,
                                       long timeoutMs)
             throws InterruptedException, ExecutionException, TimeoutException {
+        return sendChatMessage(client, accessToken, chatId, text, entities, null, timeoutMs);
+    }
+
+    public static int sendChatMessage(LingCatClient client,
+                                      String accessToken,
+                                      String chatId,
+                                      String text,
+                                      List<lingcat.classes.Classes.IMessageEntity> entities,
+                                      String clientMessageId,
+                                      long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
         lingcat.methods.Methods.Send_Chat_Message_Request.Builder b =
                 lingcat.methods.Methods.Send_Chat_Message_Request.newBuilder()
                         .setAccessToken(accessToken)
@@ -450,6 +500,9 @@ public final class ChatApi {
             for (lingcat.classes.Classes.IMessageEntity e : entities) {
                 b.addEntities(e);
             }
+        }
+        if (clientMessageId != null && !clientMessageId.isEmpty()) {
+            b.setClientMessageId(clientMessageId);
         }
 
         byte[] data = await(client, Methods.Send_Chat_Message_Request,
@@ -462,7 +515,15 @@ public final class ChatApi {
                                       String chatId, String text,
                                       List<lingcat.classes.Classes.IMessageEntity> entities)
             throws InterruptedException, ExecutionException, TimeoutException {
-        return sendChatMessage(client, accessToken, chatId, text, entities, DEFAULT_TIMEOUT_MS);
+        return sendChatMessage(client, accessToken, chatId, text, entities, null, DEFAULT_TIMEOUT_MS);
+    }
+
+    public static int sendChatMessage(LingCatClient client, String accessToken,
+                                      String chatId, String text,
+                                      List<lingcat.classes.Classes.IMessageEntity> entities,
+                                      String clientMessageId)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return sendChatMessage(client, accessToken, chatId, text, entities, clientMessageId, DEFAULT_TIMEOUT_MS);
     }
 
     /** 编辑消息 */

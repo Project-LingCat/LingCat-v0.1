@@ -47,9 +47,9 @@ internal sealed class ChatService(AuthSession session)
     public async Task<IReadOnlyList<ChatMessage>> GetMessagesAsync(string chatId, uint? before = null, uint? after = null,
         uint limit = HistoryPageSize)
     {
-        var messages = await ChatApi.GetChatMessagesAsync(session.Client,
+        var page = await ChatApi.GetChatMessagesPageAsync(session.Client,
             new(session.Stored.Token, chatId, Before: before, After: after, Limit: limit)).ConfigureAwait(false);
-        return messages.OrderBy(message => message.Id).Select(message => ToMessage(
+        return page.Messages.OrderBy(message => message.Id).Select(message => ToMessage(
             message.Id, message.Text, message.Time, message.SenderUserId, message.System == true, message.Entities)).ToArray();
     }
 
@@ -70,7 +70,9 @@ internal sealed class ChatService(AuthSession session)
         await Task.WhenAll(earlier, later).ConfigureAwait(false);
         var before = await earlier.ConfigureAwait(false);
         var after = await later.ConfigureAwait(false);
-        return (before.Concat(after).ToArray(), before.Count == halfPage, after.Count == halfPage);
+        var beforeHasMore = before.Count >= halfPage;
+        var afterHasMore = after.Count >= halfPage;
+        return (before.Concat(after).ToArray(), beforeHasMore, afterHasMore);
     }
 
     public ChatMessage ToMessage(uint id, string text, ulong time, string? sender, bool system, IReadOnlyList<MessageEntity>? entities = null) => new()
@@ -120,7 +122,7 @@ internal sealed class ChatService(AuthSession session)
         progress("正在发送…", null);
         var finalText = parsed.Text;
         uint id = await ChatApi.SendChatMessageAsync(session.Client,
-            new(session.Stored.Token, chatId, finalText, entities)).ConfigureAwait(false);
+            new(session.Stored.Token, chatId, finalText, entities, Guid.NewGuid().ToString())).ConfigureAwait(false);
         return ToMessage(id, finalText, (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), session.User.Id, false, entities);
     }
 

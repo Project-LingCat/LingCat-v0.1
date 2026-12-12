@@ -274,7 +274,9 @@ public class LingCatClient : IAsyncDisposable
             var handshake = new ProtoMethods.HandShake_Request
             {
                 ClientPublicKey = ByteString.CopyFrom(keyPair.PublicKey),
+                ProtocolVersion = Package.ProtocolVersionDefault,
             };
+            handshake.Capabilities.Add("client_message_id");
 
             var handshakePackage = Package.Encode(Methods.HandShake_Request, handshake.ToByteArray());
             await SendRawAsync(client, handshakePackage.ToBuffer(), cts.Token).ConfigureAwait(false);

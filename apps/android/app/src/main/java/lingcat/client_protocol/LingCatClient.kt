@@ -137,6 +137,8 @@ class LingCatClient(
 
                     val handshake = HandShake_Request.newBuilder()
                         .setClientPublicKey(ByteString.copyFrom(kp.publicKey.asBytes))
+                        .setProtocolVersion(Package.PROTOCOL_VERSION)
+                        .addCapabilities("client_message_id")
                         .build()
 
                     val pkg = Package.encode(Package.Input().apply {

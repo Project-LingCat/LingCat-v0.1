@@ -14,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.UUID
 import lingcat.classes.Classes.IMessageEntity
 import lingcat.client_protocol.ChatApi
 import lingcat.client_protocol.MessageParser
@@ -144,7 +145,7 @@ class ReplyReceiver : BroadcastReceiver() {
                 }
 
                 // 3. 发送
-                ChatApi.sendChatMessage(client, token, chatId, finalText, finalEntities)
+                ChatApi.sendChatMessage(client, token, chatId, finalText, finalEntities, UUID.randomUUID().toString())
                 Log.d(TAG, "Notification reply sent successfully")
 
                 // 4. 更新通知栏
