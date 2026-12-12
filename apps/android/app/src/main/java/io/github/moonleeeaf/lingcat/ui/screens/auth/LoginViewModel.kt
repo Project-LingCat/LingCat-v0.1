@@ -3,6 +3,7 @@ package io.github.moonleeeaf.lingcat.ui.screens.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.moonleeeaf.lingcat.data.AccountInfo
+import io.github.moonleeeaf.lingcat.data.DeviceIdentity
 import io.github.moonleeeaf.lingcat.data.AuthStorage
 import io.github.moonleeeaf.lingcat.data.ServerConfig
 import io.github.moonleeeaf.lingcat.R
@@ -17,7 +18,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.UUID
 import lingcat.client_protocol.UserApi
 
 data class LoginUiState(
@@ -226,7 +226,7 @@ class LoginViewModel : ViewModel() {
 
                 if (token.isNullOrEmpty()) throw UiTextException(uiText(R.string.login_err_token))
                 val me = withContext(Dispatchers.IO) { UserApi.queryMyUserInfo(client, token) }
-                val sessionId = "android-" + UUID.randomUUID()
+                val sessionId = DeviceIdentity.sessionId(LingCatClientManager.appContext, me.id)
                 val created = withContext(Dispatchers.IO) {
                     UserApi.createSession(client, token, sessionId, sessionId, "LingCat Android")
                 }

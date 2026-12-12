@@ -121,15 +121,16 @@ export function useAuthFlow() {
                     account: values.account,
                     password: values.password,
                 })
-                const sessionId = 'web-' + crypto.randomUUID()
+                const me = await UserApi.queryMyUserInfo(client, { access_token: loginToken })
+                const deviceId = ClientManager.getDeviceId()
+                const sessionId = deviceId + ':' + me.id
                 const created = await UserApi.createSession(client, {
                     access_token: loginToken,
                     session_id: sessionId,
-                    device_id: sessionId,
+                    device_id: deviceId,
                     device_name: 'LingCat Web',
                 })
                 const token = created.accessToken || loginToken
-                const me = await UserApi.queryMyUserInfo(client, { access_token: token })
                 return {
                     token,
                     me,
@@ -167,15 +168,16 @@ export function useAuthFlow() {
                 })
                 const account = values.username || values.nickname
                 const loginToken = await UserApi.login(client, { account, password: values.password })
-                const sessionId = 'web-' + crypto.randomUUID()
+                const me = await UserApi.queryMyUserInfo(client, { access_token: loginToken })
+                const deviceId = ClientManager.getDeviceId()
+                const sessionId = deviceId + ':' + me.id
                 const created = await UserApi.createSession(client, {
                     access_token: loginToken,
                     session_id: sessionId,
-                    device_id: sessionId,
+                    device_id: deviceId,
                     device_name: 'LingCat Web',
                 })
                 const token = created.accessToken || loginToken
-                const me = await UserApi.queryMyUserInfo(client, { access_token: token })
                 return {
                     token,
                     me,

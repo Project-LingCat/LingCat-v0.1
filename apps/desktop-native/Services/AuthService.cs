@@ -153,17 +153,17 @@ internal static class AuthService
         string fallbackAccount,
         CancellationToken cancellationToken)
     {
-        var connectionSessionId = NewConnectionSessionId();
+        var me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
+            token)).ConfigureAwait(false);
+        var deviceId = SessionStore.Instance.GetOrCreateDeviceId();
+        var connectionSessionId = $"{deviceId}:{me.Id}";
         var authorizedGeneration = client.ReconnectCount;
         var created = await UserApi.CreateSessionAsync(client, new UserApi.CreateSessionOptions(
-            token, connectionSessionId, DeviceId: connectionSessionId, DeviceName: "LingCat Desktop")).ConfigureAwait(false);
+            token, connectionSessionId, DeviceId: deviceId, DeviceName: "LingCat Desktop")).ConfigureAwait(false);
         var accessToken = string.IsNullOrWhiteSpace(created.AccessToken) ? token : created.AccessToken;
         await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
             accessToken,
             created.SessionId)).ConfigureAwait(false);
-
-        var me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
-            accessToken)).ConfigureAwait(false);
 
         var stored = new StoredSession
         {

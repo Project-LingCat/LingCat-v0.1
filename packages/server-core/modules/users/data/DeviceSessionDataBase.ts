@@ -80,6 +80,7 @@ export default class DeviceSessionDataBase {
             .leftJoin('Devices as d', 's.device_id', 'd.id')
             .where('s.user_id', user_id)
             .whereNull('s.revoked_at')
+            .where('s.expires_at', '>', Date.now())
             .orderBy('s.last_seen_at', 'desc')
             .select(
                 's.id as session_id',

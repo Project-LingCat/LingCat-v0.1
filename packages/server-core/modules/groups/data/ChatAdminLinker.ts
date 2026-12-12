@@ -11,8 +11,6 @@ interface IChatAdminLink {
 
 export type { IChatAdminLink }
 
-const legacyTableName = 'ChatAdminLinker'
-
 export default class ChatAdminLinker {
     static async isAdmin(chat_id: string, user_id: string) {
         const member = await GroupDataBase.queryMember(chat_id, user_id)
@@ -102,10 +100,6 @@ export default class ChatAdminLinker {
         await db('GroupMembers')
             .update({ permissions: JSON.stringify(permsObj) })
             .where({ group_id: chat_id, user_id })
-
-        await db<IChatAdminLink>(legacyTableName)
-            .update({ permissions: JSON.stringify(permsObj) })
-            .where({ user_id, chat_id })
     }
 
     static async addAdmin(chat_id: string, user_id: string, role: AdminRole = 'admin') {
@@ -123,11 +117,6 @@ export default class ChatAdminLinker {
         if (role === 'owner') {
             await GroupDataBase.updateOwner(chat_id, user_id)
         }
-
-        await db<IChatAdminLink>(legacyTableName)
-            .insert({ user_id, chat_id, role })
-            .onConflict(['user_id', 'chat_id'])
-            .merge(['role'])
     }
 
     static async removeAdmin(chat_id: string, user_id: string) {
@@ -136,9 +125,5 @@ export default class ChatAdminLinker {
         await db('GroupMembers')
             .update({ role: 'member', permissions: '{}' })
             .where({ group_id: chat_id, user_id })
-
-        await db(legacyTableName)
-            .where({ user_id, chat_id })
-            .del()
     }
 }

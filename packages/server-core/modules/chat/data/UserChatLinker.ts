@@ -56,8 +56,6 @@ const summarySelect = [
 ]
 
 const tableName = 'ChatMembers'
-const legacyTableName = 'UserChatLinker'
-
 export default class UserChatLinker {
     static async queryChatsOfUser(user_id: string, options: {
         limit?: number
@@ -206,22 +204,12 @@ export default class UserChatLinker {
         if (chat?.type === 'group') {
             await GroupDataBase.addMember(chat_id, user_id, 'member', '{}', now)
         }
-
-        // 过渡期双写旧表，回滚或旧版本读取仍然可用
-        await db(legacyTableName)
-            .insert({ user_id, chat_id })
-            .onConflict(['user_id', 'chat_id'])
-            .ignore()
     }
 
     static async setUserChatFavourited(user_id: string, chat_id: string, favorite: boolean) {
         await db(tableName)
             .update({ favorited_by_user: favorite })
-            .where({ user_id, chat_id })
-        await db(legacyTableName)
-            .update({ favorited_by_user: favorite })
-            .where({ user_id, chat_id })
-    }
+            .where({ user_id, chat_id })    }
 
     static async unlinkUserAndChat(user_id: string, chat_id: string) {
         const chat = await ChatDataBase.queryChatById(chat_id)
@@ -233,9 +221,5 @@ export default class UserChatLinker {
         if (chat?.type === 'group') {
             await GroupDataBase.removeMember(chat_id, user_id)
         }
-
-        await db(legacyTableName)
-            .where({ user_id, chat_id })
-            .del()
     }
 }

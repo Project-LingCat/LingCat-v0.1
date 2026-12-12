@@ -78,7 +78,7 @@ test('database migrations create the baseline and backfill legacy chat data', as
             });
 
             const [, applied] = await runMigrations();
-            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts', '006_chat_summaries.ts']);
+            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts', '006_chat_summaries.ts', '007_drop_legacy_user_chat_linker.ts', '008_drop_legacy_chat_admin_linker.ts']);
             assert.equal(await db.schema.hasTable('ChatMembers'), true);
             assert.equal(await db.schema.hasColumn('Meetings', 'last_active_at'), true);
             assert.equal(await db.schema.hasColumn('Messages', 'request_key'), true);
@@ -87,6 +87,8 @@ test('database migrations create the baseline and backfill legacy chat data', as
             assert.equal(await db.schema.hasTable('RefreshTokens'), true);
             assert.equal(await db.schema.hasTable('ChatSummaries'), true);
             assert.equal(await db.schema.hasTable('OutboxEvents'), true);
+            assert.equal(await db.schema.hasTable('UserChatLinker'), false);
+            assert.equal(await db.schema.hasTable('ChatAdminLinker'), false);
 
             const members = await db('ChatMembers').orderBy(['chat_id', 'user_id']);
             assert.equal(members.length, 5);
@@ -116,7 +118,7 @@ test('database migrations create the baseline and backfill legacy chat data', as
     })
 })
 
-test('chat and group repositories dual-write the new tables', async t => {
+test('chat and group repositories write the new tables', async t => {
     const dir = await directory()
     t.after(() => rm(dir, { recursive: true, force: true }))
     const source = `
@@ -146,7 +148,6 @@ test('chat and group repositories dual-write the new tables', async t => {
                 (await db('GroupMembers').where('group_id', group).orderBy('user_id').select('user_id', 'role')).map(m => [m.user_id, m.role]),
                 [['u1', 'owner'], ['u2', 'admin']],
             );
-            assert.equal((await db('ChatAdminLinker').where('chat_id', group).count('* as n').first()).n, 2);
             assert.equal(await Admins.isOwner(group, 'u1'), true);
             assert.equal(await Admins.isAdmin(group, 'u2'), true);
             assert.equal(await Admins.checkAdminPermission(group, 'u2', 'kick'), true);
@@ -157,7 +158,6 @@ test('chat and group repositories dual-write the new tables', async t => {
 
             await Links.setUserChatFavourited('u2', group, true);
             assert.equal((await db('ChatMembers').where({ chat_id: group, user_id: 'u2' }).first()).favorited_by_user, 1);
-            assert.equal((await db('UserChatLinker').where({ chat_id: group, user_id: 'u2' }).first()).favorited_by_user, 1);
 
             const direct = await Chat.createOrGetPrivate({ a: 'u2', b: 'u1' });
             assert.deepEqual(await db('DirectChats').where('chat_id', direct).first('user_a_id', 'user_b_id'), {
@@ -171,8 +171,6 @@ test('chat and group repositories dual-write the new tables', async t => {
             await Admins.removeAdmin(group, 'u2');
             assert.equal(await db('ChatMembers').where({ chat_id: group, user_id: 'u2' }).first(), undefined);
             assert.equal(await db('GroupMembers').where({ group_id: group, user_id: 'u2' }).first(), undefined);
-            assert.equal(await db('UserChatLinker').where({ chat_id: group, user_id: 'u2' }).first(), undefined);
-            assert.equal(await db('ChatAdminLinker').where({ chat_id: group, user_id: 'u2' }).first(), undefined);
         } finally { await db.destroy(); }
     `
     await promisify(execFile)(process.execPath, [...process.execArgv, '--input-type=module', '--eval', source], {

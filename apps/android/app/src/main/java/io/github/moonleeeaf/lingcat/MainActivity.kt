@@ -15,6 +15,7 @@ import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.lifecycle.lifecycleScope
 import io.github.moonleeeaf.lingcat.app.NotificationHelper
 import io.github.moonleeeaf.lingcat.data.AccountInfo
+import io.github.moonleeeaf.lingcat.data.DeviceIdentity
 import io.github.moonleeeaf.lingcat.data.AuthStorage
 import io.github.moonleeeaf.lingcat.data.ServerStorage
 import io.github.moonleeeaf.lingcat.net.LingCatClientManager
@@ -161,7 +162,7 @@ class MainActivity : ComponentActivity() {
                     val user = UserApi.queryMyUserInfo(client, token, 15000L)
 
                     // 3. 创建设备会话并保存 refresh token
-                    val sessionId = "android-" + java.util.UUID.randomUUID()
+                    val sessionId = DeviceIdentity.sessionId(this@MainActivity, user.id)
                     val created = UserApi.createSession(client, token, sessionId, sessionId, "LingCat Android", 15000L)
                     val accessToken = created.accessToken.ifEmpty { token }
                     val acc = AccountInfo(

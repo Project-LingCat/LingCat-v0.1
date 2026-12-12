@@ -22,6 +22,7 @@ internal sealed class StoreData
     public int Version { get; set; } = 1;
     public int TextScalePercent { get; set; } = 100;
     public string? ActiveSessionKey { get; set; }
+    public string? DeviceId { get; set; }
     public Dictionary<string, StoredSession> Sessions { get; set; } = new();
     public Dictionary<string, string> ServerPublicKeys { get; set; } = new();
 }
@@ -86,6 +87,19 @@ internal sealed class SessionStore
                 throw;
             }
             return true;
+        }
+    }
+
+    public string GetOrCreateDeviceId()
+    {
+        lock (_lock)
+        {
+            if (string.IsNullOrWhiteSpace(_data.DeviceId))
+            {
+                _data.DeviceId = "desktop-" + Guid.NewGuid();
+                Save();
+            }
+            return _data.DeviceId;
         }
     }
 

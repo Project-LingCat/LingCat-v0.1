@@ -282,6 +282,18 @@ class ClientManagerImpl {
         return this.connectionSessionId
     }
 
+    /** 当前浏览器安装实例的稳定设备 ID */
+    getDeviceId(): string {
+        const key = 'lingcat.deviceId'
+        try {
+            const existing = localStorage.getItem(key)
+            if (existing) return existing
+        } catch { /* ignore */ }
+        const id = 'web-' + randomHex(16)
+        try { localStorage.setItem(key, id) } catch { /* ignore */ }
+        return id
+    }
+
     /**
      * 创建未连接的 LingCatClient 实例。
      * 若未设置过该服务的公钥会抛错——调用方应先做 TOFU 确认。
