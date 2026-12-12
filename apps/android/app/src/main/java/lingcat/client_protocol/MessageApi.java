@@ -2,6 +2,8 @@ package lingcat.client_protocol;
 
 import lingcat.classes.Classes.IMessage;
 import lingcat.protocol.Methods;
+import lingcat.methods.Methods.Recall_Chat_Message_Request;
+import lingcat.methods.Methods.Recall_Chat_Message_Response;
 
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -22,6 +24,25 @@ public final class MessageApi {
             this.hasMore = hasMore;
             this.nextCursor = nextCursor;
         }
+    }
+
+    public static void recallChatMessage(LingCatClient client, String accessToken,
+                                         String chatId, int messageId, long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        Recall_Chat_Message_Request req = Recall_Chat_Message_Request.newBuilder()
+                .setAccessToken(accessToken)
+                .setChatId(chatId)
+                .setMessageId(messageId)
+                .build();
+        byte[] data = ChatApi.await(client, Methods.Recall_Chat_Message_Request,
+                req.toByteArray(), timeoutMs).data;
+        ChatApi.decode(Recall_Chat_Message_Response.parser(), data);
+    }
+
+    public static void recallChatMessage(LingCatClient client, String accessToken,
+                                         String chatId, int messageId)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        recallChatMessage(client, accessToken, chatId, messageId, ChatApi.DEFAULT_TIMEOUT_MS);
     }
 
     public static List<IMessage> getChatMessages(LingCatClient client,

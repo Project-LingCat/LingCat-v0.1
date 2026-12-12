@@ -5,6 +5,24 @@ namespace LingCat.ClientProtocol.Client;
 /// <summary>消息发送、分页与编辑 API。</summary>
 public static class MessageApi
 {
+    public sealed record RecallChatMessageOptions(string AccessToken, string ChatId, uint MessageId, int TimeoutMs = 20000);
+
+    /// <summary>撤回自己发送的消息。</summary>
+    public static Task RecallChatMessageAsync(LingCatClient client, RecallChatMessageOptions options)
+    {
+        var request = new ProtoMethods.Recall_Chat_Message_Request
+        {
+            AccessToken = options.AccessToken,
+            ChatId = options.ChatId,
+            MessageId = options.MessageId,
+        };
+        return client.InvokeAndDecodeAsync(
+            Methods.Recall_Chat_Message_Request,
+            request,
+            ProtoMethods.Recall_Chat_Message_Response.Parser,
+            options.TimeoutMs);
+    }
+
     public sealed record GetChatMessagesOptions(
         string AccessToken,
         string ChatId,

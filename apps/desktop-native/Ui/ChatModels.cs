@@ -50,6 +50,7 @@ internal sealed record ChatMessage
     public string Sender { get; init; } = string.Empty;
     public bool IsMine { get; init; }
     public bool IsSystem { get; init; }
+    public bool IsRecalled { get; init; }
 }
 
 internal static class UiFactory

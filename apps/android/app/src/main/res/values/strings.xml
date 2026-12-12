@@ -37,6 +37,8 @@
     <string name="action_leave">离开</string>
     <string name="action_ok">确认</string>
     <string name="action_reply">回复</string>
+    <string name="action_recall">撤回</string>
+    <string name="message_recalled">消息已撤回</string>
     <string name="action_retry">重试</string>
     <string name="action_save">保存</string>
     <string name="action_search">搜索</string>

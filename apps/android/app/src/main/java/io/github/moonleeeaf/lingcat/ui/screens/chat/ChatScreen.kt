@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Reply
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -1002,13 +1003,22 @@ fun ChatScreen(
                     }
                 )
 
-                if (selectedMessage?.senderUserId == LingCatClientManager.currentUserId && selectedMessage?.system != true) {
+                if (selectedMessage?.senderUserId == LingCatClientManager.currentUserId && selectedMessage?.system != true && selectedMessage?.hasRecalledAt() != true) {
                     ListItem(
                         headlineContent = { Text(stringResource(R.string.action_edit)) },
                         leadingContent = { Icon(Icons.Default.Edit, contentDescription = null) },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clickable {
                             selectedMessage?.let { viewModel.startEditing(it) }
+                            selectedMessage = null
+                        }
+                    )
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.action_recall)) },
+                        leadingContent = { Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null) },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable {
+                            selectedMessage?.let { viewModel.recallMessage(it.id) }
                             selectedMessage = null
                         }
                     )

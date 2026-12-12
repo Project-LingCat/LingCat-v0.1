@@ -187,7 +187,7 @@ internal sealed partial class MainWindowView : Grid
                 var msg = Proto.Receive_Chat_Message_Event.Parser.ParseFrom(package.Data).Msg;
                 if (msg is null || msg.ChatId.Length == 0) return;
                 var message = _chatService.ToMessage(msg.Id, msg.Text, msg.Time, msg.SenderUserId, msg.System,
-                    msg.Entities.Select(ChatService.ToEntity).ToArray());
+                    msg.Entities.Select(ChatService.ToEntity).ToArray(), msg.HasRecalledAt);
                 UiThread.Post(() =>
                 {
                     if (_lifetime.IsCancellationRequested) return;
@@ -212,6 +212,20 @@ internal sealed partial class MainWindowView : Grid
                         _ = NotifyMessageAsync(msg.ChatId, chat, message,
                             DesktopNotifications.ReplyId(message) is { } replyId
                                 ? chat?.Messages.Find(item => item.Id == replyId) : null);
+                });
+                break;
+            case Methods.Message_Recalled_Event:
+                var recall = Proto.Message_Recalled_Event.Parser.ParseFrom(package.Data);
+                UiThread.Post(() =>
+                {
+                    if (_lifetime.IsCancellationRequested || _chats.Find(chat => chat.Id == recall.ChatId) is not { } chat) return;
+                    if (chat.Messages.Find(message => message.Id == recall.MessageId) is { } existing)
+                        ReceiveMessage(chat, existing with { IsRecalled = true, Text = string.Empty, Entities = [] }, replace: true);
+                    if (chat.LastMessageId == recall.MessageId)
+                    {
+                        chat.Snippet = "消息已撤回";
+                        _chatList?.Refresh();
+                    }
                 });
                 break;
             case Methods.Message_Edited_Event:

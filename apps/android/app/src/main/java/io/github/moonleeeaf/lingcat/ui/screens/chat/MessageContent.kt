@@ -69,6 +69,20 @@ fun MessageContent(
     /** 点击消息里的贴纸时打开所属贴纸包 */
     onStickerClick: (packId: String) -> Unit = {},
 ) {
+    if (message.hasRecalledAt()) {
+        Box(
+            Modifier.fillMaxWidth().padding(12.dp),
+            contentAlignment = androidx.compose.ui.Alignment.Center,
+        ) {
+            Text(
+                text = stringResource(R.string.message_recalled),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        return
+    }
+
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 

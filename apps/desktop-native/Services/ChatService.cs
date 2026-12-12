@@ -65,7 +65,8 @@ internal sealed class ChatService(AuthSession session)
             }
         }
         return messages.OrderBy(message => message.Id).Select(message => ToMessage(
-            message.Id, message.Text, message.Time, message.SenderUserId, message.System == true, message.Entities)).ToArray();
+            message.Id, message.Text, message.Time, message.SenderUserId, message.System == true, message.Entities,
+            message.RecalledAt is not null)).ToArray();
     }
 
     public async Task<ChatMessage?> GetMessageAsync(string chatId, uint id)
@@ -90,12 +91,19 @@ internal sealed class ChatService(AuthSession session)
         return (before.Concat(after).ToArray(), beforeHasMore, afterHasMore);
     }
 
-    public ChatMessage ToMessage(uint id, string text, ulong time, string? sender, bool system, IReadOnlyList<MessageEntity>? entities = null) => new()
+    public ChatMessage ToMessage(uint id, string text, ulong time, string? sender, bool system,
+        IReadOnlyList<MessageEntity>? entities = null, bool isRecalled = false) => new()
     {
-        Id = id, Text = text, Time = FormatTime(time), IsSystem = system,
+        Id = id, Text = text, Time = FormatTime(time), IsSystem = system, IsRecalled = isRecalled,
         Sender = sender ?? string.Empty, IsMine = sender == session.User.Id,
         Entities = entities ?? [],
     };
+
+    public async Task RecallMessageAsync(string chatId, uint messageId)
+    {
+        await MessageApi.RecallChatMessageAsync(session.Client,
+            new(session.Stored.Token, chatId, messageId)).ConfigureAwait(false);
+    }
 
     public static MessageEntity ToEntity(Lingcat.Classes.IMessageEntity entity) => new()
     {

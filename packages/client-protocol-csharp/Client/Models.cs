@@ -84,6 +84,7 @@ public record Message
     public ulong Time { get; init; }
     public IReadOnlyList<MessageEntity> Entities { get; init; } = Array.Empty<MessageEntity>();
     public ulong? EditedAt { get; init; }
+    public ulong? RecalledAt { get; init; }
 }
 
 /// <summary>贴纸，对应协议中的 <c>ISticker</c>。</summary>
@@ -261,6 +262,7 @@ internal static class ProtoMapping
         Time = proto.Time,
         Entities = proto.Entities.Select(ToMessageEntity).ToArray(),
         EditedAt = proto.HasEditedAt ? proto.EditedAt : null,
+        RecalledAt = proto.HasRecalledAt ? proto.RecalledAt : null,
     };
 
     public static Sticker ToSticker(ProtoClasses.ISticker proto) => new()

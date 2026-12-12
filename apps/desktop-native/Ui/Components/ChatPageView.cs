@@ -305,7 +305,10 @@ internal sealed partial class ChatPageView
             row.Add(author.Margin(0, 4, 0, 0).GridPosition(0, column));
         }
 
-        var body = richContent.Build(message);
+        var body = message.IsRecalled
+            ? new Label().Text("消息已撤回").FontSize(UiTheme.Type.BodySmall.FontSize)
+                .Foreground(UiTheme.TextMuted).HorizontalAlignment(HorizontalAlignment.Center)
+            : richContent.Build(message);
         var bubble = new MaterialSurface { Variant = MaterialSurfaceVariant.ElevatedCard, Content = body }
             .Padding(message.Entities.Any(entity => entity.Type == "attachment") ? new Thickness(4) : new Thickness(12, 8))
             .HorizontalAlignment(side)
@@ -318,6 +321,7 @@ internal sealed partial class ChatPageView
 
     private void AttachMessageMenu(FrameworkElement bubble, ChatMessage message)
     {
+        if (message.IsRecalled) return;
         var copy = new Command("chat.copy-message", "复制消息");
         bubble.Commands.Register(copy, () =>
         {
@@ -336,6 +340,17 @@ internal sealed partial class ChatPageView
             _editor.CaretPosition = _editor.Text.Length;
         }));
         var menu = new ContextMenu().Item(reply).Item(copy);
+        if (message.IsMine && !message.IsSystem && _chat is not null)
+        {
+            var recall = new Command("chat.recall-message", "撤回消息");
+            var recallChatAtRender = _chat;
+            bubble.Commands.Register(recall, () => Application.Current?.Dispatcher?.BeginInvoke(() =>
+            {
+                if (!ReferenceEquals(_chat, recallChatAtRender)) return;
+                _ = _chatService.RecallMessageAsync(recallChatAtRender.Id, message.Id);
+            }));
+            menu.Item(recall);
+        }
         menu.SetCommandTarget(CommandTarget.From(bubble));
         bubble.ContextMenu(menu);
     }

@@ -137,6 +137,14 @@ class ChatViewModel : ViewModel() {
                             Log.e(TAG, "parse event failed", e)
                         }
                     }
+                    Methods.Message_Recalled_Event -> {
+                        try {
+                            val ev = lingcat.methods.Methods.Message_Recalled_Event.parseFrom(pkg.data)
+                            if (ev.chatId == currentChatId) onMessageRecalled(ev)
+                        } catch (e: Exception) {
+                            Log.e(TAG, "parse recall event failed", e)
+                        }
+                    }
                     // ★ 新增：监听消息编辑事件
                     Methods.Message_Edited_Event -> {
                         try {
@@ -207,6 +215,28 @@ class ChatViewModel : ViewModel() {
                 } finally {
                     isLoadingMembers = false
                 }
+            }
+        }
+    }
+
+    private fun onMessageRecalled(ev: lingcat.methods.Methods.Message_Recalled_Event) {
+        val current = _uiState.value.messages
+        val index = current.indexOfFirst { it.id == ev.messageId }
+        if (index == -1) return
+        val updated = current.toMutableList()
+        updated[index] = current[index].toBuilder().setRecalledAt(ev.recalledAt).build()
+        _uiState.value = _uiState.value.copy(messages = updated)
+    }
+
+    fun recallMessage(messageId: Int) {
+        val client = LingCatClientManager.currentClient ?: return
+        val token = LingCatClientManager.currentToken ?: return
+        val chatId = currentChatId ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                MessageApi.recallChatMessage(client, token, chatId, messageId)
+            } catch (e: Exception) {
+                Log.w(TAG, "recall message failed", e)
             }
         }
     }
