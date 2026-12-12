@@ -1,9 +1,8 @@
 import { LingCatProto, Methods, Package } from 'lingcat-protocol'
 import type ConnectionRegistry from '../realtime/ConnectionRegistry.ts'
 import { broadcastToUserClients } from '../realtime/broadcaster.ts'
-import ChatSummaryDataBase from '../../modules/chat/data/ChatSummaryDataBase.ts'
 import OutboxDataBase from './OutboxDataBase.ts'
-import UserChatLinker from '../../modules/chat/data/UserChatLinker.ts'
+import { ChatSummaryDataBase, UserChatLinker } from '../../modules/chat/index.ts'
 
 export default class OutboxDispatcher {
     private timer?: ReturnType<typeof setInterval>

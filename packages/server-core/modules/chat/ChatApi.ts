@@ -6,7 +6,7 @@ import UserChatLinker from "./data/UserChatLinker.ts"
 import sendError from "../../core/realtime/sendError.ts"
 import ChatDataBase from "./data/ChatDataBase.ts"
 import ChatSummaryDataBase from "./data/ChatSummaryDataBase.ts"
-import UserDataBase from "../users/data/UserDataBase.ts"
+import { UserDataBase } from "../users/index.ts"
 import { broadcastToUserClients } from "../../core/realtime/broadcaster.ts"
 import { IChatToProtoChat } from "./protoMapping.ts"
 

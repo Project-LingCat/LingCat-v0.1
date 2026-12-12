@@ -2,10 +2,9 @@ import { Code, IMessageEntity, LingCatProto, Methods, Package } from "lingcat-pr
 import type { ISendPackageFunction } from "../../core/realtime/ISendPackageFunction.ts"
 import type ConnectionRegistry from "../../core/realtime/ConnectionRegistry.ts"
 import TokenManager from "../../core/auth/TokenManager.ts"
-import UserChatLinker from "../chat/data/UserChatLinker.ts"
 import sendError from "../../core/realtime/sendError.ts"
 import MessageDataBase from "../messaging/data/MessageDataBase.ts"
-import ChatDataBase from "../chat/data/ChatDataBase.ts"
+import { ChatDataBase, UserChatLinker } from "../chat/index.ts"
 import { broadcastToUserClients } from "../../core/realtime/broadcaster.ts"
 
 function protoEntityToIMessageEntity(

@@ -1,6 +1,6 @@
 import { IChat, IChatAdmin, IUser, LingCatProto } from 'lingcat-protocol'
 import UserChatLinker from './data/UserChatLinker.ts'
-import UserDataBase from '../users/data/UserDataBase.ts'
+import { UserDataBase } from '../users/index.ts'
 
 export async function IChatToProtoChat(c: IChat, user_id?: string, isMember?: boolean) {
     let a: LingCatProto.classes.IChat.$Properties = {
