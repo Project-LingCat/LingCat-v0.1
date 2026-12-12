@@ -78,7 +78,7 @@ test('database migrations create the baseline and backfill legacy chat data', as
             });
 
             const [, applied] = await runMigrations();
-            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts', '006_chat_summaries.ts', '007_drop_legacy_user_chat_linker.ts', '008_drop_legacy_chat_admin_linker.ts']);
+            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts', '006_chat_summaries.ts', '007_drop_legacy_user_chat_linker.ts', '008_drop_legacy_chat_admin_linker.ts', '009_notifications.ts']);
             assert.equal(await db.schema.hasTable('ChatMembers'), true);
             assert.equal(await db.schema.hasColumn('Meetings', 'last_active_at'), true);
             assert.equal(await db.schema.hasColumn('Messages', 'request_key'), true);
@@ -89,6 +89,7 @@ test('database migrations create the baseline and backfill legacy chat data', as
             assert.equal(await db.schema.hasTable('OutboxEvents'), true);
             assert.equal(await db.schema.hasTable('UserChatLinker'), false);
             assert.equal(await db.schema.hasTable('ChatAdminLinker'), false);
+            assert.equal(await db.schema.hasTable('Notifications'), true);
 
             const members = await db('ChatMembers').orderBy(['chat_id', 'user_id']);
             assert.equal(members.length, 5);

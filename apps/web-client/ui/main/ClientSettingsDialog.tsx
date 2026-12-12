@@ -5,6 +5,7 @@ import { Dialog } from 'mdui'
 import SwitchUserDialog from './SwitchUserDialog.tsx'
 import ManagePublicKeysDialog from './ManagePublicKeysDialog.tsx'
 import DeviceSessionsDialog from './DeviceSessionsDialog.tsx'
+import NotificationsDialog from './NotificationsDialog.tsx'
 import { setShowBuildInfo, useShowBuildInfo } from '../BuildInfo.tsx'
 
 interface ClientSettingsDialogProps {
@@ -55,6 +56,15 @@ export function ClientSettingsDialog({ ref, onClose }: ClientSettingsDialogProps
                     </mdui-list-item>
                 </motion.div>
                 <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16, delay: 0.04, ease: 'easeOut' }}>
+                    <mdui-list-item
+                        icon="notifications"
+                        rounded
+                        onClick={() => NotificationsDialog.show()}
+                    >
+                        通知
+                    </mdui-list-item>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16, delay: 0.05, ease: 'easeOut' }}>
                     <mdui-list-item
                         icon="devices"
                         rounded

@@ -7,6 +7,7 @@ import OAuthApi from './OAuthApi.ts'
 import E2EApi from './E2EApi.ts'
 import StickerApi from './StickerApi.ts'
 import HttpCryptoClient from './HttpCryptoClient.ts'
+import NotificationApi from './NotificationApi.ts'
 
 import MessageParser from './MessageParser.ts'
 
@@ -20,6 +21,7 @@ export {
     E2EApi,
     StickerApi,
     HttpCryptoClient,
+    NotificationApi,
 
     MessageParser,
 }

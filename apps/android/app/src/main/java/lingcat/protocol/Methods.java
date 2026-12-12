@@ -20,6 +20,10 @@ public class Methods {
     public static final int Revoke_Session_Response = 0xb8;
     public static final int Logout_Request = 0xb9;
     public static final int Logout_Response = 0xba;
+    public static final int List_Notifications_Request = 0xbb;
+    public static final int List_Notifications_Response = 0xbc;
+    public static final int Mark_Notifications_Read_Request = 0xbd;
+    public static final int Mark_Notifications_Read_Response = 0xbe;
     public static final int Request_File_Upload_Request = 0x9;
     public static final int Request_File_Upload_Response = 0x10;
     public static final int Authorize_Request = 0x11;

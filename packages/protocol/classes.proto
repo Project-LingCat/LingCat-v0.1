@@ -146,6 +146,17 @@ message IUserRemark {
     string remark = 2;
 }
 
+message INotification {
+    string id = 1;
+    string type = 2;
+    optional string title = 3;
+    optional string body = 4;
+    optional string chat_id = 5;
+    optional uint32 message_id = 6;
+    uint64 created_at = 7;
+    optional uint64 read_at = 8;
+}
+
 message E2E_PublicKeyItem {
     string user_id = 1;
     string public_key = 2;

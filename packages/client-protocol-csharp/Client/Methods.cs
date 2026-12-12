@@ -26,6 +26,10 @@ public static class Methods
     public const uint Revoke_Session_Response = 0xb8;
     public const uint Logout_Request = 0xb9;
     public const uint Logout_Response = 0xba;
+    public const uint List_Notifications_Request = 0xbb;
+    public const uint List_Notifications_Response = 0xbc;
+    public const uint Mark_Notifications_Read_Request = 0xbd;
+    public const uint Mark_Notifications_Read_Response = 0xbe;
     public const uint Request_File_Upload_Request = 0x9;
     public const uint Request_File_Upload_Response = 0x10;
     public const uint Authorize_Request = 0x11;

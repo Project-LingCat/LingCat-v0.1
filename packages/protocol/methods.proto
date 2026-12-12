@@ -120,6 +120,26 @@ message Logout_Request {
 
 message Logout_Response {}
 
+message List_Notifications_Request {
+    string access_token = 1;
+    optional uint32 limit = 2;
+}
+
+message List_Notifications_Response {
+    repeated lingcat.classes.INotification notifications = 1;
+    uint32 unread_count = 2;
+}
+
+message Mark_Notifications_Read_Request {
+    string access_token = 1;
+    repeated string ids = 2;
+    optional bool all = 3;
+}
+
+message Mark_Notifications_Read_Response {
+    uint32 unread_count = 1;
+}
+
 message Request_File_Upload_Request {
     string access_token = 1;
 }

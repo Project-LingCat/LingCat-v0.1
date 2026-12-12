@@ -5254,6 +5254,537 @@ export const lingcat = $root.lingcat = (() => {
             return IUserRemark;
         })();
 
+        classes.INotification = (function() {
+
+            /**
+             * Properties of a INotification.
+             * @typedef {Object} lingcat.classes.INotification.$Properties
+             * @property {string|null} [id] INotification id
+             * @property {string|null} [type] INotification type
+             * @property {string|null} [title] INotification title
+             * @property {string|null} [body] INotification body
+             * @property {string|null} [chatId] INotification chatId
+             * @property {number|null} [messageId] INotification messageId
+             * @property {number|Long|null} [createdAt] INotification createdAt
+             * @property {number|Long|null} [readAt] INotification readAt
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a INotification.
+             * @memberof lingcat.classes
+             * @interface IINotification
+             * @augments lingcat.classes.INotification.$Properties
+             * @deprecated Use lingcat.classes.INotification.$Properties instead.
+             */
+
+            /**
+             * Shape of a INotification.
+             * @typedef {lingcat.classes.INotification.$Properties} lingcat.classes.INotification.$Shape
+             */
+
+            /**
+             * Constructs a new INotification.
+             * @memberof lingcat.classes
+             * @classdesc Represents a INotification.
+             * @constructor
+             * @param {lingcat.classes.INotification.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const INotification = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * INotification id.
+             * @member {string} id
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.id = "";
+
+            /**
+             * INotification type.
+             * @member {string} type
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.type = "";
+
+            /**
+             * INotification title.
+             * @member {string|null|undefined} title
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.title = null;
+
+            /**
+             * INotification body.
+             * @member {string|null|undefined} body
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.body = null;
+
+            /**
+             * INotification chatId.
+             * @member {string|null|undefined} chatId
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.chatId = null;
+
+            /**
+             * INotification messageId.
+             * @member {number|null|undefined} messageId
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.messageId = null;
+
+            /**
+             * INotification createdAt.
+             * @member {number|Long} createdAt
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.createdAt = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+            /**
+             * INotification readAt.
+             * @member {number|Long|null|undefined} readAt
+             * @memberof lingcat.classes.INotification
+             * @instance
+             */
+            INotification.prototype.readAt = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(INotification.prototype, "_title", {
+                get: $util.oneOfGetter($oneOfFields = ["title"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(INotification.prototype, "_body", {
+                get: $util.oneOfGetter($oneOfFields = ["body"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(INotification.prototype, "_chatId", {
+                get: $util.oneOfGetter($oneOfFields = ["chatId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(INotification.prototype, "_messageId", {
+                get: $util.oneOfGetter($oneOfFields = ["messageId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(INotification.prototype, "_readAt", {
+                get: $util.oneOfGetter($oneOfFields = ["readAt"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new INotification instance using the specified properties.
+             * @function create
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {lingcat.classes.INotification.$Properties=} [properties] Properties to set
+             * @returns {lingcat.classes.INotification} INotification instance
+             * @type {{
+             *   (properties: lingcat.classes.INotification.$Shape): lingcat.classes.INotification & lingcat.classes.INotification.$Shape;
+             *   (properties?: lingcat.classes.INotification.$Properties): lingcat.classes.INotification;
+             * }}
+             */
+            INotification.create = function(properties) {
+                return new INotification(properties);
+            };
+
+            /**
+             * Encodes the specified INotification message. Does not implicitly {@link lingcat.classes.INotification.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {lingcat.classes.INotification.$Properties} message INotification message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            INotification.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.id != null && $Object.hasOwnProperty.call(message, "id") && message.id !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
+                if (message.type != null && $Object.hasOwnProperty.call(message, "type") && message.type !== "")
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.type);
+                if (message.title != null && $Object.hasOwnProperty.call(message, "title"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.title);
+                if (message.body != null && $Object.hasOwnProperty.call(message, "body"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.body);
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.chatId);
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).uint32(message.messageId);
+                if (message.createdAt != null && $Object.hasOwnProperty.call(message, "createdAt") && (typeof message.createdAt === "object" ? message.createdAt.low || message.createdAt.high : message.createdAt !== 0))
+                    writer.uint32(/* id 7, wireType 0 =*/56).uint64(message.createdAt);
+                if (message.readAt != null && $Object.hasOwnProperty.call(message, "readAt"))
+                    writer.uint32(/* id 8, wireType 0 =*/64).uint64(message.readAt);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified INotification message, length delimited. Does not implicitly {@link lingcat.classes.INotification.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {lingcat.classes.INotification.$Properties} message INotification message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            INotification.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a INotification message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.classes.INotification & lingcat.classes.INotification.$Shape} INotification
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            INotification.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.classes.INotification();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.id = value;
+                            else
+                                delete message.id;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.type = value;
+                            else
+                                delete message.type;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.title = reader.stringVerify();
+                            message._title = "title";
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 2)
+                                break;
+                            message.body = reader.stringVerify();
+                            message._body = "body";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 2)
+                                break;
+                            message.chatId = reader.stringVerify();
+                            message._chatId = "chatId";
+                            continue;
+                        }
+                    case 6: {
+                            if (wireType !== 0)
+                                break;
+                            message.messageId = reader.uint32();
+                            message._messageId = "messageId";
+                            continue;
+                        }
+                    case 7: {
+                            if (wireType !== 0)
+                                break;
+                            if (typeof (value = reader.uint64()) === "object" ? value.low || value.high : value !== 0)
+                                message.createdAt = value;
+                            else
+                                delete message.createdAt;
+                            continue;
+                        }
+                    case 8: {
+                            if (wireType !== 0)
+                                break;
+                            message.readAt = reader.uint64();
+                            message._readAt = "readAt";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a INotification message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.classes.INotification & lingcat.classes.INotification.$Shape} INotification
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            INotification.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a INotification message.
+             * @function verify
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            INotification.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.id != null && $Object.hasOwnProperty.call(message, "id"))
+                    if (!$util.isString(message.id))
+                        return "id: string expected";
+                if (message.type != null && $Object.hasOwnProperty.call(message, "type"))
+                    if (!$util.isString(message.type))
+                        return "type: string expected";
+                if (message.title != null && $Object.hasOwnProperty.call(message, "title")) {
+                    properties._title = 1;
+                    if (!$util.isString(message.title))
+                        return "title: string expected";
+                }
+                if (message.body != null && $Object.hasOwnProperty.call(message, "body")) {
+                    properties._body = 1;
+                    if (!$util.isString(message.body))
+                        return "body: string expected";
+                }
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId")) {
+                    properties._chatId = 1;
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                }
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId")) {
+                    properties._messageId = 1;
+                    if (!$util.isInteger(message.messageId))
+                        return "messageId: integer expected";
+                }
+                if (message.createdAt != null && $Object.hasOwnProperty.call(message, "createdAt"))
+                    if (!$util.isInteger(message.createdAt) && !(message.createdAt && $util.isInteger(message.createdAt.low) && $util.isInteger(message.createdAt.high)))
+                        return "createdAt: integer|Long expected";
+                if (message.readAt != null && $Object.hasOwnProperty.call(message, "readAt")) {
+                    properties._readAt = 1;
+                    if (!$util.isInteger(message.readAt) && !(message.readAt && $util.isInteger(message.readAt.low) && $util.isInteger(message.readAt.high)))
+                        return "readAt: integer|Long expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a INotification message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.classes.INotification} INotification
+             */
+            INotification.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.classes.INotification)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.classes.INotification: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.classes.INotification();
+                if (object.id != null)
+                    if (typeof object.id !== "string" || object.id.length)
+                        message.id = $String(object.id);
+                if (object.type != null)
+                    if (typeof object.type !== "string" || object.type.length)
+                        message.type = $String(object.type);
+                if (object.title != null)
+                    message.title = $String(object.title);
+                if (object.body != null)
+                    message.body = $String(object.body);
+                if (object.chatId != null)
+                    message.chatId = $String(object.chatId);
+                if (object.messageId != null)
+                    message.messageId = object.messageId >>> 0;
+                if (object.createdAt != null)
+                    if (typeof object.createdAt === "object" ? object.createdAt.low || object.createdAt.high : $Number(object.createdAt) !== 0)
+                        if ($util.Long)
+                            message.createdAt = $util.Long.fromValue(object.createdAt, true);
+                        else if (typeof object.createdAt === "string")
+                            message.createdAt = $parseInt(object.createdAt, 10);
+                        else if (typeof object.createdAt === "number")
+                            message.createdAt = object.createdAt;
+                        else if (typeof object.createdAt === "object")
+                            message.createdAt = new $util.LongBits(object.createdAt.low >>> 0, object.createdAt.high >>> 0).toNumber(true);
+                if (object.readAt != null)
+                    if ($util.Long)
+                        message.readAt = $util.Long.fromValue(object.readAt, true);
+                    else if (typeof object.readAt === "string")
+                        message.readAt = $parseInt(object.readAt, 10);
+                    else if (typeof object.readAt === "number")
+                        message.readAt = object.readAt;
+                    else if (typeof object.readAt === "object")
+                        message.readAt = new $util.LongBits(object.readAt.low >>> 0, object.readAt.high >>> 0).toNumber(true);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a INotification message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {lingcat.classes.INotification} message INotification
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            INotification.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.id = "";
+                    object.type = "";
+                    if ($util.Long) {
+                        let long = new $util.Long(0, 0, true);
+                        object.createdAt = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                    } else
+                        object.createdAt = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                }
+                if (message.id != null && $Object.hasOwnProperty.call(message, "id"))
+                    object.id = message.id;
+                if (message.type != null && $Object.hasOwnProperty.call(message, "type"))
+                    object.type = message.type;
+                if (message.title != null && $Object.hasOwnProperty.call(message, "title"))
+                    object.title = message.title;
+                if (message.body != null && $Object.hasOwnProperty.call(message, "body"))
+                    object.body = message.body;
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    object.messageId = message.messageId;
+                if (message.createdAt != null && $Object.hasOwnProperty.call(message, "createdAt"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.createdAt = typeof message.createdAt === "number" ? $BigInt(message.createdAt) : $util.Long.fromBits(message.createdAt.low >>> 0, message.createdAt.high >>> 0, true).toBigInt();
+                    else if (typeof message.createdAt === "number")
+                        object.createdAt = options.longs === $String ? $String(message.createdAt) : message.createdAt;
+                    else
+                        object.createdAt = options.longs === $String ? $util.Long.prototype.toString.call(message.createdAt) : options.longs === $Number ? new $util.LongBits(message.createdAt.low >>> 0, message.createdAt.high >>> 0).toNumber(true) : message.createdAt;
+                if (message.readAt != null && $Object.hasOwnProperty.call(message, "readAt"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.readAt = typeof message.readAt === "number" ? $BigInt(message.readAt) : $util.Long.fromBits(message.readAt.low >>> 0, message.readAt.high >>> 0, true).toBigInt();
+                    else if (typeof message.readAt === "number")
+                        object.readAt = options.longs === $String ? $String(message.readAt) : message.readAt;
+                    else
+                        object.readAt = options.longs === $String ? $util.Long.prototype.toString.call(message.readAt) : options.longs === $Number ? new $util.LongBits(message.readAt.low >>> 0, message.readAt.high >>> 0).toNumber(true) : message.readAt;
+                return object;
+            };
+
+            /**
+             * Converts this INotification to JSON.
+             * @function toJSON
+             * @memberof lingcat.classes.INotification
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            INotification.prototype.toJSON = function() {
+                return INotification.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for INotification
+             * @function getTypeUrl
+             * @memberof lingcat.classes.INotification
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            INotification.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.classes.INotification";
+            };
+
+            return INotification;
+        })();
+
         classes.E2E_PublicKeyItem = (function() {
 
             /**
@@ -13351,6 +13882,1269 @@ export const lingcat = $root.lingcat = (() => {
             };
 
             return Logout_Response;
+        })();
+
+        methods.List_Notifications_Request = (function() {
+
+            /**
+             * Properties of a List_Notifications_Request.
+             * @typedef {Object} lingcat.methods.List_Notifications_Request.$Properties
+             * @property {string|null} [accessToken] List_Notifications_Request accessToken
+             * @property {number|null} [limit] List_Notifications_Request limit
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a List_Notifications_Request.
+             * @memberof lingcat.methods
+             * @interface IList_Notifications_Request
+             * @augments lingcat.methods.List_Notifications_Request.$Properties
+             * @deprecated Use lingcat.methods.List_Notifications_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a List_Notifications_Request.
+             * @typedef {lingcat.methods.List_Notifications_Request.$Properties} lingcat.methods.List_Notifications_Request.$Shape
+             */
+
+            /**
+             * Constructs a new List_Notifications_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a List_Notifications_Request.
+             * @constructor
+             * @param {lingcat.methods.List_Notifications_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const List_Notifications_Request = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * List_Notifications_Request accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @instance
+             */
+            List_Notifications_Request.prototype.accessToken = "";
+
+            /**
+             * List_Notifications_Request limit.
+             * @member {number|null|undefined} limit
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @instance
+             */
+            List_Notifications_Request.prototype.limit = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(List_Notifications_Request.prototype, "_limit", {
+                get: $util.oneOfGetter($oneOfFields = ["limit"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new List_Notifications_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {lingcat.methods.List_Notifications_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.List_Notifications_Request} List_Notifications_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.List_Notifications_Request.$Shape): lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape;
+             *   (properties?: lingcat.methods.List_Notifications_Request.$Properties): lingcat.methods.List_Notifications_Request;
+             * }}
+             */
+            List_Notifications_Request.create = function(properties) {
+                return new List_Notifications_Request(properties);
+            };
+
+            /**
+             * Encodes the specified List_Notifications_Request message. Does not implicitly {@link lingcat.methods.List_Notifications_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {lingcat.methods.List_Notifications_Request.$Properties} message List_Notifications_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            List_Notifications_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.limit != null && $Object.hasOwnProperty.call(message, "limit"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.limit);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified List_Notifications_Request message, length delimited. Does not implicitly {@link lingcat.methods.List_Notifications_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {lingcat.methods.List_Notifications_Request.$Properties} message List_Notifications_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            List_Notifications_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a List_Notifications_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape} List_Notifications_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            List_Notifications_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.List_Notifications_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.limit = reader.uint32();
+                            message._limit = "limit";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a List_Notifications_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape} List_Notifications_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            List_Notifications_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a List_Notifications_Request message.
+             * @function verify
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            List_Notifications_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.limit != null && $Object.hasOwnProperty.call(message, "limit")) {
+                    properties._limit = 1;
+                    if (!$util.isInteger(message.limit))
+                        return "limit: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a List_Notifications_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.List_Notifications_Request} List_Notifications_Request
+             */
+            List_Notifications_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.List_Notifications_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.List_Notifications_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.List_Notifications_Request();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.limit != null)
+                    message.limit = object.limit >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a List_Notifications_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {lingcat.methods.List_Notifications_Request} message List_Notifications_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            List_Notifications_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.accessToken = "";
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.limit != null && $Object.hasOwnProperty.call(message, "limit"))
+                    object.limit = message.limit;
+                return object;
+            };
+
+            /**
+             * Converts this List_Notifications_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            List_Notifications_Request.prototype.toJSON = function() {
+                return List_Notifications_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for List_Notifications_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.List_Notifications_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            List_Notifications_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.List_Notifications_Request";
+            };
+
+            return List_Notifications_Request;
+        })();
+
+        methods.List_Notifications_Response = (function() {
+
+            /**
+             * Properties of a List_Notifications_Response.
+             * @typedef {Object} lingcat.methods.List_Notifications_Response.$Properties
+             * @property {Array.<lingcat.classes.INotification.$Properties>|null} [notifications] List_Notifications_Response notifications
+             * @property {number|null} [unreadCount] List_Notifications_Response unreadCount
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a List_Notifications_Response.
+             * @memberof lingcat.methods
+             * @interface IList_Notifications_Response
+             * @augments lingcat.methods.List_Notifications_Response.$Properties
+             * @deprecated Use lingcat.methods.List_Notifications_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a List_Notifications_Response.
+             * @typedef {lingcat.methods.List_Notifications_Response.$Properties} lingcat.methods.List_Notifications_Response.$Shape
+             */
+
+            /**
+             * Constructs a new List_Notifications_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a List_Notifications_Response.
+             * @constructor
+             * @param {lingcat.methods.List_Notifications_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const List_Notifications_Response = function (properties) {
+                this.notifications = [];
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * List_Notifications_Response notifications.
+             * @member {Array.<lingcat.classes.INotification.$Properties>} notifications
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @instance
+             */
+            List_Notifications_Response.prototype.notifications = $util.emptyArray;
+
+            /**
+             * List_Notifications_Response unreadCount.
+             * @member {number} unreadCount
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @instance
+             */
+            List_Notifications_Response.prototype.unreadCount = 0;
+
+            /**
+             * Creates a new List_Notifications_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {lingcat.methods.List_Notifications_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.List_Notifications_Response} List_Notifications_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.List_Notifications_Response.$Shape): lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape;
+             *   (properties?: lingcat.methods.List_Notifications_Response.$Properties): lingcat.methods.List_Notifications_Response;
+             * }}
+             */
+            List_Notifications_Response.create = function(properties) {
+                return new List_Notifications_Response(properties);
+            };
+
+            /**
+             * Encodes the specified List_Notifications_Response message. Does not implicitly {@link lingcat.methods.List_Notifications_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {lingcat.methods.List_Notifications_Response.$Properties} message List_Notifications_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            List_Notifications_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.notifications != null && message.notifications.length)
+                    for (let i = 0; i < message.notifications.length; ++i)
+                        $root.lingcat.classes.INotification.encode(message.notifications[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount") && message.unreadCount !== 0)
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.unreadCount);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified List_Notifications_Response message, length delimited. Does not implicitly {@link lingcat.methods.List_Notifications_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {lingcat.methods.List_Notifications_Response.$Properties} message List_Notifications_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            List_Notifications_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a List_Notifications_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape} List_Notifications_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            List_Notifications_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.List_Notifications_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if (!(message.notifications && message.notifications.length))
+                                message.notifications = [];
+                            message.notifications.push($root.lingcat.classes.INotification.decode(reader, reader.size(), $undefined, _depth + 1));
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.uint32())
+                                message.unreadCount = value;
+                            else
+                                delete message.unreadCount;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a List_Notifications_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape} List_Notifications_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            List_Notifications_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a List_Notifications_Response message.
+             * @function verify
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            List_Notifications_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.notifications != null && $Object.hasOwnProperty.call(message, "notifications")) {
+                    if (!$Array.isArray(message.notifications))
+                        return "notifications: array expected";
+                    for (let i = 0; i < message.notifications.length; ++i) {
+                        let error = $root.lingcat.classes.INotification.verify(message.notifications[i], _depth + 1);
+                        if (error)
+                            return "notifications." + error;
+                    }
+                }
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount"))
+                    if (!$util.isInteger(message.unreadCount))
+                        return "unreadCount: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates a List_Notifications_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.List_Notifications_Response} List_Notifications_Response
+             */
+            List_Notifications_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.List_Notifications_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.List_Notifications_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.List_Notifications_Response();
+                if (object.notifications) {
+                    if (!$Array.isArray(object.notifications))
+                        throw $TypeError(".lingcat.methods.List_Notifications_Response.notifications: array expected");
+                    message.notifications = $Array(object.notifications.length);
+                    for (let i = 0; i < object.notifications.length; ++i) {
+                        if (!$util.isObject(object.notifications[i]))
+                            throw $TypeError(".lingcat.methods.List_Notifications_Response.notifications: object expected");
+                        message.notifications[i] = $root.lingcat.classes.INotification.fromObject(object.notifications[i], _depth + 1);
+                    }
+                }
+                if (object.unreadCount != null)
+                    if ($Number(object.unreadCount) !== 0)
+                        message.unreadCount = object.unreadCount >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a List_Notifications_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {lingcat.methods.List_Notifications_Response} message List_Notifications_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            List_Notifications_Response.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.arrays || options.defaults)
+                    object.notifications = [];
+                if (options.defaults)
+                    object.unreadCount = 0;
+                if (message.notifications && message.notifications.length) {
+                    object.notifications = $Array(message.notifications.length);
+                    for (let j = 0; j < message.notifications.length; ++j)
+                        object.notifications[j] = $root.lingcat.classes.INotification.toObject(message.notifications[j], options, _depth + 1);
+                }
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount"))
+                    object.unreadCount = message.unreadCount;
+                return object;
+            };
+
+            /**
+             * Converts this List_Notifications_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            List_Notifications_Response.prototype.toJSON = function() {
+                return List_Notifications_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for List_Notifications_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.List_Notifications_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            List_Notifications_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.List_Notifications_Response";
+            };
+
+            return List_Notifications_Response;
+        })();
+
+        methods.Mark_Notifications_Read_Request = (function() {
+
+            /**
+             * Properties of a Mark_Notifications_Read_Request.
+             * @typedef {Object} lingcat.methods.Mark_Notifications_Read_Request.$Properties
+             * @property {string|null} [accessToken] Mark_Notifications_Read_Request accessToken
+             * @property {Array.<string>|null} [ids] Mark_Notifications_Read_Request ids
+             * @property {boolean|null} [all] Mark_Notifications_Read_Request all
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Mark_Notifications_Read_Request.
+             * @memberof lingcat.methods
+             * @interface IMark_Notifications_Read_Request
+             * @augments lingcat.methods.Mark_Notifications_Read_Request.$Properties
+             * @deprecated Use lingcat.methods.Mark_Notifications_Read_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a Mark_Notifications_Read_Request.
+             * @typedef {lingcat.methods.Mark_Notifications_Read_Request.$Properties} lingcat.methods.Mark_Notifications_Read_Request.$Shape
+             */
+
+            /**
+             * Constructs a new Mark_Notifications_Read_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Mark_Notifications_Read_Request.
+             * @constructor
+             * @param {lingcat.methods.Mark_Notifications_Read_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Mark_Notifications_Read_Request = function (properties) {
+                this.ids = [];
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Mark_Notifications_Read_Request accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @instance
+             */
+            Mark_Notifications_Read_Request.prototype.accessToken = "";
+
+            /**
+             * Mark_Notifications_Read_Request ids.
+             * @member {Array.<string>} ids
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @instance
+             */
+            Mark_Notifications_Read_Request.prototype.ids = $util.emptyArray;
+
+            /**
+             * Mark_Notifications_Read_Request all.
+             * @member {boolean|null|undefined} all
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @instance
+             */
+            Mark_Notifications_Read_Request.prototype.all = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Mark_Notifications_Read_Request.prototype, "_all", {
+                get: $util.oneOfGetter($oneOfFields = ["all"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new Mark_Notifications_Read_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Mark_Notifications_Read_Request} Mark_Notifications_Read_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.Mark_Notifications_Read_Request.$Shape): lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape;
+             *   (properties?: lingcat.methods.Mark_Notifications_Read_Request.$Properties): lingcat.methods.Mark_Notifications_Read_Request;
+             * }}
+             */
+            Mark_Notifications_Read_Request.create = function(properties) {
+                return new Mark_Notifications_Read_Request(properties);
+            };
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Request message. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Request.$Properties} message Mark_Notifications_Read_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Notifications_Read_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.ids != null && message.ids.length)
+                    for (let i = 0; i < message.ids.length; ++i)
+                        writer.uint32(/* id 2, wireType 2 =*/18).string(message.ids[i]);
+                if (message.all != null && $Object.hasOwnProperty.call(message, "all"))
+                    writer.uint32(/* id 3, wireType 0 =*/24).bool(message.all);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Request message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Request.$Properties} message Mark_Notifications_Read_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Notifications_Read_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Mark_Notifications_Read_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape} Mark_Notifications_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Notifications_Read_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Mark_Notifications_Read_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if (!(message.ids && message.ids.length))
+                                message.ids = [];
+                            message.ids.push(reader.stringVerify());
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            message.all = reader.bool();
+                            message._all = "all";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Mark_Notifications_Read_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape} Mark_Notifications_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Notifications_Read_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Mark_Notifications_Read_Request message.
+             * @function verify
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Mark_Notifications_Read_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.ids != null && $Object.hasOwnProperty.call(message, "ids")) {
+                    if (!$Array.isArray(message.ids))
+                        return "ids: array expected";
+                    for (let i = 0; i < message.ids.length; ++i)
+                        if (!$util.isString(message.ids[i]))
+                            return "ids: string[] expected";
+                }
+                if (message.all != null && $Object.hasOwnProperty.call(message, "all")) {
+                    properties._all = 1;
+                    if (typeof message.all !== "boolean")
+                        return "all: boolean expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a Mark_Notifications_Read_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Mark_Notifications_Read_Request} Mark_Notifications_Read_Request
+             */
+            Mark_Notifications_Read_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Mark_Notifications_Read_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Mark_Notifications_Read_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Mark_Notifications_Read_Request();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.ids) {
+                    if (!$Array.isArray(object.ids))
+                        throw $TypeError(".lingcat.methods.Mark_Notifications_Read_Request.ids: array expected");
+                    message.ids = $Array(object.ids.length);
+                    for (let i = 0; i < object.ids.length; ++i)
+                        message.ids[i] = $String(object.ids[i]);
+                }
+                if (object.all != null)
+                    message.all = $Boolean(object.all);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Mark_Notifications_Read_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Request} message Mark_Notifications_Read_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Mark_Notifications_Read_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.arrays || options.defaults)
+                    object.ids = [];
+                if (options.defaults)
+                    object.accessToken = "";
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.ids && message.ids.length) {
+                    object.ids = $Array(message.ids.length);
+                    for (let j = 0; j < message.ids.length; ++j)
+                        object.ids[j] = message.ids[j];
+                }
+                if (message.all != null && $Object.hasOwnProperty.call(message, "all"))
+                    object.all = message.all;
+                return object;
+            };
+
+            /**
+             * Converts this Mark_Notifications_Read_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Mark_Notifications_Read_Request.prototype.toJSON = function() {
+                return Mark_Notifications_Read_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Mark_Notifications_Read_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Mark_Notifications_Read_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Mark_Notifications_Read_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Mark_Notifications_Read_Request";
+            };
+
+            return Mark_Notifications_Read_Request;
+        })();
+
+        methods.Mark_Notifications_Read_Response = (function() {
+
+            /**
+             * Properties of a Mark_Notifications_Read_Response.
+             * @typedef {Object} lingcat.methods.Mark_Notifications_Read_Response.$Properties
+             * @property {number|null} [unreadCount] Mark_Notifications_Read_Response unreadCount
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Mark_Notifications_Read_Response.
+             * @memberof lingcat.methods
+             * @interface IMark_Notifications_Read_Response
+             * @augments lingcat.methods.Mark_Notifications_Read_Response.$Properties
+             * @deprecated Use lingcat.methods.Mark_Notifications_Read_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a Mark_Notifications_Read_Response.
+             * @typedef {lingcat.methods.Mark_Notifications_Read_Response.$Properties} lingcat.methods.Mark_Notifications_Read_Response.$Shape
+             */
+
+            /**
+             * Constructs a new Mark_Notifications_Read_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Mark_Notifications_Read_Response.
+             * @constructor
+             * @param {lingcat.methods.Mark_Notifications_Read_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Mark_Notifications_Read_Response = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Mark_Notifications_Read_Response unreadCount.
+             * @member {number} unreadCount
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @instance
+             */
+            Mark_Notifications_Read_Response.prototype.unreadCount = 0;
+
+            /**
+             * Creates a new Mark_Notifications_Read_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Mark_Notifications_Read_Response} Mark_Notifications_Read_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.Mark_Notifications_Read_Response.$Shape): lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape;
+             *   (properties?: lingcat.methods.Mark_Notifications_Read_Response.$Properties): lingcat.methods.Mark_Notifications_Read_Response;
+             * }}
+             */
+            Mark_Notifications_Read_Response.create = function(properties) {
+                return new Mark_Notifications_Read_Response(properties);
+            };
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Response message. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Response.$Properties} message Mark_Notifications_Read_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Notifications_Read_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount") && message.unreadCount !== 0)
+                    writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.unreadCount);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Response message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Response.$Properties} message Mark_Notifications_Read_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Notifications_Read_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Mark_Notifications_Read_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape} Mark_Notifications_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Notifications_Read_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Mark_Notifications_Read_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.uint32())
+                                message.unreadCount = value;
+                            else
+                                delete message.unreadCount;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Mark_Notifications_Read_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape} Mark_Notifications_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Notifications_Read_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Mark_Notifications_Read_Response message.
+             * @function verify
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Mark_Notifications_Read_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount"))
+                    if (!$util.isInteger(message.unreadCount))
+                        return "unreadCount: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates a Mark_Notifications_Read_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Mark_Notifications_Read_Response} Mark_Notifications_Read_Response
+             */
+            Mark_Notifications_Read_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Mark_Notifications_Read_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Mark_Notifications_Read_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Mark_Notifications_Read_Response();
+                if (object.unreadCount != null)
+                    if ($Number(object.unreadCount) !== 0)
+                        message.unreadCount = object.unreadCount >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Mark_Notifications_Read_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Notifications_Read_Response} message Mark_Notifications_Read_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Mark_Notifications_Read_Response.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.unreadCount = 0;
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount"))
+                    object.unreadCount = message.unreadCount;
+                return object;
+            };
+
+            /**
+             * Converts this Mark_Notifications_Read_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Mark_Notifications_Read_Response.prototype.toJSON = function() {
+                return Mark_Notifications_Read_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Mark_Notifications_Read_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Mark_Notifications_Read_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Mark_Notifications_Read_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Mark_Notifications_Read_Response";
+            };
+
+            return Mark_Notifications_Read_Response;
         })();
 
         methods.Request_File_Upload_Request = (function() {

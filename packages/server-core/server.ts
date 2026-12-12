@@ -22,6 +22,8 @@ import { fileTypeFromFile } from 'file-type'
 import ChatApi from './modules/chat/ChatApi.ts'
 import MessageApi from './modules/messaging/MessageApi.ts'
 import GroupApi from './modules/groups/GroupApi.ts'
+import { PresenceApi } from './modules/presence/index.ts'
+import { NotificationsApi } from './modules/notifications/index.ts'
 import MeetingApi, { meetingParticipantPoller } from './modules/calls/MeetingApi.ts'
 import OAuthApi from './modules/users/OAuthApi.ts'
 import { registerOAuthRoutes, enabledProviders } from './modules/users/oauth.ts'
@@ -384,6 +386,8 @@ export default function createLingCatServer(base_data_path: string) {
         .register(({ sendPackage, mPackage, connections }) => ChatApi.onCall(sendPackage, mPackage, connections))
         .register(({ sendPackage, mPackage, connections }) => MessageApi.onCall(sendPackage, mPackage, connections))
         .register(({ sendPackage, mPackage, connections }) => GroupApi.onCall(sendPackage, mPackage, connections))
+        .register(({ sendPackage, mPackage, connections }) => PresenceApi.onCall(sendPackage, mPackage, connections))
+        .register(({ sendPackage, mPackage, connections }) => NotificationsApi.onCall(sendPackage, mPackage, connections))
         .register(({ sendPackage, mPackage, connections }) => MeetingApi.onCall(sendPackage, mPackage, connections))
         .register(({ sendPackage, mPackage }) => OAuthApi.onCall(sendPackage, mPackage))
         .register(({ sendPackage, mPackage }) => FileApi.onCall(sendPackage, mPackage))

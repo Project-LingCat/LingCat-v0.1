@@ -1679,6 +1679,165 @@ export namespace lingcat {
         }
 
         /**
+         * Properties of a INotification.
+         * @deprecated Use lingcat.classes.INotification.$Properties instead.
+         */
+        interface IINotification extends lingcat.classes.INotification.$Properties {
+        }
+
+        /** Represents a INotification. */
+        class INotification {
+
+            /**
+             * Constructs a new INotification.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.classes.INotification.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** INotification id. */
+            id: string;
+
+            /** INotification type. */
+            type: string;
+
+            /** INotification title. */
+            title?: (string|null);
+
+            /** INotification body. */
+            body?: (string|null);
+
+            /** INotification chatId. */
+            chatId?: (string|null);
+
+            /** INotification messageId. */
+            messageId?: (number|null);
+
+            /** INotification createdAt. */
+            createdAt: (number|Long);
+
+            /** INotification readAt. */
+            readAt?: (number|Long|null);
+
+            /**
+             * Creates a new INotification instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns INotification instance
+             */
+            static create(properties: lingcat.classes.INotification.$Shape): lingcat.classes.INotification & lingcat.classes.INotification.$Shape;
+            static create(properties?: lingcat.classes.INotification.$Properties): lingcat.classes.INotification;
+
+            /**
+             * Encodes the specified INotification message. Does not implicitly {@link lingcat.classes.INotification.verify|verify} messages.
+             * @param message INotification message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.classes.INotification.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified INotification message, length delimited. Does not implicitly {@link lingcat.classes.INotification.verify|verify} messages.
+             * @param message INotification message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.classes.INotification.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a INotification message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.classes.INotification & lingcat.classes.INotification.$Shape} INotification
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.classes.INotification & lingcat.classes.INotification.$Shape;
+
+            /**
+             * Decodes a INotification message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.classes.INotification & lingcat.classes.INotification.$Shape} INotification
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.classes.INotification & lingcat.classes.INotification.$Shape;
+
+            /**
+             * Verifies a INotification message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a INotification message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns INotification
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.classes.INotification;
+
+            /**
+             * Creates a plain object from a INotification message. Also converts values to other types if specified.
+             * @param message INotification
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.classes.INotification, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this INotification to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for INotification
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace INotification {
+
+            /** Properties of a INotification. */
+            interface $Properties {
+
+                /** INotification id */
+                id?: (string|null);
+
+                /** INotification type */
+                type?: (string|null);
+
+                /** INotification title */
+                title?: (string|null);
+
+                /** INotification body */
+                body?: (string|null);
+
+                /** INotification chatId */
+                chatId?: (string|null);
+
+                /** INotification messageId */
+                messageId?: (number|null);
+
+                /** INotification createdAt */
+                createdAt?: (number|Long|null);
+
+                /** INotification readAt */
+                readAt?: (number|Long|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a INotification. */
+            type $Shape = lingcat.classes.INotification.$Properties;
+        }
+
+        /**
          * Properties of a E2E_PublicKeyItem.
          * @deprecated Use lingcat.classes.E2E_PublicKeyItem.$Properties instead.
          */
@@ -4734,6 +4893,498 @@ export namespace lingcat {
 
             /** Shape of a Logout_Response. */
             type $Shape = lingcat.methods.Logout_Response.$Properties;
+        }
+
+        /**
+         * Properties of a List_Notifications_Request.
+         * @deprecated Use lingcat.methods.List_Notifications_Request.$Properties instead.
+         */
+        interface IList_Notifications_Request extends lingcat.methods.List_Notifications_Request.$Properties {
+        }
+
+        /** Represents a List_Notifications_Request. */
+        class List_Notifications_Request {
+
+            /**
+             * Constructs a new List_Notifications_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.List_Notifications_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** List_Notifications_Request accessToken. */
+            accessToken: string;
+
+            /** List_Notifications_Request limit. */
+            limit?: (number|null);
+
+            /**
+             * Creates a new List_Notifications_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns List_Notifications_Request instance
+             */
+            static create(properties: lingcat.methods.List_Notifications_Request.$Shape): lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape;
+            static create(properties?: lingcat.methods.List_Notifications_Request.$Properties): lingcat.methods.List_Notifications_Request;
+
+            /**
+             * Encodes the specified List_Notifications_Request message. Does not implicitly {@link lingcat.methods.List_Notifications_Request.verify|verify} messages.
+             * @param message List_Notifications_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.List_Notifications_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified List_Notifications_Request message, length delimited. Does not implicitly {@link lingcat.methods.List_Notifications_Request.verify|verify} messages.
+             * @param message List_Notifications_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.List_Notifications_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a List_Notifications_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape} List_Notifications_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape;
+
+            /**
+             * Decodes a List_Notifications_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape} List_Notifications_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.List_Notifications_Request & lingcat.methods.List_Notifications_Request.$Shape;
+
+            /**
+             * Verifies a List_Notifications_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a List_Notifications_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns List_Notifications_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.List_Notifications_Request;
+
+            /**
+             * Creates a plain object from a List_Notifications_Request message. Also converts values to other types if specified.
+             * @param message List_Notifications_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.List_Notifications_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this List_Notifications_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for List_Notifications_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace List_Notifications_Request {
+
+            /** Properties of a List_Notifications_Request. */
+            interface $Properties {
+
+                /** List_Notifications_Request accessToken */
+                accessToken?: (string|null);
+
+                /** List_Notifications_Request limit */
+                limit?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a List_Notifications_Request. */
+            type $Shape = lingcat.methods.List_Notifications_Request.$Properties;
+        }
+
+        /**
+         * Properties of a List_Notifications_Response.
+         * @deprecated Use lingcat.methods.List_Notifications_Response.$Properties instead.
+         */
+        interface IList_Notifications_Response extends lingcat.methods.List_Notifications_Response.$Properties {
+        }
+
+        /** Represents a List_Notifications_Response. */
+        class List_Notifications_Response {
+
+            /**
+             * Constructs a new List_Notifications_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.List_Notifications_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** List_Notifications_Response notifications. */
+            notifications: lingcat.classes.INotification.$Properties[];
+
+            /** List_Notifications_Response unreadCount. */
+            unreadCount: number;
+
+            /**
+             * Creates a new List_Notifications_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns List_Notifications_Response instance
+             */
+            static create(properties: lingcat.methods.List_Notifications_Response.$Shape): lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape;
+            static create(properties?: lingcat.methods.List_Notifications_Response.$Properties): lingcat.methods.List_Notifications_Response;
+
+            /**
+             * Encodes the specified List_Notifications_Response message. Does not implicitly {@link lingcat.methods.List_Notifications_Response.verify|verify} messages.
+             * @param message List_Notifications_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.List_Notifications_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified List_Notifications_Response message, length delimited. Does not implicitly {@link lingcat.methods.List_Notifications_Response.verify|verify} messages.
+             * @param message List_Notifications_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.List_Notifications_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a List_Notifications_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape} List_Notifications_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape;
+
+            /**
+             * Decodes a List_Notifications_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape} List_Notifications_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.List_Notifications_Response & lingcat.methods.List_Notifications_Response.$Shape;
+
+            /**
+             * Verifies a List_Notifications_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a List_Notifications_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns List_Notifications_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.List_Notifications_Response;
+
+            /**
+             * Creates a plain object from a List_Notifications_Response message. Also converts values to other types if specified.
+             * @param message List_Notifications_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.List_Notifications_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this List_Notifications_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for List_Notifications_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace List_Notifications_Response {
+
+            /** Properties of a List_Notifications_Response. */
+            interface $Properties {
+
+                /** List_Notifications_Response notifications */
+                notifications?: (lingcat.classes.INotification.$Properties[]|null);
+
+                /** List_Notifications_Response unreadCount */
+                unreadCount?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a List_Notifications_Response. */
+            type $Shape = lingcat.methods.List_Notifications_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Mark_Notifications_Read_Request.
+         * @deprecated Use lingcat.methods.Mark_Notifications_Read_Request.$Properties instead.
+         */
+        interface IMark_Notifications_Read_Request extends lingcat.methods.Mark_Notifications_Read_Request.$Properties {
+        }
+
+        /** Represents a Mark_Notifications_Read_Request. */
+        class Mark_Notifications_Read_Request {
+
+            /**
+             * Constructs a new Mark_Notifications_Read_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Mark_Notifications_Read_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Mark_Notifications_Read_Request accessToken. */
+            accessToken: string;
+
+            /** Mark_Notifications_Read_Request ids. */
+            ids: string[];
+
+            /** Mark_Notifications_Read_Request all. */
+            all?: (boolean|null);
+
+            /**
+             * Creates a new Mark_Notifications_Read_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Mark_Notifications_Read_Request instance
+             */
+            static create(properties: lingcat.methods.Mark_Notifications_Read_Request.$Shape): lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape;
+            static create(properties?: lingcat.methods.Mark_Notifications_Read_Request.$Properties): lingcat.methods.Mark_Notifications_Read_Request;
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Request message. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Request.verify|verify} messages.
+             * @param message Mark_Notifications_Read_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Mark_Notifications_Read_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Request message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Request.verify|verify} messages.
+             * @param message Mark_Notifications_Read_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Mark_Notifications_Read_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Mark_Notifications_Read_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape} Mark_Notifications_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape;
+
+            /**
+             * Decodes a Mark_Notifications_Read_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape} Mark_Notifications_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Mark_Notifications_Read_Request & lingcat.methods.Mark_Notifications_Read_Request.$Shape;
+
+            /**
+             * Verifies a Mark_Notifications_Read_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Mark_Notifications_Read_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Mark_Notifications_Read_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Mark_Notifications_Read_Request;
+
+            /**
+             * Creates a plain object from a Mark_Notifications_Read_Request message. Also converts values to other types if specified.
+             * @param message Mark_Notifications_Read_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Mark_Notifications_Read_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Mark_Notifications_Read_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Mark_Notifications_Read_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Mark_Notifications_Read_Request {
+
+            /** Properties of a Mark_Notifications_Read_Request. */
+            interface $Properties {
+
+                /** Mark_Notifications_Read_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Mark_Notifications_Read_Request ids */
+                ids?: (string[]|null);
+
+                /** Mark_Notifications_Read_Request all */
+                all?: (boolean|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Mark_Notifications_Read_Request. */
+            type $Shape = lingcat.methods.Mark_Notifications_Read_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Mark_Notifications_Read_Response.
+         * @deprecated Use lingcat.methods.Mark_Notifications_Read_Response.$Properties instead.
+         */
+        interface IMark_Notifications_Read_Response extends lingcat.methods.Mark_Notifications_Read_Response.$Properties {
+        }
+
+        /** Represents a Mark_Notifications_Read_Response. */
+        class Mark_Notifications_Read_Response {
+
+            /**
+             * Constructs a new Mark_Notifications_Read_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Mark_Notifications_Read_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Mark_Notifications_Read_Response unreadCount. */
+            unreadCount: number;
+
+            /**
+             * Creates a new Mark_Notifications_Read_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Mark_Notifications_Read_Response instance
+             */
+            static create(properties: lingcat.methods.Mark_Notifications_Read_Response.$Shape): lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape;
+            static create(properties?: lingcat.methods.Mark_Notifications_Read_Response.$Properties): lingcat.methods.Mark_Notifications_Read_Response;
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Response message. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Response.verify|verify} messages.
+             * @param message Mark_Notifications_Read_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Mark_Notifications_Read_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Mark_Notifications_Read_Response message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Notifications_Read_Response.verify|verify} messages.
+             * @param message Mark_Notifications_Read_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Mark_Notifications_Read_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Mark_Notifications_Read_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape} Mark_Notifications_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape;
+
+            /**
+             * Decodes a Mark_Notifications_Read_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape} Mark_Notifications_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Mark_Notifications_Read_Response & lingcat.methods.Mark_Notifications_Read_Response.$Shape;
+
+            /**
+             * Verifies a Mark_Notifications_Read_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Mark_Notifications_Read_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Mark_Notifications_Read_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Mark_Notifications_Read_Response;
+
+            /**
+             * Creates a plain object from a Mark_Notifications_Read_Response message. Also converts values to other types if specified.
+             * @param message Mark_Notifications_Read_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Mark_Notifications_Read_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Mark_Notifications_Read_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Mark_Notifications_Read_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Mark_Notifications_Read_Response {
+
+            /** Properties of a Mark_Notifications_Read_Response. */
+            interface $Properties {
+
+                /** Mark_Notifications_Read_Response unreadCount */
+                unreadCount?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Mark_Notifications_Read_Response. */
+            type $Shape = lingcat.methods.Mark_Notifications_Read_Response.$Properties;
         }
 
         /**

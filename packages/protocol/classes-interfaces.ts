@@ -137,6 +137,17 @@ export interface IUserRemark {
     remark: string
 }
 
+export interface INotification {
+    id: string
+    type: string
+    title?: string | null
+    body?: string | null
+    chat_id?: string | null
+    message_id?: number | null
+    created_at: number
+    read_at?: number | null
+}
+
 export interface IUserE2EKey {
     public_key: string
     encrypted_private_key: string

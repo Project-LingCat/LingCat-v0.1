@@ -109,6 +109,11 @@ export default class Methods {
     static Logout_Request = 0xb9
     static Logout_Response = 0xba
 
+    static List_Notifications_Request = 0xbb
+    static List_Notifications_Response = 0xbc
+    static Mark_Notifications_Read_Request = 0xbd
+    static Mark_Notifications_Read_Response = 0xbe
+
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f
 
