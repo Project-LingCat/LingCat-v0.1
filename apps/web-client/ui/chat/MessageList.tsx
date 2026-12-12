@@ -99,13 +99,25 @@ export function MessageList({
 
     // 新消息到达时记录 id 用于入场动画；不在底部时只增加悬浮未读数。
     // 贴底交给 Virtuoso 的 followOutput，避免手动改 scrollTop 与虚拟列表测量互相打架。
-    const handleNewMessage = React.useCallback(() => {
+    const handleNewMessage = React.useCallback((message?: IMessage) => {
         const ids = useChatMessageStore.getState().sortedIds
         const seq = ids[ids.length - 1]
         if (seq != null) {
             newMessageIdsRef.current.add(seq)
             window.setTimeout(() => newMessageIdsRef.current.delete(seq), 600)
         }
+
+        // 自己发送的消息必须立刻可见：即使之前在看历史，也跳到底部。
+        if (message?.sender_user_id === SessionEnv.myUserId) {
+            atBottomRef.current = true
+            setAtBottom(true)
+            setUnreadCount(0)
+            requestAnimationFrame(() => {
+                virtuosoRef.current?.scrollToIndex({ index: 'LAST', align: 'end', behavior: 'auto' })
+            })
+            return
+        }
+
         if (!atBottomRef.current) setUnreadCount(count => count + 1)
     }, [])
 

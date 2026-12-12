@@ -14,7 +14,19 @@ export interface UseChatMessagesOptions {
     /** 首次进入时从这条未读消息附近加载；为空则加载最新一页 */
     initialFirstUnreadId?: number
     /** 新消息追加到 store 后触发（用于"在底部时自动滚到底"） */
-    onNewMessage?: () => void
+    onNewMessage?: (message: IMessage) => void
+}
+
+/** 初始页返回时，保留请求期间通过 WebSocket 到达的消息，避免自己刚发的消息被替换掉。 */
+function mergeWithPending(messages: IMessage[]): IMessage[] {
+    const { messageMap, sortedIds } = useChatMessageStore.getState()
+    const merged = new Map<number, IMessage>()
+    for (const message of messages) merged.set(message.id, message)
+    for (const id of sortedIds) {
+        const pending = messageMap.get(id)
+        if (pending) merged.set(id, pending)
+    }
+    return [...merged.values()].sort((a, b) => a.id - b.id)
 }
 
 /** 从 ClientManager 拿 client + token。失败抛错。 */
@@ -111,11 +123,11 @@ export function useChatMessages({
                         if (cancelled) return
                         hasOlderRef.current = page.hasMore
                         hasNewerRef.current = false
-                        useChatMessageStore.getState().initMessages(page.messages)
+                        useChatMessageStore.getState().initMessages(mergeWithPending(page.messages))
                     } else {
                         hasOlderRef.current = older.hasMore
                         hasNewerRef.current = newer.hasMore
-                        useChatMessageStore.getState().initMessages(merged)
+                        useChatMessageStore.getState().initMessages(mergeWithPending(merged))
                     }
                 } else {
                     const page = await ChatApi.getChatMessagesPage(client, {
@@ -126,7 +138,7 @@ export function useChatMessages({
                     if (cancelled) return
                     hasOlderRef.current = page.hasMore
                     hasNewerRef.current = false
-                    useChatMessageStore.getState().initMessages(page.messages)
+                    useChatMessageStore.getState().initMessages(mergeWithPending(page.messages))
                     const latest = page.messages[page.messages.length - 1]
                     if (latest) markRead(latest.id)
                 }
@@ -186,7 +198,7 @@ export function useChatMessages({
                 if (!raw || chatId !== raw.chatId) return
                 if (useChatMessageStore.getState().messageMap.has(raw.id!)) return
 
-                appendMessages([{
+                const message: IMessage = {
                     id: raw.id!,
                     text: raw.text!,
                     time: Number(raw.time ?? 0),
@@ -200,8 +212,9 @@ export function useChatMessages({
                         length: e.length ?? 0,
                         data: e.data ?? undefined,
                     })),
-                }])
-                onNewMessageRef.current?.()
+                }
+                appendMessages([message])
+                onNewMessageRef.current?.(message)
             }
         }
 

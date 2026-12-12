@@ -37,6 +37,7 @@ internal sealed partial class ChatPageView
     private uint? _requestedMessage;
     private readonly Dictionary<uint, UIElement> _messageRows = [];
     private double _lastScrollOffset;
+    private uint _lastReadReported;
 
     public ChatPageView(AuthSession auth, ChatService chatService)
     {
@@ -105,6 +106,7 @@ internal sealed partial class ChatPageView
     public event Action<ChatSummary>? LoadOlderRequested;
     public event Action<ChatSummary>? LoadLatestRequested;
     public event Action<ChatSummary, uint>? JumpToMessageRequested;
+    public event Action<ChatSummary, uint>? MarkReadRequested;
 
     public void SetChat(ChatSummary? chat)
     {
@@ -113,6 +115,7 @@ internal sealed partial class ChatPageView
         {
             _prependAnchor = null;
             _requestedMessage = null;
+            _lastReadReported = 0;
         }
         bool follow = switched || _requestedOffset == double.MaxValue || DistanceFromBottom <= FollowThreshold;
         double offset = _requestedOffset ?? _scroll.VerticalOffset;
@@ -384,6 +387,7 @@ internal sealed partial class ChatPageView
         bool reachedTop = offset < _lastScrollOffset && offset <= FollowThreshold;
         _lastScrollOffset = offset;
         UpdateLatestButton();
+        ReportReadIfAtBottom();
         if (!reachedTop || _scrollQueued || _requestedOffset is not null || _requestedMessage is not null ||
             !Application.IsRunning || Application.Current?.Dispatcher is not { } dispatcher) return;
         var chat = _chat;
@@ -391,6 +395,15 @@ internal sealed partial class ChatPageView
         {
             if (ReferenceEquals(_chat, chat) && _scroll.VerticalOffset <= FollowThreshold) RequestOlder();
         });
+    }
+
+    private void ReportReadIfAtBottom()
+    {
+        if (_chat is not { InHistoryWindow: false, HistoryLoading: false } chat) return;
+        var latest = chat.Messages.LastOrDefault();
+        if (latest is null || latest.Id <= _lastReadReported || DistanceFromBottom > FollowThreshold) return;
+        _lastReadReported = latest.Id;
+        MarkReadRequested?.Invoke(chat, latest.Id);
     }
 
     private void ScrollToLatest()

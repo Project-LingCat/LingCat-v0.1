@@ -3,6 +3,8 @@ package io.github.moonleeeaf.lingcat.ui.screens.main
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -74,7 +76,7 @@ fun NotificationsDialog(onDismiss: () -> Unit) {
                             trailingContent = {
                                 if (item.isUnread) {
                                     Icon(
-                                        imageVector = androidx.compose.material.icons.Icons.Default.Circle,
+                                        imageVector = Icons.Default.Circle,
                                         contentDescription = null,
                                         modifier = Modifier.size(10.dp),
                                         tint = MaterialTheme.colorScheme.primary,

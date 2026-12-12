@@ -339,6 +339,9 @@ fun ChatScreen(
 
     // 记录上一条最新消息的 ID
     var previousFirstMsgId by remember { mutableStateOf<Int?>(null) }
+    // 首次进入有未读的会话时，等未读定位完成后再允许底部已读回执。
+    var anchoredFirstUnreadId by remember(chatId) { mutableStateOf<Int?>(null) }
+    var anchorScrollSettled by remember(chatId) { mutableStateOf(false) }
 
     // 监听最新消息的 ID 变化
     LaunchedEffect(uiState.messages.firstOrNull()?.id) {
@@ -346,7 +349,7 @@ fun ChatScreen(
 
         if (currentFirstId != null && currentFirstId != previousFirstMsgId) {
             if (previousFirstMsgId == null) {
-                listState.scrollToItem(0)
+                if (uiState.initialFirstUnreadId == null) listState.scrollToItem(0)
             } else {
                 val isAtBottom = listState.firstVisibleItemIndex <= 1
                 val isMe = uiState.messages.firstOrNull()?.senderUserId == LingCatClientManager.currentUserId
@@ -359,10 +362,28 @@ fun ChatScreen(
         }
     }
 
+    // 首次进入时定位到第一条未读附近。reverseLayout 下 index 0 是最底部，
+    // 所以向上留几条上下文，让未读消息出现在视口上方而不是贴底。
+    LaunchedEffect(uiState.initialFirstUnreadId, uiState.messages) {
+        val target = uiState.initialFirstUnreadId ?: return@LaunchedEffect
+        if (target == anchoredFirstUnreadId) return@LaunchedEffect
+        val index = uiState.messages.indexOfFirst { it.id == target }
+        if (index >= 0) {
+            listState.scrollToItem((index - 8).coerceAtLeast(0))
+            withFrameNanos { }
+            anchoredFirstUnreadId = target
+            anchorScrollSettled = true
+        }
+    }
+
     val isAtBottom by remember {
         derivedStateOf {
             listState.firstVisibleItemIndex <= 1
         }
+    }
+
+    LaunchedEffect(isAtBottom, anchorScrollSettled, uiState.messages.firstOrNull()?.id) {
+        if (anchorScrollSettled && isAtBottom) viewModel.markCurrentChatRead()
     }
 
     val shouldLoadMore by remember {

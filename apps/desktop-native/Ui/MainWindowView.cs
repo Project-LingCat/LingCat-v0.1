@@ -425,7 +425,25 @@ internal sealed partial class MainWindowView : Grid
         UpdatePage(chat);
         try
         {
-            var messages = await _chatService.GetMessagesAsync(chat.Id).ConfigureAwait(false);
+            // 首次打开有未读的会话时，从第一条未读附近加载；已读会话仍加载最新一页并回执已读。
+            uint? firstUnread = !returnToLatest && !chat.HistoryInitialized && chat.UnreadCount > 0 && chat.LastMessageId > 0
+                ? (uint)Math.Max(1, (long)chat.LastMessageId - chat.UnreadCount + 1)
+                : null;
+            IReadOnlyList<ChatMessage> messages;
+            bool hasOlder;
+            bool hasNewer = false;
+            if (firstUnread is { } unreadId)
+            {
+                var window = await _chatService.GetMessagesAroundAsync(chat.Id, unreadId).ConfigureAwait(false);
+                messages = window.Messages;
+                hasOlder = window.HasOlder;
+                hasNewer = window.HasNewer;
+            }
+            else
+            {
+                messages = await _chatService.GetMessagesAsync(chat.Id).ConfigureAwait(false);
+                hasOlder = messages.Count == ChatService.HistoryPageSize;
+            }
             UiThread.Post(() =>
             {
                 if (_lifetime.IsCancellationRequested) return;
@@ -439,12 +457,22 @@ internal sealed partial class MainWindowView : Grid
                         merged[message.Id] = message;
                 chat.Messages.Clear();
                 chat.Messages.AddRange(merged.Values.OrderBy(message => message.Id));
-                if (!keepHistory) chat.HasOlderMessages = messages.Count == ChatService.HistoryPageSize;
+                if (firstUnread is not null)
+                {
+                    chat.HasOlderMessages = hasOlder;
+                    chat.InHistoryWindow = hasNewer;
+                }
+                else
+                {
+                    if (!keepHistory) chat.HasOlderMessages = hasOlder;
+                    chat.InHistoryWindow = false;
+                    chat.UnreadCount = 0;
+                }
                 chat.HistoryInitialized = true;
-                chat.InHistoryWindow = false;
                 chat.HistoryLoading = false;
                 UpdatePage(chat);
-                if (returnToLatest && _selectedChatId == chat.Id) _chatPage?.RequestLatestScroll();
+                if (firstUnread is { } target && _selectedChatId == chat.Id) _chatPage?.RequestMessageScroll(target);
+                else if (returnToLatest && _selectedChatId == chat.Id) _chatPage?.RequestLatestScroll();
             });
         }
         catch (Exception ex)
@@ -616,6 +644,22 @@ internal sealed partial class MainWindowView : Grid
         if (_selectedChatId == chat.Id) _chatPage?.SetChat(chat);
     }
 
+    private async Task MarkChatReadAsync(ChatSummary chat, uint messageId)
+    {
+        try
+        {
+            await ChatApi.MarkChatReadAsync(_auth.Client,
+                new ChatApi.MarkChatReadOptions(_auth.Stored.Token, chat.Id, messageId)).ConfigureAwait(false);
+            if (_lifetime.IsCancellationRequested) return;
+            chat.UnreadCount = 0;
+            UiThread.Post(() => _chatList?.Refresh());
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[聊天] 标记已读失败：{ex.Message}");
+        }
+    }
+
     private async Task RefreshNotificationUnreadAsync()
     {
         try
@@ -693,6 +737,7 @@ internal sealed partial class MainWindowView : Grid
         chatPage.LoadOlderRequested += chat => _ = LoadOlderAsync(chat);
         chatPage.MeetingRequested += chat => _ = OpenMeetingAsync(chat);
         chatPage.LoadLatestRequested += chat => _ = LoadHistoryAsync(chat, returnToLatest: true);
+        chatPage.MarkReadRequested += (chat, id) => _ = MarkChatReadAsync(chat, id);
         chatPage.JumpToMessageRequested += (chat, id) => _ = JumpToMessageAsync(chat, id);
         chatPage.SendRequested += (chat, text) => _ = SendAsync(chat, text);
         chatPage.UserProfileRequested += ShowUserProfile;

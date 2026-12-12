@@ -86,6 +86,9 @@ data class ChatUiState(
     val isJoining: Boolean = false,
     /** 已提交加入申请，等待管理员审批（服务器目前直接入群，这里为后续审批制预留）。 */
     val joinPending: Boolean = false,
+
+    /** 首次进入时用于定位的第一条未读消息 ID；为空表示按最新消息打开。 */
+    val initialFirstUnreadId: Int? = null,
 )
 
 class ChatViewModel : ViewModel() {
@@ -320,6 +323,7 @@ class ChatViewModel : ViewModel() {
         _uiState.value = _uiState.value.copy(
             messages = emptyList(),
             isLoading = true,
+            initialFirstUnreadId = null,
         )
 
         // 切换对话时，成员身份要从头确认；历史消息是否请求过也要重置。
@@ -720,15 +724,33 @@ class ChatViewModel : ViewModel() {
         _uiState.value = _uiState.value.copy(isLoading = true, errorMsg = null)
 
         viewModelScope.launch {
+            // 从聊天列表缓存里拿未读位置；刷新 ChatInfo 之后再重定位会破坏已读语义。
+            val cachedChat = ProfileCache.getCachedChat(chatId)
+            val firstUnreadId = cachedChat?.takeIf {
+                it.hasUnreadCount() && it.unreadCount > 0 && it.lastMessageId > 0
+            }?.let {
+                kotlin.math.max(1, it.lastMessageId - it.unreadCount + 1)
+            }
+
             // ★ 核心改动 1：不管有没有网，先死磕本地数据库，给用户兜底
             val localEntities = withContext(Dispatchers.IO) {
-                messageDao.getLatestMessages(chatId, 50)
+                if (firstUnreadId != null) {
+                    (messageDao.getMessagesBefore(chatId, firstUnreadId, 25) +
+                        messageDao.getMessagesAfter(chatId, firstUnreadId - 1, 25))
+                        .distinctBy { it.id }
+                        .sortedWith(compareByDescending<MessageEntity> { it.time }.thenByDescending { it.id })
+                } else {
+                    messageDao.getLatestMessages(chatId, 50)
+                }
             }
             if (localEntities.isNotEmpty()) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false, // 只要本地有，立刻关掉全屏转圈
-                    messages = localEntities.map { it.toIMessage() }
+                    messages = localEntities.map { it.toIMessage() },
+                    initialFirstUnreadId = firstUnreadId,
                 )
+            } else if (firstUnreadId != null) {
+                _uiState.value = _uiState.value.copy(initialFirstUnreadId = firstUnreadId)
             }
 
             // 2. 如果网络环境允许，再去拉网络数据
@@ -744,35 +766,48 @@ class ChatViewModel : ViewModel() {
                     return@launch
                 }
 
-                // 3. 发起网络请求
-                val remotePage = withContext(Dispatchers.IO) {
-                    MessageApi.getChatMessagesPage(client, token, chatId, null, null, 50)
+                // 3. 发起网络请求：有未读时围绕第一条未读加载，否则加载最新一页
+                var remoteHasMore = false
+                val remoteMessages = if (firstUnreadId != null) {
+                    val olderPage = withContext(Dispatchers.IO) {
+                        MessageApi.getChatMessagesPage(client, token, chatId, firstUnreadId, null, 25)
+                    }
+                    val newerPage = withContext(Dispatchers.IO) {
+                        MessageApi.getChatMessagesPage(client, token, chatId, null, firstUnreadId - 1, 25)
+                    }
+                    remoteHasMore = olderPage.hasMore
+                    olderPage.messages + newerPage.messages
+                } else {
+                    val remotePage = withContext(Dispatchers.IO) {
+                        MessageApi.getChatMessagesPage(client, token, chatId, null, null, 50)
+                    }
+                    remoteHasMore = remotePage.hasMore
+                    remotePage.messages
                 }
-                val reversedRemote = remotePage.messages.reversed()
 
-                if (reversedRemote.isNotEmpty()) {
+                if (remoteMessages.isNotEmpty()) {
                     // 存入数据库
                     withContext(Dispatchers.IO) {
-                        messageDao.insertMessages(reversedRemote.map { MessageEntity.from(it) })
+                        messageDao.insertMessages(remoteMessages.map { MessageEntity.from(it) })
                     }
 
-                    // ★ 核心改动 2：网络数据安全合并
-                    // 这里只合并最新的 50 条，即使本地有陈旧的历史碎片，也不会造成中间断层
-                    // 因为万一中间有断层，用户往上滑时，loadMoreMessages 会检测到并去请求网络。
-                    val combined = (reversedRemote + _uiState.value.messages)
+                    val combined = (remoteMessages + _uiState.value.messages)
                         .distinctBy { it.id }
                         .sortedWith(compareByDescending<IMessage> { it.time }.thenByDescending { it.id })
 
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         messages = combined,
-                        hasMore = remotePage.hasMore,
+                        hasMore = remoteHasMore,
+                        initialFirstUnreadId = firstUnreadId,
                         errorMsg = null
                     )
                 } else {
                     _uiState.value = _uiState.value.copy(isLoading = false)
                 }
-                _uiState.value.messages.firstOrNull()?.let { markChatRead(chatId, it.id) }
+                if (firstUnreadId == null) {
+                    _uiState.value.messages.firstOrNull()?.let { markChatRead(chatId, it.id) }
+                }
 
             } catch (e: Exception) {
                 Log.e(TAG, "load remote history failed", e)
@@ -784,6 +819,12 @@ class ChatViewModel : ViewModel() {
                 }
             }
         }
+    }
+
+    fun markCurrentChatRead() {
+        val chatId = currentChatId ?: return
+        val message = _uiState.value.messages.firstOrNull() ?: return
+        markChatRead(chatId, message.id)
     }
 
     private fun markChatRead(chatId: String, messageId: Int) {
