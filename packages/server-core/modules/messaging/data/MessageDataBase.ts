@@ -91,4 +91,8 @@ export default class MessageDataBase {
     static async editText(chat_id: string, id: number, text: string, entities?: IMessageEntity[]) {
         await store.edit(chat_id, id, text, entities)
     }
+
+    static async recall(chat_id: string, id: number, at: number) {
+        await store.recall(chat_id, id, at)
+    }
 }

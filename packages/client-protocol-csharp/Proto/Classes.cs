@@ -66,30 +66,31 @@ namespace Lingcat.Classes {
             "GAggASgISAKIAQFCEgoQX2NvdmVyX2ZpbGVfaGFzaEINCgtfc3Vic2NyaWJl",
             "ZEIMCgpfaXNfYXV0aG9yIloKDklNZXNzYWdlRW50aXR5EgwKBHR5cGUYASAB",
             "KAkSDgoGb2Zmc2V0GAIgASgNEg4KBmxlbmd0aBgDIAEoDRIRCgRkYXRhGAQg",
-            "ASgJSACIAQFCBwoFX2RhdGEiogIKCElNZXNzYWdlEgoKAmlkGAEgASgNEhsK",
+            "ASgJSACIAQFCBwoFX2RhdGEizAIKCElNZXNzYWdlEgoKAmlkGAEgASgNEhsK",
             "DnNlbmRlcl91c2VyX2lkGAIgASgJSACIAQESEwoGc3lzdGVtGAMgASgISAGI",
             "AQESDwoHY2hhdF9pZBgEIAEoCRIMCgR0ZXh0GAUgASgJEgwKBHRpbWUYBiAB",
             "KAQSMQoIZW50aXRpZXMYByADKAsyHy5saW5nY2F0LmNsYXNzZXMuSU1lc3Nh",
             "Z2VFbnRpdHkSFgoJZWRpdGVkX2F0GAggASgESAKIAQESHgoRY2xpZW50X21l",
-            "c3NhZ2VfaWQYCSABKAlIA4gBAUIRCg9fc2VuZGVyX3VzZXJfaWRCCQoHX3N5",
-            "c3RlbUIMCgpfZWRpdGVkX2F0QhQKEl9jbGllbnRfbWVzc2FnZV9pZCIuCgtJ",
-            "VXNlclJlbWFyaxIPCgd1c2VyX2lkGAEgASgJEg4KBnJlbWFyaxgCIAEoCSLj",
-            "AQoNSU5vdGlmaWNhdGlvbhIKCgJpZBgBIAEoCRIMCgR0eXBlGAIgASgJEhIK",
-            "BXRpdGxlGAMgASgJSACIAQESEQoEYm9keRgEIAEoCUgBiAEBEhQKB2NoYXRf",
-            "aWQYBSABKAlIAogBARIXCgptZXNzYWdlX2lkGAYgASgNSAOIAQESEgoKY3Jl",
-            "YXRlZF9hdBgHIAEoBBIUCgdyZWFkX2F0GAggASgESASIAQFCCAoGX3RpdGxl",
-            "QgcKBV9ib2R5QgoKCF9jaGF0X2lkQg0KC19tZXNzYWdlX2lkQgoKCF9yZWFk",
-            "X2F0IjgKEUUyRV9QdWJsaWNLZXlJdGVtEg8KB3VzZXJfaWQYASABKAkSEgoK",
-            "cHVibGljX2tleRgCIAEoCSKPAQoLSVVzZXJFMkVLZXkSEgoKcHVibGljX2tl",
-            "eRgBIAEoCRIdChVlbmNyeXB0ZWRfcHJpdmF0ZV9rZXkYAiABKAkSEAoIa2Rm",
-            "X3NhbHQYAyABKAkSEgoKa2RmX3BhcmFtcxgEIAEoCRISCgpwcml2X25vbmNl",
-            "GAUgASgJEhMKC2tleV92ZXJzaW9uGAYgASgFIjQKEUlVc2VyT25saW5lU3Rh",
-            "dHVzEg8KB3VzZXJfaWQYASABKAkSDgoGb25saW5lGAIgASgIIsEBChNJTWVl",
-            "dGluZ1BhcnRpY2lwYW50EhAKCGlkZW50aXR5GAEgASgJEhQKB3VzZXJfaWQY",
-            "AiABKAlIAIgBARIVCghuaWNrbmFtZRgDIAEoCUgBiAEBEhMKBnJlbWFyaxgE",
-            "IAEoCUgCiAEBEh0KEGF2YXRhcl9maWxlX2hhc2gYBSABKAlIA4gBAUIKCghf",
-            "dXNlcl9pZEILCglfbmlja25hbWVCCQoHX3JlbWFya0ITChFfYXZhdGFyX2Zp",
-            "bGVfaGFzaGIGcHJvdG8z"));
+            "c3NhZ2VfaWQYCSABKAlIA4gBARIYCgtyZWNhbGxlZF9hdBgKIAEoBEgEiAEB",
+            "QhEKD19zZW5kZXJfdXNlcl9pZEIJCgdfc3lzdGVtQgwKCl9lZGl0ZWRfYXRC",
+            "FAoSX2NsaWVudF9tZXNzYWdlX2lkQg4KDF9yZWNhbGxlZF9hdCIuCgtJVXNl",
+            "clJlbWFyaxIPCgd1c2VyX2lkGAEgASgJEg4KBnJlbWFyaxgCIAEoCSLjAQoN",
+            "SU5vdGlmaWNhdGlvbhIKCgJpZBgBIAEoCRIMCgR0eXBlGAIgASgJEhIKBXRp",
+            "dGxlGAMgASgJSACIAQESEQoEYm9keRgEIAEoCUgBiAEBEhQKB2NoYXRfaWQY",
+            "BSABKAlIAogBARIXCgptZXNzYWdlX2lkGAYgASgNSAOIAQESEgoKY3JlYXRl",
+            "ZF9hdBgHIAEoBBIUCgdyZWFkX2F0GAggASgESASIAQFCCAoGX3RpdGxlQgcK",
+            "BV9ib2R5QgoKCF9jaGF0X2lkQg0KC19tZXNzYWdlX2lkQgoKCF9yZWFkX2F0",
+            "IjgKEUUyRV9QdWJsaWNLZXlJdGVtEg8KB3VzZXJfaWQYASABKAkSEgoKcHVi",
+            "bGljX2tleRgCIAEoCSKPAQoLSVVzZXJFMkVLZXkSEgoKcHVibGljX2tleRgB",
+            "IAEoCRIdChVlbmNyeXB0ZWRfcHJpdmF0ZV9rZXkYAiABKAkSEAoIa2RmX3Nh",
+            "bHQYAyABKAkSEgoKa2RmX3BhcmFtcxgEIAEoCRISCgpwcml2X25vbmNlGAUg",
+            "ASgJEhMKC2tleV92ZXJzaW9uGAYgASgFIjQKEUlVc2VyT25saW5lU3RhdHVz",
+            "Eg8KB3VzZXJfaWQYASABKAkSDgoGb25saW5lGAIgASgIIsEBChNJTWVldGlu",
+            "Z1BhcnRpY2lwYW50EhAKCGlkZW50aXR5GAEgASgJEhQKB3VzZXJfaWQYAiAB",
+            "KAlIAIgBARIVCghuaWNrbmFtZRgDIAEoCUgBiAEBEhMKBnJlbWFyaxgEIAEo",
+            "CUgCiAEBEh0KEGF2YXRhcl9maWxlX2hhc2gYBSABKAlIA4gBAUIKCghfdXNl",
+            "cl9pZEILCglfbmlja25hbWVCCQoHX3JlbWFya0ITChFfYXZhdGFyX2ZpbGVf",
+            "aGFzaGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -102,7 +103,7 @@ namespace Lingcat.Classes {
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.ISticker), global::Lingcat.Classes.ISticker.Parser, new[]{ "Hash", "PackId", "Mime", "Emoji", "Sort" }, new[]{ "Emoji" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IStickerPack), global::Lingcat.Classes.IStickerPack.Parser, new[]{ "Id", "Title", "AuthorUserId", "CoverFileHash", "CreatedAt", "UpdatedAt", "Subscribed", "IsAuthor" }, new[]{ "CoverFileHash", "Subscribed", "IsAuthor" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IMessageEntity), global::Lingcat.Classes.IMessageEntity.Parser, new[]{ "Type", "Offset", "Length", "Data" }, new[]{ "Data" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IMessage), global::Lingcat.Classes.IMessage.Parser, new[]{ "Id", "SenderUserId", "System", "ChatId", "Text", "Time", "Entities", "EditedAt", "ClientMessageId" }, new[]{ "SenderUserId", "System", "EditedAt", "ClientMessageId" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IMessage), global::Lingcat.Classes.IMessage.Parser, new[]{ "Id", "SenderUserId", "System", "ChatId", "Text", "Time", "Entities", "EditedAt", "ClientMessageId", "RecalledAt" }, new[]{ "SenderUserId", "System", "EditedAt", "ClientMessageId", "RecalledAt" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IUserRemark), global::Lingcat.Classes.IUserRemark.Parser, new[]{ "UserId", "Remark" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.INotification), global::Lingcat.Classes.INotification.Parser, new[]{ "Id", "Type", "Title", "Body", "ChatId", "MessageId", "CreatedAt", "ReadAt" }, new[]{ "Title", "Body", "ChatId", "MessageId", "ReadAt" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.E2E_PublicKeyItem), global::Lingcat.Classes.E2E_PublicKeyItem.Parser, new[]{ "UserId", "PublicKey" }, null, null, null, null),
@@ -4303,6 +4304,7 @@ namespace Lingcat.Classes {
       entities_ = other.entities_.Clone();
       editedAt_ = other.editedAt_;
       clientMessageId_ = other.clientMessageId_;
+      recalledAt_ = other.recalledAt_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4469,6 +4471,31 @@ namespace Lingcat.Classes {
       clientMessageId_ = null;
     }
 
+    /// <summary>Field number for the "recalled_at" field.</summary>
+    public const int RecalledAtFieldNumber = 10;
+    private ulong recalledAt_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong RecalledAt {
+      get { if ((_hasBits0 & 4) != 0) { return recalledAt_; } else { return 0UL; } }
+      set {
+        _hasBits0 |= 4;
+        recalledAt_ = value;
+      }
+    }
+    /// <summary>Gets whether the "recalled_at" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasRecalledAt {
+      get { return (_hasBits0 & 4) != 0; }
+    }
+    /// <summary>Clears the value of the "recalled_at" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearRecalledAt() {
+      _hasBits0 &= ~4;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4493,6 +4520,7 @@ namespace Lingcat.Classes {
       if(!entities_.Equals(other.entities_)) return false;
       if (EditedAt != other.EditedAt) return false;
       if (ClientMessageId != other.ClientMessageId) return false;
+      if (RecalledAt != other.RecalledAt) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4509,6 +4537,7 @@ namespace Lingcat.Classes {
       hash ^= entities_.GetHashCode();
       if (HasEditedAt) hash ^= EditedAt.GetHashCode();
       if (HasClientMessageId) hash ^= ClientMessageId.GetHashCode();
+      if (HasRecalledAt) hash ^= RecalledAt.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4560,6 +4589,10 @@ namespace Lingcat.Classes {
         output.WriteRawTag(74);
         output.WriteString(ClientMessageId);
       }
+      if (HasRecalledAt) {
+        output.WriteRawTag(80);
+        output.WriteUInt64(RecalledAt);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4603,6 +4636,10 @@ namespace Lingcat.Classes {
         output.WriteRawTag(74);
         output.WriteString(ClientMessageId);
       }
+      if (HasRecalledAt) {
+        output.WriteRawTag(80);
+        output.WriteUInt64(RecalledAt);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4637,6 +4674,9 @@ namespace Lingcat.Classes {
       }
       if (HasClientMessageId) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(ClientMessageId);
+      }
+      if (HasRecalledAt) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(RecalledAt);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4674,6 +4714,9 @@ namespace Lingcat.Classes {
       }
       if (other.HasClientMessageId) {
         ClientMessageId = other.ClientMessageId;
+      }
+      if (other.HasRecalledAt) {
+        RecalledAt = other.RecalledAt;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4726,6 +4769,10 @@ namespace Lingcat.Classes {
             ClientMessageId = input.ReadString();
             break;
           }
+          case 80: {
+            RecalledAt = input.ReadUInt64();
+            break;
+          }
         }
       }
     #endif
@@ -4775,6 +4822,10 @@ namespace Lingcat.Classes {
           }
           case 74: {
             ClientMessageId = input.ReadString();
+            break;
+          }
+          case 80: {
+            RecalledAt = input.ReadUInt64();
             break;
           }
         }

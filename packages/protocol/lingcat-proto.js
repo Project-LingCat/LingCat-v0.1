@@ -4422,6 +4422,7 @@ export const lingcat = $root.lingcat = (() => {
              * @property {Array.<lingcat.classes.IMessageEntity.$Properties>|null} [entities] IMessage entities
              * @property {number|Long|null} [editedAt] IMessage editedAt
              * @property {string|null} [clientMessageId] IMessage clientMessageId
+             * @property {number|Long|null} [recalledAt] IMessage recalledAt
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -4526,6 +4527,14 @@ export const lingcat = $root.lingcat = (() => {
              */
             IMessage.prototype.clientMessageId = null;
 
+            /**
+             * IMessage recalledAt.
+             * @member {number|Long|null|undefined} recalledAt
+             * @memberof lingcat.classes.IMessage
+             * @instance
+             */
+            IMessage.prototype.recalledAt = null;
+
             // OneOf field names bound to virtual getters and setters
             let $oneOfFields;
 
@@ -4550,6 +4559,12 @@ export const lingcat = $root.lingcat = (() => {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(IMessage.prototype, "_clientMessageId", {
                 get: $util.oneOfGetter($oneOfFields = ["clientMessageId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(IMessage.prototype, "_recalledAt", {
+                get: $util.oneOfGetter($oneOfFields = ["recalledAt"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -4604,6 +4619,8 @@ export const lingcat = $root.lingcat = (() => {
                     writer.uint32(/* id 8, wireType 0 =*/64).uint64(message.editedAt);
                 if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId"))
                     writer.uint32(/* id 9, wireType 2 =*/74).string(message.clientMessageId);
+                if (message.recalledAt != null && $Object.hasOwnProperty.call(message, "recalledAt"))
+                    writer.uint32(/* id 10, wireType 0 =*/80).uint64(message.recalledAt);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -4733,6 +4750,13 @@ export const lingcat = $root.lingcat = (() => {
                             message._clientMessageId = "clientMessageId";
                             continue;
                         }
+                    case 10: {
+                            if (wireType !== 0)
+                                break;
+                            message.recalledAt = reader.uint64();
+                            message._recalledAt = "recalledAt";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -4823,6 +4847,11 @@ export const lingcat = $root.lingcat = (() => {
                     if (!$util.isString(message.clientMessageId))
                         return "clientMessageId: string expected";
                 }
+                if (message.recalledAt != null && $Object.hasOwnProperty.call(message, "recalledAt")) {
+                    properties._recalledAt = 1;
+                    if (!$util.isInteger(message.recalledAt) && !(message.recalledAt && $util.isInteger(message.recalledAt.low) && $util.isInteger(message.recalledAt.high)))
+                        return "recalledAt: integer|Long expected";
+                }
                 return null;
             };
 
@@ -4888,6 +4917,15 @@ export const lingcat = $root.lingcat = (() => {
                         message.editedAt = new $util.LongBits(object.editedAt.low >>> 0, object.editedAt.high >>> 0).toNumber(true);
                 if (object.clientMessageId != null)
                     message.clientMessageId = $String(object.clientMessageId);
+                if (object.recalledAt != null)
+                    if ($util.Long)
+                        message.recalledAt = $util.Long.fromValue(object.recalledAt, true);
+                    else if (typeof object.recalledAt === "string")
+                        message.recalledAt = $parseInt(object.recalledAt, 10);
+                    else if (typeof object.recalledAt === "number")
+                        message.recalledAt = object.recalledAt;
+                    else if (typeof object.recalledAt === "object")
+                        message.recalledAt = new $util.LongBits(object.recalledAt.low >>> 0, object.recalledAt.high >>> 0).toNumber(true);
                 return message;
             };
 
@@ -4951,6 +4989,13 @@ export const lingcat = $root.lingcat = (() => {
                         object.editedAt = options.longs === $String ? $util.Long.prototype.toString.call(message.editedAt) : options.longs === $Number ? new $util.LongBits(message.editedAt.low >>> 0, message.editedAt.high >>> 0).toNumber(true) : message.editedAt;
                 if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId"))
                     object.clientMessageId = message.clientMessageId;
+                if (message.recalledAt != null && $Object.hasOwnProperty.call(message, "recalledAt"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.recalledAt = typeof message.recalledAt === "number" ? $BigInt(message.recalledAt) : $util.Long.fromBits(message.recalledAt.low >>> 0, message.recalledAt.high >>> 0, true).toBigInt();
+                    else if (typeof message.recalledAt === "number")
+                        object.recalledAt = options.longs === $String ? $String(message.recalledAt) : message.recalledAt;
+                    else
+                        object.recalledAt = options.longs === $String ? $util.Long.prototype.toString.call(message.recalledAt) : options.longs === $Number ? new $util.LongBits(message.recalledAt.low >>> 0, message.recalledAt.high >>> 0).toNumber(true) : message.recalledAt;
                 return object;
             };
 
@@ -15746,6 +15791,924 @@ export const lingcat = $root.lingcat = (() => {
             };
 
             return Mark_Chat_Read_Response;
+        })();
+
+        methods.Recall_Chat_Message_Request = (function() {
+
+            /**
+             * Properties of a Recall_Chat_Message_Request.
+             * @typedef {Object} lingcat.methods.Recall_Chat_Message_Request.$Properties
+             * @property {string|null} [accessToken] Recall_Chat_Message_Request accessToken
+             * @property {string|null} [chatId] Recall_Chat_Message_Request chatId
+             * @property {number|null} [messageId] Recall_Chat_Message_Request messageId
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Recall_Chat_Message_Request.
+             * @memberof lingcat.methods
+             * @interface IRecall_Chat_Message_Request
+             * @augments lingcat.methods.Recall_Chat_Message_Request.$Properties
+             * @deprecated Use lingcat.methods.Recall_Chat_Message_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a Recall_Chat_Message_Request.
+             * @typedef {lingcat.methods.Recall_Chat_Message_Request.$Properties} lingcat.methods.Recall_Chat_Message_Request.$Shape
+             */
+
+            /**
+             * Constructs a new Recall_Chat_Message_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Recall_Chat_Message_Request.
+             * @constructor
+             * @param {lingcat.methods.Recall_Chat_Message_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Recall_Chat_Message_Request = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Recall_Chat_Message_Request accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @instance
+             */
+            Recall_Chat_Message_Request.prototype.accessToken = "";
+
+            /**
+             * Recall_Chat_Message_Request chatId.
+             * @member {string} chatId
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @instance
+             */
+            Recall_Chat_Message_Request.prototype.chatId = "";
+
+            /**
+             * Recall_Chat_Message_Request messageId.
+             * @member {number} messageId
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @instance
+             */
+            Recall_Chat_Message_Request.prototype.messageId = 0;
+
+            /**
+             * Creates a new Recall_Chat_Message_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Recall_Chat_Message_Request} Recall_Chat_Message_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.Recall_Chat_Message_Request.$Shape): lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape;
+             *   (properties?: lingcat.methods.Recall_Chat_Message_Request.$Properties): lingcat.methods.Recall_Chat_Message_Request;
+             * }}
+             */
+            Recall_Chat_Message_Request.create = function(properties) {
+                return new Recall_Chat_Message_Request(properties);
+            };
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Request message. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Request.$Properties} message Recall_Chat_Message_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Recall_Chat_Message_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId") && message.chatId !== "")
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.chatId);
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId") && message.messageId !== 0)
+                    writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.messageId);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Request message, length delimited. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Request.$Properties} message Recall_Chat_Message_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Recall_Chat_Message_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Recall_Chat_Message_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape} Recall_Chat_Message_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Recall_Chat_Message_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Recall_Chat_Message_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.chatId = value;
+                            else
+                                delete message.chatId;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.uint32())
+                                message.messageId = value;
+                            else
+                                delete message.messageId;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Recall_Chat_Message_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape} Recall_Chat_Message_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Recall_Chat_Message_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Recall_Chat_Message_Request message.
+             * @function verify
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Recall_Chat_Message_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    if (!$util.isInteger(message.messageId))
+                        return "messageId: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates a Recall_Chat_Message_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Recall_Chat_Message_Request} Recall_Chat_Message_Request
+             */
+            Recall_Chat_Message_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Recall_Chat_Message_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Recall_Chat_Message_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Recall_Chat_Message_Request();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.chatId != null)
+                    if (typeof object.chatId !== "string" || object.chatId.length)
+                        message.chatId = $String(object.chatId);
+                if (object.messageId != null)
+                    if ($Number(object.messageId) !== 0)
+                        message.messageId = object.messageId >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Recall_Chat_Message_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Request} message Recall_Chat_Message_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Recall_Chat_Message_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.accessToken = "";
+                    object.chatId = "";
+                    object.messageId = 0;
+                }
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    object.messageId = message.messageId;
+                return object;
+            };
+
+            /**
+             * Converts this Recall_Chat_Message_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Recall_Chat_Message_Request.prototype.toJSON = function() {
+                return Recall_Chat_Message_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Recall_Chat_Message_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Recall_Chat_Message_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Recall_Chat_Message_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Recall_Chat_Message_Request";
+            };
+
+            return Recall_Chat_Message_Request;
+        })();
+
+        methods.Recall_Chat_Message_Response = (function() {
+
+            /**
+             * Properties of a Recall_Chat_Message_Response.
+             * @typedef {Object} lingcat.methods.Recall_Chat_Message_Response.$Properties
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Recall_Chat_Message_Response.
+             * @memberof lingcat.methods
+             * @interface IRecall_Chat_Message_Response
+             * @augments lingcat.methods.Recall_Chat_Message_Response.$Properties
+             * @deprecated Use lingcat.methods.Recall_Chat_Message_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a Recall_Chat_Message_Response.
+             * @typedef {lingcat.methods.Recall_Chat_Message_Response.$Properties} lingcat.methods.Recall_Chat_Message_Response.$Shape
+             */
+
+            /**
+             * Constructs a new Recall_Chat_Message_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Recall_Chat_Message_Response.
+             * @constructor
+             * @param {lingcat.methods.Recall_Chat_Message_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Recall_Chat_Message_Response = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Creates a new Recall_Chat_Message_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Recall_Chat_Message_Response} Recall_Chat_Message_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.Recall_Chat_Message_Response.$Shape): lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape;
+             *   (properties?: lingcat.methods.Recall_Chat_Message_Response.$Properties): lingcat.methods.Recall_Chat_Message_Response;
+             * }}
+             */
+            Recall_Chat_Message_Response.create = function(properties) {
+                return new Recall_Chat_Message_Response(properties);
+            };
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Response message. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Response.$Properties} message Recall_Chat_Message_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Recall_Chat_Message_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Response message, length delimited. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Response.$Properties} message Recall_Chat_Message_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Recall_Chat_Message_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Recall_Chat_Message_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape} Recall_Chat_Message_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Recall_Chat_Message_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Recall_Chat_Message_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    reader.skipType(tag & 7, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Recall_Chat_Message_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape} Recall_Chat_Message_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Recall_Chat_Message_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Recall_Chat_Message_Response message.
+             * @function verify
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Recall_Chat_Message_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                return null;
+            };
+
+            /**
+             * Creates a Recall_Chat_Message_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Recall_Chat_Message_Response} Recall_Chat_Message_Response
+             */
+            Recall_Chat_Message_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Recall_Chat_Message_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Recall_Chat_Message_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                return new $root.lingcat.methods.Recall_Chat_Message_Response();
+            };
+
+            /**
+             * Creates a plain object from a Recall_Chat_Message_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {lingcat.methods.Recall_Chat_Message_Response} message Recall_Chat_Message_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Recall_Chat_Message_Response.toObject = function () {
+                return {};
+            };
+
+            /**
+             * Converts this Recall_Chat_Message_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Recall_Chat_Message_Response.prototype.toJSON = function() {
+                return Recall_Chat_Message_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Recall_Chat_Message_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Recall_Chat_Message_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Recall_Chat_Message_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Recall_Chat_Message_Response";
+            };
+
+            return Recall_Chat_Message_Response;
+        })();
+
+        methods.Message_Recalled_Event = (function() {
+
+            /**
+             * Properties of a Message_Recalled_Event.
+             * @typedef {Object} lingcat.methods.Message_Recalled_Event.$Properties
+             * @property {string|null} [chatId] Message_Recalled_Event chatId
+             * @property {number|null} [messageId] Message_Recalled_Event messageId
+             * @property {number|Long|null} [recalledAt] Message_Recalled_Event recalledAt
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Message_Recalled_Event.
+             * @memberof lingcat.methods
+             * @interface IMessage_Recalled_Event
+             * @augments lingcat.methods.Message_Recalled_Event.$Properties
+             * @deprecated Use lingcat.methods.Message_Recalled_Event.$Properties instead.
+             */
+
+            /**
+             * Shape of a Message_Recalled_Event.
+             * @typedef {lingcat.methods.Message_Recalled_Event.$Properties} lingcat.methods.Message_Recalled_Event.$Shape
+             */
+
+            /**
+             * Constructs a new Message_Recalled_Event.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Message_Recalled_Event.
+             * @constructor
+             * @param {lingcat.methods.Message_Recalled_Event.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Message_Recalled_Event = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Message_Recalled_Event chatId.
+             * @member {string} chatId
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @instance
+             */
+            Message_Recalled_Event.prototype.chatId = "";
+
+            /**
+             * Message_Recalled_Event messageId.
+             * @member {number} messageId
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @instance
+             */
+            Message_Recalled_Event.prototype.messageId = 0;
+
+            /**
+             * Message_Recalled_Event recalledAt.
+             * @member {number|Long} recalledAt
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @instance
+             */
+            Message_Recalled_Event.prototype.recalledAt = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+            /**
+             * Creates a new Message_Recalled_Event instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {lingcat.methods.Message_Recalled_Event.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Message_Recalled_Event} Message_Recalled_Event instance
+             * @type {{
+             *   (properties: lingcat.methods.Message_Recalled_Event.$Shape): lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape;
+             *   (properties?: lingcat.methods.Message_Recalled_Event.$Properties): lingcat.methods.Message_Recalled_Event;
+             * }}
+             */
+            Message_Recalled_Event.create = function(properties) {
+                return new Message_Recalled_Event(properties);
+            };
+
+            /**
+             * Encodes the specified Message_Recalled_Event message. Does not implicitly {@link lingcat.methods.Message_Recalled_Event.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {lingcat.methods.Message_Recalled_Event.$Properties} message Message_Recalled_Event message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Message_Recalled_Event.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId") && message.chatId !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.chatId);
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId") && message.messageId !== 0)
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.messageId);
+                if (message.recalledAt != null && $Object.hasOwnProperty.call(message, "recalledAt") && (typeof message.recalledAt === "object" ? message.recalledAt.low || message.recalledAt.high : message.recalledAt !== 0))
+                    writer.uint32(/* id 3, wireType 0 =*/24).uint64(message.recalledAt);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Message_Recalled_Event message, length delimited. Does not implicitly {@link lingcat.methods.Message_Recalled_Event.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {lingcat.methods.Message_Recalled_Event.$Properties} message Message_Recalled_Event message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Message_Recalled_Event.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Message_Recalled_Event message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape} Message_Recalled_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Message_Recalled_Event.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Message_Recalled_Event();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.chatId = value;
+                            else
+                                delete message.chatId;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.uint32())
+                                message.messageId = value;
+                            else
+                                delete message.messageId;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            if (typeof (value = reader.uint64()) === "object" ? value.low || value.high : value !== 0)
+                                message.recalledAt = value;
+                            else
+                                delete message.recalledAt;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Message_Recalled_Event message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape} Message_Recalled_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Message_Recalled_Event.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Message_Recalled_Event message.
+             * @function verify
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Message_Recalled_Event.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    if (!$util.isInteger(message.messageId))
+                        return "messageId: integer expected";
+                if (message.recalledAt != null && $Object.hasOwnProperty.call(message, "recalledAt"))
+                    if (!$util.isInteger(message.recalledAt) && !(message.recalledAt && $util.isInteger(message.recalledAt.low) && $util.isInteger(message.recalledAt.high)))
+                        return "recalledAt: integer|Long expected";
+                return null;
+            };
+
+            /**
+             * Creates a Message_Recalled_Event message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Message_Recalled_Event} Message_Recalled_Event
+             */
+            Message_Recalled_Event.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Message_Recalled_Event)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Message_Recalled_Event: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Message_Recalled_Event();
+                if (object.chatId != null)
+                    if (typeof object.chatId !== "string" || object.chatId.length)
+                        message.chatId = $String(object.chatId);
+                if (object.messageId != null)
+                    if ($Number(object.messageId) !== 0)
+                        message.messageId = object.messageId >>> 0;
+                if (object.recalledAt != null)
+                    if (typeof object.recalledAt === "object" ? object.recalledAt.low || object.recalledAt.high : $Number(object.recalledAt) !== 0)
+                        if ($util.Long)
+                            message.recalledAt = $util.Long.fromValue(object.recalledAt, true);
+                        else if (typeof object.recalledAt === "string")
+                            message.recalledAt = $parseInt(object.recalledAt, 10);
+                        else if (typeof object.recalledAt === "number")
+                            message.recalledAt = object.recalledAt;
+                        else if (typeof object.recalledAt === "object")
+                            message.recalledAt = new $util.LongBits(object.recalledAt.low >>> 0, object.recalledAt.high >>> 0).toNumber(true);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Message_Recalled_Event message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {lingcat.methods.Message_Recalled_Event} message Message_Recalled_Event
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Message_Recalled_Event.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.chatId = "";
+                    object.messageId = 0;
+                    if ($util.Long) {
+                        let long = new $util.Long(0, 0, true);
+                        object.recalledAt = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                    } else
+                        object.recalledAt = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                }
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    object.messageId = message.messageId;
+                if (message.recalledAt != null && $Object.hasOwnProperty.call(message, "recalledAt"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.recalledAt = typeof message.recalledAt === "number" ? $BigInt(message.recalledAt) : $util.Long.fromBits(message.recalledAt.low >>> 0, message.recalledAt.high >>> 0, true).toBigInt();
+                    else if (typeof message.recalledAt === "number")
+                        object.recalledAt = options.longs === $String ? $String(message.recalledAt) : message.recalledAt;
+                    else
+                        object.recalledAt = options.longs === $String ? $util.Long.prototype.toString.call(message.recalledAt) : options.longs === $Number ? new $util.LongBits(message.recalledAt.low >>> 0, message.recalledAt.high >>> 0).toNumber(true) : message.recalledAt;
+                return object;
+            };
+
+            /**
+             * Converts this Message_Recalled_Event to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Message_Recalled_Event.prototype.toJSON = function() {
+                return Message_Recalled_Event.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Message_Recalled_Event
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Message_Recalled_Event
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Message_Recalled_Event.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Message_Recalled_Event";
+            };
+
+            return Message_Recalled_Event;
         })();
 
         methods.Request_File_Upload_Request = (function() {

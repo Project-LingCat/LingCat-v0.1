@@ -53,6 +53,16 @@ export default class ChatSummaryDataBase {
         })
     }
 
+    static async markRecalled(chat_id: string, message_id: number) {
+        const existing = await db<IChatSummary>('ChatSummaries').where({ chat_id }).first()
+        if (!existing || existing.last_message_id !== message_id) return
+        await db<IChatSummary>('ChatSummaries').where({ chat_id }).update({
+            last_message_text: '消息已撤回',
+            last_message_entities: '[]',
+            updated_at: Date.now(),
+        })
+    }
+
     static async get(chatIds: string[]) {
         if (chatIds.length === 0) return []
         return await db<IChatSummary>('ChatSummaries').whereIn('chat_id', chatIds)

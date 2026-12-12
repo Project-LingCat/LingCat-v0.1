@@ -122,5 +122,9 @@ export default class SqliteMessageStore implements MessageStore {
         await db(tableName).update(updates).where({ chat_id: chatId, id })
     }
 
+    async recall(chatId: string, id: number, at: number) {
+        await db(tableName).where({ chat_id: chatId, id }).update({ recalled_at: at })
+    }
+
     async close() { }
 }

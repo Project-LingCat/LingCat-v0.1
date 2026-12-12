@@ -67,6 +67,8 @@ export interface MessageListProps {
     onStartEdit?: (msg: IMessage) => void
     /** 点"回复"时把 [reply:xxx] 插进输入框 */
     onInsertText?: (text: string) => void
+    /** 撤回自己发送的消息 */
+    onRecall?: (msg: IMessage) => void
 }
 
 export function MessageList({
@@ -74,6 +76,7 @@ export function MessageList({
     isMember,
     onStartEdit,
     onInsertText,
+    onRecall,
 }: MessageListProps) {
     const virtuosoRef = React.useRef<VirtuosoHandle>(null)
     const containerRef = React.useRef<HTMLDivElement>(null)
@@ -379,6 +382,13 @@ export function MessageList({
             && prevMsg.sender_user_id === msg.sender_user_id
 
         const isNew = newMessageIdsRef.current.has(seq)
+        if (msg.recalled_at) {
+            return (
+                <div key={seq} style={{ textAlign: 'center', opacity: 0.6, fontSize: '87%', padding: '10px' }}>
+                    消息已撤回
+                </div>
+            )
+        }
 
         return (
             <motion.div
@@ -434,6 +444,11 @@ export function MessageList({
                                 编辑
                             </mdui-menu-item>
                         )}
+                        {msg.sender_user_id === SessionEnv.myUserId && !msg.system && onRecall && (
+                            <mdui-menu-item icon="undo" onClick={() => onRecall(msg)}>
+                                撤回
+                            </mdui-menu-item>
+                        )}
                         <mdui-menu-item
                             icon="reply"
                             onClick={() => onInsertText?.(`[reply:${msg.id}]`)}
@@ -460,7 +475,7 @@ export function MessageList({
                 <MessageHighlight seq={seq} />
             </motion.div>
         )
-    }, [onStartEdit, onInsertText])
+    }, [onStartEdit, onInsertText, onRecall])
 
     if (!isMember) return null
 

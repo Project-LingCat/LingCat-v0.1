@@ -257,6 +257,20 @@ export function ChatFragment() {
                                 isMember={true}
                                 onStartEdit={setEditingMessage}
                                 onInsertText={insertIntoInput}
+                                onRecall={async (msg) => {
+                                    const client = ClientManager.getActiveClient()
+                                    const session = ClientManager.getActiveSession()
+                                    if (!client || !session) return
+                                    try {
+                                        await ChatApi.recallChatMessage(client, {
+                                            access_token: session.token,
+                                            chat_id: chatId,
+                                            message_id: msg.id,
+                                        })
+                                    } catch (e) {
+                                        tipError(e, '撤回失败')
+                                    }
+                                }}
                             />
                             <MessageInput
                                 ref={messageInputRef}

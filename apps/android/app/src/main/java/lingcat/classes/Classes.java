@@ -9061,6 +9061,17 @@ public final class Classes {
      */
     com.google.protobuf.ByteString
         getClientMessageIdBytes();
+
+    /**
+     * <code>optional uint64 recalled_at = 10;</code>
+     * @return Whether the recalledAt field is set.
+     */
+    boolean hasRecalledAt();
+    /**
+     * <code>optional uint64 recalled_at = 10;</code>
+     * @return The recalledAt.
+     */
+    long getRecalledAt();
   }
   /**
    * Protobuf type {@code lingcat.classes.IMessage}
@@ -9494,6 +9505,40 @@ public final class Classes {
       checkByteStringIsUtf8(value);
       clientMessageId_ = value.toStringUtf8();
       bitField0_ |= 0x00000008;
+    }
+
+    public static final int RECALLED_AT_FIELD_NUMBER = 10;
+    private long recalledAt_;
+    /**
+     * <code>optional uint64 recalled_at = 10;</code>
+     * @return Whether the recalledAt field is set.
+     */
+    @java.lang.Override
+    public boolean hasRecalledAt() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+    /**
+     * <code>optional uint64 recalled_at = 10;</code>
+     * @return The recalledAt.
+     */
+    @java.lang.Override
+    public long getRecalledAt() {
+      return recalledAt_;
+    }
+    /**
+     * <code>optional uint64 recalled_at = 10;</code>
+     * @param value The recalledAt to set.
+     */
+    private void setRecalledAt(long value) {
+      bitField0_ |= 0x00000010;
+      recalledAt_ = value;
+    }
+    /**
+     * <code>optional uint64 recalled_at = 10;</code>
+     */
+    private void clearRecalledAt() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      recalledAt_ = 0L;
     }
 
     public static lingcat.classes.Classes.IMessage parseFrom(
@@ -10033,6 +10078,42 @@ public final class Classes {
         return this;
       }
 
+      /**
+       * <code>optional uint64 recalled_at = 10;</code>
+       * @return Whether the recalledAt field is set.
+       */
+      @java.lang.Override
+      public boolean hasRecalledAt() {
+        return instance.hasRecalledAt();
+      }
+      /**
+       * <code>optional uint64 recalled_at = 10;</code>
+       * @return The recalledAt.
+       */
+      @java.lang.Override
+      public long getRecalledAt() {
+        return instance.getRecalledAt();
+      }
+      /**
+       * <code>optional uint64 recalled_at = 10;</code>
+       * @param value The recalledAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRecalledAt(long value) {
+        copyOnWrite();
+        instance.setRecalledAt(value);
+        return this;
+      }
+      /**
+       * <code>optional uint64 recalled_at = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRecalledAt() {
+        copyOnWrite();
+        instance.clearRecalledAt();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.classes.IMessage)
     }
     @java.lang.Override
@@ -10060,11 +10141,12 @@ public final class Classes {
               lingcat.classes.Classes.IMessageEntity.class,
               "editedAt_",
               "clientMessageId_",
+              "recalledAt_",
             };
             java.lang.String info =
-                "\u0000\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001\u000b\u0002\u1208\u0000\u0003" +
+                "\u0000\n\u0000\u0001\u0001\n\n\u0000\u0001\u0000\u0001\u000b\u0002\u1208\u0000\u0003" +
                 "\u1007\u0001\u0004\u0208\u0005\u0208\u0006\u0003\u0007\u001b\b\u1003\u0002\t\u1208" +
-                "\u0003";
+                "\u0003\n\u1003\u0004";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through

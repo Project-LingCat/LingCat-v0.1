@@ -1442,6 +1442,9 @@ export namespace lingcat {
             /** IMessage clientMessageId. */
             clientMessageId?: (string|null);
 
+            /** IMessage recalledAt. */
+            recalledAt?: (number|Long|null);
+
             /**
              * Creates a new IMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -1552,6 +1555,9 @@ export namespace lingcat {
 
                 /** IMessage clientMessageId */
                 clientMessageId?: (string|null);
+
+                /** IMessage recalledAt */
+                recalledAt?: (number|Long|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -5631,6 +5637,375 @@ export namespace lingcat {
 
             /** Shape of a Mark_Chat_Read_Response. */
             type $Shape = lingcat.methods.Mark_Chat_Read_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Recall_Chat_Message_Request.
+         * @deprecated Use lingcat.methods.Recall_Chat_Message_Request.$Properties instead.
+         */
+        interface IRecall_Chat_Message_Request extends lingcat.methods.Recall_Chat_Message_Request.$Properties {
+        }
+
+        /** Represents a Recall_Chat_Message_Request. */
+        class Recall_Chat_Message_Request {
+
+            /**
+             * Constructs a new Recall_Chat_Message_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Recall_Chat_Message_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Recall_Chat_Message_Request accessToken. */
+            accessToken: string;
+
+            /** Recall_Chat_Message_Request chatId. */
+            chatId: string;
+
+            /** Recall_Chat_Message_Request messageId. */
+            messageId: number;
+
+            /**
+             * Creates a new Recall_Chat_Message_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Recall_Chat_Message_Request instance
+             */
+            static create(properties: lingcat.methods.Recall_Chat_Message_Request.$Shape): lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape;
+            static create(properties?: lingcat.methods.Recall_Chat_Message_Request.$Properties): lingcat.methods.Recall_Chat_Message_Request;
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Request message. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Request.verify|verify} messages.
+             * @param message Recall_Chat_Message_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Recall_Chat_Message_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Request message, length delimited. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Request.verify|verify} messages.
+             * @param message Recall_Chat_Message_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Recall_Chat_Message_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Recall_Chat_Message_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape} Recall_Chat_Message_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape;
+
+            /**
+             * Decodes a Recall_Chat_Message_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape} Recall_Chat_Message_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Recall_Chat_Message_Request & lingcat.methods.Recall_Chat_Message_Request.$Shape;
+
+            /**
+             * Verifies a Recall_Chat_Message_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Recall_Chat_Message_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Recall_Chat_Message_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Recall_Chat_Message_Request;
+
+            /**
+             * Creates a plain object from a Recall_Chat_Message_Request message. Also converts values to other types if specified.
+             * @param message Recall_Chat_Message_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Recall_Chat_Message_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Recall_Chat_Message_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Recall_Chat_Message_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Recall_Chat_Message_Request {
+
+            /** Properties of a Recall_Chat_Message_Request. */
+            interface $Properties {
+
+                /** Recall_Chat_Message_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Recall_Chat_Message_Request chatId */
+                chatId?: (string|null);
+
+                /** Recall_Chat_Message_Request messageId */
+                messageId?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Recall_Chat_Message_Request. */
+            type $Shape = lingcat.methods.Recall_Chat_Message_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Recall_Chat_Message_Response.
+         * @deprecated Use lingcat.methods.Recall_Chat_Message_Response.$Properties instead.
+         */
+        interface IRecall_Chat_Message_Response extends lingcat.methods.Recall_Chat_Message_Response.$Properties {
+        }
+
+        /** Represents a Recall_Chat_Message_Response. */
+        class Recall_Chat_Message_Response {
+
+            /**
+             * Constructs a new Recall_Chat_Message_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Recall_Chat_Message_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /**
+             * Creates a new Recall_Chat_Message_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Recall_Chat_Message_Response instance
+             */
+            static create(properties: lingcat.methods.Recall_Chat_Message_Response.$Shape): lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape;
+            static create(properties?: lingcat.methods.Recall_Chat_Message_Response.$Properties): lingcat.methods.Recall_Chat_Message_Response;
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Response message. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Response.verify|verify} messages.
+             * @param message Recall_Chat_Message_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Recall_Chat_Message_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Recall_Chat_Message_Response message, length delimited. Does not implicitly {@link lingcat.methods.Recall_Chat_Message_Response.verify|verify} messages.
+             * @param message Recall_Chat_Message_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Recall_Chat_Message_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Recall_Chat_Message_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape} Recall_Chat_Message_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape;
+
+            /**
+             * Decodes a Recall_Chat_Message_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape} Recall_Chat_Message_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Recall_Chat_Message_Response & lingcat.methods.Recall_Chat_Message_Response.$Shape;
+
+            /**
+             * Verifies a Recall_Chat_Message_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Recall_Chat_Message_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Recall_Chat_Message_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Recall_Chat_Message_Response;
+
+            /**
+             * Creates a plain object from a Recall_Chat_Message_Response message. Also converts values to other types if specified.
+             * @param message Recall_Chat_Message_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Recall_Chat_Message_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Recall_Chat_Message_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Recall_Chat_Message_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Recall_Chat_Message_Response {
+
+            /** Properties of a Recall_Chat_Message_Response. */
+            interface $Properties {
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Recall_Chat_Message_Response. */
+            type $Shape = lingcat.methods.Recall_Chat_Message_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Message_Recalled_Event.
+         * @deprecated Use lingcat.methods.Message_Recalled_Event.$Properties instead.
+         */
+        interface IMessage_Recalled_Event extends lingcat.methods.Message_Recalled_Event.$Properties {
+        }
+
+        /** Represents a Message_Recalled_Event. */
+        class Message_Recalled_Event {
+
+            /**
+             * Constructs a new Message_Recalled_Event.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Message_Recalled_Event.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Message_Recalled_Event chatId. */
+            chatId: string;
+
+            /** Message_Recalled_Event messageId. */
+            messageId: number;
+
+            /** Message_Recalled_Event recalledAt. */
+            recalledAt: (number|Long);
+
+            /**
+             * Creates a new Message_Recalled_Event instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Message_Recalled_Event instance
+             */
+            static create(properties: lingcat.methods.Message_Recalled_Event.$Shape): lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape;
+            static create(properties?: lingcat.methods.Message_Recalled_Event.$Properties): lingcat.methods.Message_Recalled_Event;
+
+            /**
+             * Encodes the specified Message_Recalled_Event message. Does not implicitly {@link lingcat.methods.Message_Recalled_Event.verify|verify} messages.
+             * @param message Message_Recalled_Event message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Message_Recalled_Event.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Message_Recalled_Event message, length delimited. Does not implicitly {@link lingcat.methods.Message_Recalled_Event.verify|verify} messages.
+             * @param message Message_Recalled_Event message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Message_Recalled_Event.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Message_Recalled_Event message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape} Message_Recalled_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape;
+
+            /**
+             * Decodes a Message_Recalled_Event message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape} Message_Recalled_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Message_Recalled_Event & lingcat.methods.Message_Recalled_Event.$Shape;
+
+            /**
+             * Verifies a Message_Recalled_Event message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Message_Recalled_Event message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Message_Recalled_Event
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Message_Recalled_Event;
+
+            /**
+             * Creates a plain object from a Message_Recalled_Event message. Also converts values to other types if specified.
+             * @param message Message_Recalled_Event
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Message_Recalled_Event, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Message_Recalled_Event to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Message_Recalled_Event
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Message_Recalled_Event {
+
+            /** Properties of a Message_Recalled_Event. */
+            interface $Properties {
+
+                /** Message_Recalled_Event chatId */
+                chatId?: (string|null);
+
+                /** Message_Recalled_Event messageId */
+                messageId?: (number|null);
+
+                /** Message_Recalled_Event recalledAt */
+                recalledAt?: (number|Long|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Message_Recalled_Event. */
+            type $Shape = lingcat.methods.Message_Recalled_Event.$Properties;
         }
 
         /**

@@ -111,6 +111,17 @@ export function useChatMessages({
                 return
             }
 
+            if (pkg.method_id === Methods.Message_Recalled_Event) {
+                const raw = LingCatProto.methods.Message_Recalled_Event.decode(pkg.data)
+                if (chatId !== raw.chatId) return
+                updateMessage(raw.messageId, {
+                    text: '',
+                    entities: [],
+                    recalled_at: Number(raw.recalledAt ?? 0),
+                })
+                return
+            }
+
             if (pkg.method_id === Methods.Receive_Chat_Message_Event) {
                 const raw = LingCatProto.methods.Receive_Chat_Message_Event.decode(pkg.data).msg
                 if (!raw || chatId !== raw.chatId) return

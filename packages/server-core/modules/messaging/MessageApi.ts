@@ -4,7 +4,7 @@ import type ConnectionRegistry from "../../core/realtime/ConnectionRegistry.ts"
 import TokenManager from "../../core/auth/TokenManager.ts"
 import sendError from "../../core/realtime/sendError.ts"
 import MessageDataBase from "../messaging/data/MessageDataBase.ts"
-import { ChatDataBase, UserChatLinker } from "../chat/index.ts"
+import { ChatDataBase, ChatSummaryDataBase, UserChatLinker } from "../chat/index.ts"
 import { broadcastToUserClients } from "../../core/realtime/broadcaster.ts"
 
 function protoEntityToIMessageEntity(
@@ -125,6 +125,7 @@ case Methods.Get_Chat_Messages_Request: {
                             entities: v.entities ?? [],
                             editedAt: v.edited_at,
                             clientMessageId: v.client_message_id,
+                            recalledAt: v.recalled_at,
                         })),
                         hasMore,
                         nextCursor: page.length ? page[page.length - 1].id : undefined,
@@ -151,6 +152,8 @@ case Methods.Edit_Chat_Message_Request: {
                     return sendError(sendPackage, mPackage.method_id, '只能编辑自己发送的消息', Code.Forbidden)
                 if (target.system)
                     return sendError(sendPackage, mPackage.method_id, '系统消息不可编辑', Code.Forbidden)
+                if (target.recalled_at)
+                    return sendError(sendPackage, mPackage.method_id, '消息已撤回', Code.Forbidden)
             
                 // const EDIT_WINDOW_MS = 30 * 60 * 1000
                 // if (Date.now() - target.time > EDIT_WINDOW_MS)
@@ -186,6 +189,53 @@ case Methods.Edit_Chat_Message_Request: {
                     method_id: Methods.Edit_Chat_Message_Response,
                     flags: 0,
                     data: LingCatProto.methods.Edit_Chat_Message_Response.encode({}).finish()
+                }))
+                break
+            }
+            case Methods.Recall_Chat_Message_Request: {
+                const data = LingCatProto.methods.Recall_Chat_Message_Request.decode(mPackage.data)
+                const user_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+
+                if (!await UserChatLinker.isUserChatLinked(user_id, data.chatId))
+                    return sendError(sendPackage, mPackage.method_id, '用户不属于此对话', Code.Forbidden)
+
+                const msgs = await MessageDataBase.getMessages(data.chatId, {
+                    before: data.messageId + 1,
+                    limit: 1,
+                })
+                const target = msgs.find((m) => m.id === data.messageId)
+                if (!target) return sendError(sendPackage, mPackage.method_id, '消息不存在', Code.Not_Found)
+                if (target.system) return sendError(sendPackage, mPackage.method_id, '系统消息不可撤回', Code.Forbidden)
+                if (target.sender_user_id !== user_id)
+                    return sendError(sendPackage, mPackage.method_id, '只能撤回自己发送的消息', Code.Forbidden)
+
+                if (!target.recalled_at) {
+                    const recalledAt = Date.now()
+                    await MessageDataBase.recall(data.chatId, data.messageId, recalledAt)
+                    await ChatSummaryDataBase.markRecalled(data.chatId, data.messageId)
+                    const members = await UserChatLinker.queryUsersOfChat(data.chatId)
+                    members.forEach((v) => broadcastToUserClients(connections, v, (func) => {
+                        func(Package.encode({
+                            method_id: Methods.Message_Recalled_Event,
+                            flags: 0,
+                            data: LingCatProto.methods.Message_Recalled_Event.encode({
+                                chatId: data.chatId,
+                                messageId: data.messageId,
+                                recalledAt,
+                            }).finish()
+                        }))
+                        func(Package.encode({
+                            method_id: Methods.Update_My_Chats_Event,
+                            flags: 0,
+                            data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
+                        }))
+                    }))
+                }
+
+                sendPackage(Package.encode({
+                    method_id: Methods.Recall_Chat_Message_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Recall_Chat_Message_Response.encode({}).finish()
                 }))
                 break
             }

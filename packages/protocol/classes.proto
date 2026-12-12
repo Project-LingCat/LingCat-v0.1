@@ -140,6 +140,7 @@ message IMessage {
     repeated IMessageEntity entities = 7;
     optional uint64 edited_at = 8;
     optional string client_message_id = 9;
+    optional uint64 recalled_at = 10;
 }
 
 message IUserRemark {

@@ -52,6 +52,32 @@ function protoEntityToIMessageEntity(
 }
 
 export default class ChatApi {
+    /** 撤回自己发送的消息 */
+    static async recallChatMessage(client: LingCatClient, {
+        access_token,
+        chat_id,
+        message_id,
+        timeout,
+    }: {
+        access_token: string
+        chat_id: string
+        message_id: number
+        timeout?: number
+    }) {
+        decodeOrThrow<LingCatProto.methods.Recall_Chat_Message_Response>(
+            LingCatProto.methods.Recall_Chat_Message_Response,
+            (await client.invoke({
+                method_id: Methods.Recall_Chat_Message_Request,
+                data: LingCatProto.methods.Recall_Chat_Message_Request.encode({
+                    accessToken: access_token,
+                    chatId: chat_id,
+                    messageId: message_id,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+    }
+
     /** 标记会话已读到指定消息 */
     static async markChatRead(client: LingCatClient, {
         access_token,
@@ -457,6 +483,7 @@ export default class ChatApi {
                 entities: v.entities?.map(protoEntityToIMessageEntity),
                 edited_at: v.editedAt,
                 client_message_id: v.clientMessageId,
+                recalled_at: v.recalledAt == null ? undefined : Number(v.recalledAt),
             })) as IMessage[],
             hasMore: response.hasMore ?? false,
             nextCursor: response.nextCursor ?? undefined,

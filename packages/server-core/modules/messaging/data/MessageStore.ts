@@ -11,5 +11,6 @@ export interface MessageStore {
     list(chatId: string, page: MessagePage): Promise<IMessage[]>
     latest(chatIds: string[]): Promise<MessageSummary[]>
     edit(chatId: string, id: number, text: string, entities?: IMessageEntity[]): Promise<void>
+    recall(chatId: string, id: number, at: number): Promise<void>
     close(): Promise<void>
 }

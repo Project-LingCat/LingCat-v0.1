@@ -123,6 +123,7 @@ export interface IMessage {
     entities?: IMessageEntity[]
     edited_at?: number
     client_message_id?: string | null
+    recalled_at?: number | null
 }
 
 export type AdminRole = 'owner' | 'admin'
