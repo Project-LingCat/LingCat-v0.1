@@ -476,6 +476,7 @@ export const MessageInput = React.forwardRef<MessageInputHandle, MessageInputPro
                         chat_id: chatId,
                         text: sendText,
                         entities: sendEntities,
+                        client_message_id: crypto.randomUUID(),
                     })
                 }
 

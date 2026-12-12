@@ -378,7 +378,19 @@ export default class ChatApi {
      * 获取对话的消息
      * @returns 
      */
-    static async getChatMessages(client: LingCatClient, {
+    static async getChatMessages(client: LingCatClient, options: {
+        access_token: string
+        chat_id: string
+        before?: number,
+        after?: number,
+        limit?: number
+        timeout?: number
+    }) {
+        return (await this.getChatMessagesPage(client, options)).messages
+    }
+
+    /** 获取一页消息和历史游标; 需要知道是否还有更多消息时使用 */
+    static async getChatMessagesPage(client: LingCatClient, {
         access_token,
         chat_id,
         before,
@@ -393,7 +405,7 @@ export default class ChatApi {
         limit?: number
         timeout?: number
     }) {
-        return decodeOrThrow<LingCatProto.methods.Get_Chat_Messages_Response>(
+        const response = decodeOrThrow<LingCatProto.methods.Get_Chat_Messages_Response>(
             LingCatProto.methods.Get_Chat_Messages_Response,
             (await client.invoke({
                 method_id: Methods.Get_Chat_Messages_Request,
@@ -406,17 +418,22 @@ export default class ChatApi {
                 }).finish(),
                 timeout,
             })).data
-        ).messages.map((v) => ({
-            id: v.id,
-            chat_id: v.chatId,
-            sender_user_id: v.senderUserId,
-            system: v.system,
-            text: v.text,
-            time: v.time,
-            entities: v.entities?.map(protoEntityToIMessageEntity),
-            edited_at: v.editedAt,
-            client_message_id: v.clientMessageId,
-        })) as IMessage[]
+        )
+        return {
+            messages: response.messages.map((v) => ({
+                id: v.id,
+                chat_id: v.chatId,
+                sender_user_id: v.senderUserId,
+                system: v.system,
+                text: v.text,
+                time: v.time,
+                entities: v.entities?.map(protoEntityToIMessageEntity),
+                edited_at: v.editedAt,
+                client_message_id: v.clientMessageId,
+            })) as IMessage[],
+            hasMore: response.hasMore ?? false,
+            nextCursor: response.nextCursor ?? undefined,
+        }
     }
     /**
      * 发送消息

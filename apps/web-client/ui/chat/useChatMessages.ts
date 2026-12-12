@@ -34,6 +34,7 @@ export function useChatMessages({
     const [loading, setLoading] = React.useState(false)
     const loadingOlderRef = React.useRef(false)
     const loadingNewerRef = React.useRef(false)
+    const hasOlderRef = React.useRef(true)
 
     // 用 ref 拿最新的 onNewMessage，避免它变化时重订阅 WebSocket
     const onNewMessageRef = React.useRef(onNewMessage)
@@ -47,19 +48,21 @@ export function useChatMessages({
         let cancelled = false
 
         useChatMessageStore.getState().clear()
+        hasOlderRef.current = true
         setLoading(true)
 
         ;(async () => {
             loadingOlderRef.current = true
             try {
                 const { client, token } = requireClient()
-                const msgs = await ChatApi.getChatMessages(client, {
+                const page = await ChatApi.getChatMessagesPage(client, {
                     access_token: token,
                     limit: PAGE_SIZE,
                     chat_id: chatId,
                 })
                 if (cancelled) return
-                useChatMessageStore.getState().initMessages(msgs)
+                hasOlderRef.current = page.hasMore
+                useChatMessageStore.getState().initMessages(page.messages)
             } catch (e) {
                 if (!cancelled) tipError(e, '拉取消息失败')
             } finally {
@@ -112,6 +115,7 @@ export function useChatMessages({
                     sender_user_id: raw.senderUserId,
                     system: raw.system,
                     chat_id: raw.chatId!,
+                    client_message_id: raw.clientMessageId,
                     entities: (raw.entities ?? []).map(e => ({
                         type: e.type as IMessageEntity['type'],
                         offset: e.offset ?? 0,
@@ -131,7 +135,7 @@ export function useChatMessages({
     //  分页：向上 / 向下
     // ============================================================
     const loadOlder = React.useCallback(async () => {
-        if (loadingOlderRef.current || !isMember) return
+        if (loadingOlderRef.current || !hasOlderRef.current || !isMember) return
         loadingOlderRef.current = true
         try {
             const { sortedIds: ids, prependMessages } = useChatMessageStore.getState()
@@ -139,13 +143,14 @@ export function useChatMessages({
             const oldestId = ids[0]
 
             const { client, token } = requireClient()
-            const older = await ChatApi.getChatMessages(client, {
+            const page = await ChatApi.getChatMessagesPage(client, {
                 access_token: token,
                 chat_id: chatId,
                 before: oldestId,
                 limit: PAGE_SIZE,
             })
-            if (older.length > 0) prependMessages(older)
+            hasOlderRef.current = page.hasMore
+            if (page.messages.length > 0) prependMessages(page.messages)
         } catch (e) {
             console.error('加载更旧消息失败:', e)
             tipError(e, '无法加载旧的消息')
@@ -163,13 +168,13 @@ export function useChatMessages({
             const newestId = ids[ids.length - 1]
 
             const { client, token } = requireClient()
-            const newer = await ChatApi.getChatMessages(client, {
+            const page = await ChatApi.getChatMessagesPage(client, {
                 access_token: token,
                 chat_id: chatId,
                 after: newestId,
                 limit: PAGE_SIZE,
             })
-            if (newer.length > 0) appendMessages(newer)
+            if (page.messages.length > 0) appendMessages(page.messages)
         } catch (e) {
             console.error('加载新消息失败:', e)
             tipError(e, '无法加载新的消息')
