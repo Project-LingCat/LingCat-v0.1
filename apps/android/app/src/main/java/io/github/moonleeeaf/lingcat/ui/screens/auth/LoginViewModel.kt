@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.UUID
 import lingcat.client_protocol.UserApi
 
 data class LoginUiState(
@@ -225,11 +226,18 @@ class LoginViewModel : ViewModel() {
 
                 if (token.isNullOrEmpty()) throw UiTextException(uiText(R.string.login_err_token))
                 val me = withContext(Dispatchers.IO) { UserApi.queryMyUserInfo(client, token) }
+                val sessionId = "android-" + UUID.randomUUID()
+                val created = withContext(Dispatchers.IO) {
+                    UserApi.createSession(client, token, sessionId, sessionId, "LingCat Android")
+                }
 
-                LingCatClientManager.setAuthSession(token, me.id)
+                LingCatClientManager.setAuthSession(token, me.id, created.sessionId, created.refreshToken)
                 AuthStorage.saveAccount(
                     LingCatClientManager.appContext,
-                    AccountInfo(username, token, me.id, server.wsUrl)
+                    AccountInfo(username, token, me.id, server.wsUrl,
+                        refreshToken = created.refreshToken,
+                        sessionId = created.sessionId,
+                        deviceId = created.deviceId)
                 )
 
                 LingCatClientManager.startKeepAliveService()
@@ -279,7 +287,7 @@ class LoginViewModel : ViewModel() {
                 val client = LingCatClientManager.currentClient!!
                 val me = withContext(Dispatchers.IO) { UserApi.queryMyUserInfo(client, account.token) }
 
-                LingCatClientManager.setAuthSession(account.token, me.id)
+                LingCatClientManager.setAuthSession(account.token, me.id, account.sessionId, account.refreshToken)
                 AuthStorage.saveAccount(LingCatClientManager.appContext, account)
 
                 _uiState.value = _uiState.value.copy(isLoading = false, isSuccess = true)

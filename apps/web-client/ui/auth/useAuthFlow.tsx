@@ -85,6 +85,7 @@ function finishAuth(
     token: string,
     me: { id: string, username?: string | null, nickname?: string | null },
     fallbackAccount: string,
+    sessionInfo?: { refreshToken?: string, sessionId?: string, deviceId?: string },
 ) {
     const session = ClientManager.setUserSession({
         server: addr,
@@ -92,6 +93,7 @@ function finishAuth(
         account: me.username || fallbackAccount,
         nickname: me.nickname || fallbackAccount,
         token,
+        ...sessionInfo,
     })
     ClientManager.setActiveUserSessionKey(session.key)
 }
@@ -114,16 +116,23 @@ export function useAuthFlow() {
             const rawServer = resolveServer(values.server)
             const { addr, publicKeyHex } = await ensureTrusted(rawServer)
 
-            const { token, me } = await withEphemeralClient(addr, publicKeyHex, async (client) => {
+            const { token, me, sessionInfo } = await withEphemeralClient(addr, publicKeyHex, async (client) => {
                 const token = await UserApi.login(client, {
                     account: values.account,
                     password: values.password,
                 })
                 const me = await UserApi.queryMyUserInfo(client, { access_token: token })
-                return { token, me }
+                const sessionId = 'web-' + crypto.randomUUID()
+                const created = await UserApi.createSession(client, {
+                    access_token: token,
+                    session_id: sessionId,
+                    device_id: sessionId,
+                    device_name: 'LingCat Web',
+                })
+                return { token, me, sessionInfo: { refreshToken: created.refreshToken, sessionId: created.sessionId, deviceId: created.deviceId ?? undefined } }
             })
 
-            finishAuth(addr, token, me, values.account)
+            finishAuth(addr, token, me, values.account, sessionInfo)
             return { ok: true }
         } catch (e: any) {
             if (e?.message === '__cancel__') return { ok: false, cancelled: true }
@@ -140,7 +149,7 @@ export function useAuthFlow() {
             const rawServer = resolveServer(values.server)
             const { addr, publicKeyHex } = await ensureTrusted(rawServer)
 
-            const { token, me } = await withEphemeralClient(addr, publicKeyHex, async (client) => {
+            const { token, me, sessionInfo } = await withEphemeralClient(addr, publicKeyHex, async (client) => {
                 await UserApi.register(client, {
                     password: values.password,
                     nickname: values.nickname,
@@ -149,10 +158,17 @@ export function useAuthFlow() {
                 const account = values.username || values.nickname
                 const token = await UserApi.login(client, { account, password: values.password })
                 const me = await UserApi.queryMyUserInfo(client, { access_token: token })
-                return { token, me }
+                const sessionId = 'web-' + crypto.randomUUID()
+                const created = await UserApi.createSession(client, {
+                    access_token: token,
+                    session_id: sessionId,
+                    device_id: sessionId,
+                    device_name: 'LingCat Web',
+                })
+                return { token, me, sessionInfo: { refreshToken: created.refreshToken, sessionId: created.sessionId, deviceId: created.deviceId ?? undefined } }
             })
 
-            finishAuth(addr, token, me, values.username || values.nickname)
+            finishAuth(addr, token, me, values.username || values.nickname, sessionInfo)
             return { ok: true }
         } catch (e: any) {
             if (e?.message === '__cancel__') return { ok: false, cancelled: true }

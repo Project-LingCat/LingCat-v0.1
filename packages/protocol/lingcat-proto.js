@@ -9701,6 +9701,1459 @@ export const lingcat = $root.lingcat = (() => {
             return User_Login_Response;
         })();
 
+        methods.Create_Session_Request = (function() {
+
+            /**
+             * Properties of a Create_Session_Request.
+             * @typedef {Object} lingcat.methods.Create_Session_Request.$Properties
+             * @property {string|null} [accessToken] Create_Session_Request accessToken
+             * @property {string|null} [sessionId] Create_Session_Request sessionId
+             * @property {string|null} [deviceId] Create_Session_Request deviceId
+             * @property {string|null} [deviceName] Create_Session_Request deviceName
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Create_Session_Request.
+             * @memberof lingcat.methods
+             * @interface ICreate_Session_Request
+             * @augments lingcat.methods.Create_Session_Request.$Properties
+             * @deprecated Use lingcat.methods.Create_Session_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a Create_Session_Request.
+             * @typedef {lingcat.methods.Create_Session_Request.$Properties} lingcat.methods.Create_Session_Request.$Shape
+             */
+
+            /**
+             * Constructs a new Create_Session_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Create_Session_Request.
+             * @constructor
+             * @param {lingcat.methods.Create_Session_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Create_Session_Request = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Create_Session_Request accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.Create_Session_Request
+             * @instance
+             */
+            Create_Session_Request.prototype.accessToken = "";
+
+            /**
+             * Create_Session_Request sessionId.
+             * @member {string} sessionId
+             * @memberof lingcat.methods.Create_Session_Request
+             * @instance
+             */
+            Create_Session_Request.prototype.sessionId = "";
+
+            /**
+             * Create_Session_Request deviceId.
+             * @member {string|null|undefined} deviceId
+             * @memberof lingcat.methods.Create_Session_Request
+             * @instance
+             */
+            Create_Session_Request.prototype.deviceId = null;
+
+            /**
+             * Create_Session_Request deviceName.
+             * @member {string|null|undefined} deviceName
+             * @memberof lingcat.methods.Create_Session_Request
+             * @instance
+             */
+            Create_Session_Request.prototype.deviceName = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Create_Session_Request.prototype, "_deviceId", {
+                get: $util.oneOfGetter($oneOfFields = ["deviceId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Create_Session_Request.prototype, "_deviceName", {
+                get: $util.oneOfGetter($oneOfFields = ["deviceName"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new Create_Session_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {lingcat.methods.Create_Session_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Create_Session_Request} Create_Session_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.Create_Session_Request.$Shape): lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape;
+             *   (properties?: lingcat.methods.Create_Session_Request.$Properties): lingcat.methods.Create_Session_Request;
+             * }}
+             */
+            Create_Session_Request.create = function(properties) {
+                return new Create_Session_Request(properties);
+            };
+
+            /**
+             * Encodes the specified Create_Session_Request message. Does not implicitly {@link lingcat.methods.Create_Session_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {lingcat.methods.Create_Session_Request.$Properties} message Create_Session_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Create_Session_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId") && message.sessionId !== "")
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.sessionId);
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.deviceId);
+                if (message.deviceName != null && $Object.hasOwnProperty.call(message, "deviceName"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.deviceName);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Create_Session_Request message, length delimited. Does not implicitly {@link lingcat.methods.Create_Session_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {lingcat.methods.Create_Session_Request.$Properties} message Create_Session_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Create_Session_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Create_Session_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape} Create_Session_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Create_Session_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Create_Session_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.sessionId = value;
+                            else
+                                delete message.sessionId;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.deviceId = reader.stringVerify();
+                            message._deviceId = "deviceId";
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 2)
+                                break;
+                            message.deviceName = reader.stringVerify();
+                            message._deviceName = "deviceName";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Create_Session_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape} Create_Session_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Create_Session_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Create_Session_Request message.
+             * @function verify
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Create_Session_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId"))
+                    if (!$util.isString(message.sessionId))
+                        return "sessionId: string expected";
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId")) {
+                    properties._deviceId = 1;
+                    if (!$util.isString(message.deviceId))
+                        return "deviceId: string expected";
+                }
+                if (message.deviceName != null && $Object.hasOwnProperty.call(message, "deviceName")) {
+                    properties._deviceName = 1;
+                    if (!$util.isString(message.deviceName))
+                        return "deviceName: string expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a Create_Session_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Create_Session_Request} Create_Session_Request
+             */
+            Create_Session_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Create_Session_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Create_Session_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Create_Session_Request();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.sessionId != null)
+                    if (typeof object.sessionId !== "string" || object.sessionId.length)
+                        message.sessionId = $String(object.sessionId);
+                if (object.deviceId != null)
+                    message.deviceId = $String(object.deviceId);
+                if (object.deviceName != null)
+                    message.deviceName = $String(object.deviceName);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Create_Session_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {lingcat.methods.Create_Session_Request} message Create_Session_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Create_Session_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.accessToken = "";
+                    object.sessionId = "";
+                }
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId"))
+                    object.sessionId = message.sessionId;
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId"))
+                    object.deviceId = message.deviceId;
+                if (message.deviceName != null && $Object.hasOwnProperty.call(message, "deviceName"))
+                    object.deviceName = message.deviceName;
+                return object;
+            };
+
+            /**
+             * Converts this Create_Session_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Create_Session_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Create_Session_Request.prototype.toJSON = function() {
+                return Create_Session_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Create_Session_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Create_Session_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Create_Session_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Create_Session_Request";
+            };
+
+            return Create_Session_Request;
+        })();
+
+        methods.Create_Session_Response = (function() {
+
+            /**
+             * Properties of a Create_Session_Response.
+             * @typedef {Object} lingcat.methods.Create_Session_Response.$Properties
+             * @property {string|null} [sessionId] Create_Session_Response sessionId
+             * @property {string|null} [deviceId] Create_Session_Response deviceId
+             * @property {string|null} [refreshToken] Create_Session_Response refreshToken
+             * @property {number|Long|null} [expiresAt] Create_Session_Response expiresAt
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Create_Session_Response.
+             * @memberof lingcat.methods
+             * @interface ICreate_Session_Response
+             * @augments lingcat.methods.Create_Session_Response.$Properties
+             * @deprecated Use lingcat.methods.Create_Session_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a Create_Session_Response.
+             * @typedef {lingcat.methods.Create_Session_Response.$Properties} lingcat.methods.Create_Session_Response.$Shape
+             */
+
+            /**
+             * Constructs a new Create_Session_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Create_Session_Response.
+             * @constructor
+             * @param {lingcat.methods.Create_Session_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Create_Session_Response = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Create_Session_Response sessionId.
+             * @member {string} sessionId
+             * @memberof lingcat.methods.Create_Session_Response
+             * @instance
+             */
+            Create_Session_Response.prototype.sessionId = "";
+
+            /**
+             * Create_Session_Response deviceId.
+             * @member {string|null|undefined} deviceId
+             * @memberof lingcat.methods.Create_Session_Response
+             * @instance
+             */
+            Create_Session_Response.prototype.deviceId = null;
+
+            /**
+             * Create_Session_Response refreshToken.
+             * @member {string} refreshToken
+             * @memberof lingcat.methods.Create_Session_Response
+             * @instance
+             */
+            Create_Session_Response.prototype.refreshToken = "";
+
+            /**
+             * Create_Session_Response expiresAt.
+             * @member {number|Long} expiresAt
+             * @memberof lingcat.methods.Create_Session_Response
+             * @instance
+             */
+            Create_Session_Response.prototype.expiresAt = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Create_Session_Response.prototype, "_deviceId", {
+                get: $util.oneOfGetter($oneOfFields = ["deviceId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new Create_Session_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {lingcat.methods.Create_Session_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Create_Session_Response} Create_Session_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.Create_Session_Response.$Shape): lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape;
+             *   (properties?: lingcat.methods.Create_Session_Response.$Properties): lingcat.methods.Create_Session_Response;
+             * }}
+             */
+            Create_Session_Response.create = function(properties) {
+                return new Create_Session_Response(properties);
+            };
+
+            /**
+             * Encodes the specified Create_Session_Response message. Does not implicitly {@link lingcat.methods.Create_Session_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {lingcat.methods.Create_Session_Response.$Properties} message Create_Session_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Create_Session_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId") && message.sessionId !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.sessionId);
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.deviceId);
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken") && message.refreshToken !== "")
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.refreshToken);
+                if (message.expiresAt != null && $Object.hasOwnProperty.call(message, "expiresAt") && (typeof message.expiresAt === "object" ? message.expiresAt.low || message.expiresAt.high : message.expiresAt !== 0))
+                    writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.expiresAt);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Create_Session_Response message, length delimited. Does not implicitly {@link lingcat.methods.Create_Session_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {lingcat.methods.Create_Session_Response.$Properties} message Create_Session_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Create_Session_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Create_Session_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape} Create_Session_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Create_Session_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Create_Session_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.sessionId = value;
+                            else
+                                delete message.sessionId;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            message.deviceId = reader.stringVerify();
+                            message._deviceId = "deviceId";
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.refreshToken = value;
+                            else
+                                delete message.refreshToken;
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            if (typeof (value = reader.uint64()) === "object" ? value.low || value.high : value !== 0)
+                                message.expiresAt = value;
+                            else
+                                delete message.expiresAt;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Create_Session_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape} Create_Session_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Create_Session_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Create_Session_Response message.
+             * @function verify
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Create_Session_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId"))
+                    if (!$util.isString(message.sessionId))
+                        return "sessionId: string expected";
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId")) {
+                    properties._deviceId = 1;
+                    if (!$util.isString(message.deviceId))
+                        return "deviceId: string expected";
+                }
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken"))
+                    if (!$util.isString(message.refreshToken))
+                        return "refreshToken: string expected";
+                if (message.expiresAt != null && $Object.hasOwnProperty.call(message, "expiresAt"))
+                    if (!$util.isInteger(message.expiresAt) && !(message.expiresAt && $util.isInteger(message.expiresAt.low) && $util.isInteger(message.expiresAt.high)))
+                        return "expiresAt: integer|Long expected";
+                return null;
+            };
+
+            /**
+             * Creates a Create_Session_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Create_Session_Response} Create_Session_Response
+             */
+            Create_Session_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Create_Session_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Create_Session_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Create_Session_Response();
+                if (object.sessionId != null)
+                    if (typeof object.sessionId !== "string" || object.sessionId.length)
+                        message.sessionId = $String(object.sessionId);
+                if (object.deviceId != null)
+                    message.deviceId = $String(object.deviceId);
+                if (object.refreshToken != null)
+                    if (typeof object.refreshToken !== "string" || object.refreshToken.length)
+                        message.refreshToken = $String(object.refreshToken);
+                if (object.expiresAt != null)
+                    if (typeof object.expiresAt === "object" ? object.expiresAt.low || object.expiresAt.high : $Number(object.expiresAt) !== 0)
+                        if ($util.Long)
+                            message.expiresAt = $util.Long.fromValue(object.expiresAt, true);
+                        else if (typeof object.expiresAt === "string")
+                            message.expiresAt = $parseInt(object.expiresAt, 10);
+                        else if (typeof object.expiresAt === "number")
+                            message.expiresAt = object.expiresAt;
+                        else if (typeof object.expiresAt === "object")
+                            message.expiresAt = new $util.LongBits(object.expiresAt.low >>> 0, object.expiresAt.high >>> 0).toNumber(true);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Create_Session_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {lingcat.methods.Create_Session_Response} message Create_Session_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Create_Session_Response.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.sessionId = "";
+                    object.refreshToken = "";
+                    if ($util.Long) {
+                        let long = new $util.Long(0, 0, true);
+                        object.expiresAt = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                    } else
+                        object.expiresAt = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                }
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId"))
+                    object.sessionId = message.sessionId;
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId"))
+                    object.deviceId = message.deviceId;
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken"))
+                    object.refreshToken = message.refreshToken;
+                if (message.expiresAt != null && $Object.hasOwnProperty.call(message, "expiresAt"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.expiresAt = typeof message.expiresAt === "number" ? $BigInt(message.expiresAt) : $util.Long.fromBits(message.expiresAt.low >>> 0, message.expiresAt.high >>> 0, true).toBigInt();
+                    else if (typeof message.expiresAt === "number")
+                        object.expiresAt = options.longs === $String ? $String(message.expiresAt) : message.expiresAt;
+                    else
+                        object.expiresAt = options.longs === $String ? $util.Long.prototype.toString.call(message.expiresAt) : options.longs === $Number ? new $util.LongBits(message.expiresAt.low >>> 0, message.expiresAt.high >>> 0).toNumber(true) : message.expiresAt;
+                return object;
+            };
+
+            /**
+             * Converts this Create_Session_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Create_Session_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Create_Session_Response.prototype.toJSON = function() {
+                return Create_Session_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Create_Session_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Create_Session_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Create_Session_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Create_Session_Response";
+            };
+
+            return Create_Session_Response;
+        })();
+
+        methods.Refresh_Token_Request = (function() {
+
+            /**
+             * Properties of a Refresh_Token_Request.
+             * @typedef {Object} lingcat.methods.Refresh_Token_Request.$Properties
+             * @property {string|null} [refreshToken] Refresh_Token_Request refreshToken
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Refresh_Token_Request.
+             * @memberof lingcat.methods
+             * @interface IRefresh_Token_Request
+             * @augments lingcat.methods.Refresh_Token_Request.$Properties
+             * @deprecated Use lingcat.methods.Refresh_Token_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a Refresh_Token_Request.
+             * @typedef {lingcat.methods.Refresh_Token_Request.$Properties} lingcat.methods.Refresh_Token_Request.$Shape
+             */
+
+            /**
+             * Constructs a new Refresh_Token_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Refresh_Token_Request.
+             * @constructor
+             * @param {lingcat.methods.Refresh_Token_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Refresh_Token_Request = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Refresh_Token_Request refreshToken.
+             * @member {string} refreshToken
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @instance
+             */
+            Refresh_Token_Request.prototype.refreshToken = "";
+
+            /**
+             * Creates a new Refresh_Token_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Refresh_Token_Request} Refresh_Token_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.Refresh_Token_Request.$Shape): lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape;
+             *   (properties?: lingcat.methods.Refresh_Token_Request.$Properties): lingcat.methods.Refresh_Token_Request;
+             * }}
+             */
+            Refresh_Token_Request.create = function(properties) {
+                return new Refresh_Token_Request(properties);
+            };
+
+            /**
+             * Encodes the specified Refresh_Token_Request message. Does not implicitly {@link lingcat.methods.Refresh_Token_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Request.$Properties} message Refresh_Token_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Refresh_Token_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken") && message.refreshToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.refreshToken);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Refresh_Token_Request message, length delimited. Does not implicitly {@link lingcat.methods.Refresh_Token_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Request.$Properties} message Refresh_Token_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Refresh_Token_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Refresh_Token_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape} Refresh_Token_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Refresh_Token_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Refresh_Token_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.refreshToken = value;
+                            else
+                                delete message.refreshToken;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Refresh_Token_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape} Refresh_Token_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Refresh_Token_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Refresh_Token_Request message.
+             * @function verify
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Refresh_Token_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken"))
+                    if (!$util.isString(message.refreshToken))
+                        return "refreshToken: string expected";
+                return null;
+            };
+
+            /**
+             * Creates a Refresh_Token_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Refresh_Token_Request} Refresh_Token_Request
+             */
+            Refresh_Token_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Refresh_Token_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Refresh_Token_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Refresh_Token_Request();
+                if (object.refreshToken != null)
+                    if (typeof object.refreshToken !== "string" || object.refreshToken.length)
+                        message.refreshToken = $String(object.refreshToken);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Refresh_Token_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Request} message Refresh_Token_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Refresh_Token_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.refreshToken = "";
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken"))
+                    object.refreshToken = message.refreshToken;
+                return object;
+            };
+
+            /**
+             * Converts this Refresh_Token_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Refresh_Token_Request.prototype.toJSON = function() {
+                return Refresh_Token_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Refresh_Token_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Refresh_Token_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Refresh_Token_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Refresh_Token_Request";
+            };
+
+            return Refresh_Token_Request;
+        })();
+
+        methods.Refresh_Token_Response = (function() {
+
+            /**
+             * Properties of a Refresh_Token_Response.
+             * @typedef {Object} lingcat.methods.Refresh_Token_Response.$Properties
+             * @property {string|null} [accessToken] Refresh_Token_Response accessToken
+             * @property {string|null} [refreshToken] Refresh_Token_Response refreshToken
+             * @property {string|null} [sessionId] Refresh_Token_Response sessionId
+             * @property {string|null} [deviceId] Refresh_Token_Response deviceId
+             * @property {number|Long|null} [expiresAt] Refresh_Token_Response expiresAt
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Refresh_Token_Response.
+             * @memberof lingcat.methods
+             * @interface IRefresh_Token_Response
+             * @augments lingcat.methods.Refresh_Token_Response.$Properties
+             * @deprecated Use lingcat.methods.Refresh_Token_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a Refresh_Token_Response.
+             * @typedef {lingcat.methods.Refresh_Token_Response.$Properties} lingcat.methods.Refresh_Token_Response.$Shape
+             */
+
+            /**
+             * Constructs a new Refresh_Token_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Refresh_Token_Response.
+             * @constructor
+             * @param {lingcat.methods.Refresh_Token_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Refresh_Token_Response = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Refresh_Token_Response accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @instance
+             */
+            Refresh_Token_Response.prototype.accessToken = "";
+
+            /**
+             * Refresh_Token_Response refreshToken.
+             * @member {string} refreshToken
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @instance
+             */
+            Refresh_Token_Response.prototype.refreshToken = "";
+
+            /**
+             * Refresh_Token_Response sessionId.
+             * @member {string} sessionId
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @instance
+             */
+            Refresh_Token_Response.prototype.sessionId = "";
+
+            /**
+             * Refresh_Token_Response deviceId.
+             * @member {string|null|undefined} deviceId
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @instance
+             */
+            Refresh_Token_Response.prototype.deviceId = null;
+
+            /**
+             * Refresh_Token_Response expiresAt.
+             * @member {number|Long} expiresAt
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @instance
+             */
+            Refresh_Token_Response.prototype.expiresAt = $util.Long ? $util.Long.fromBits(0,0,true) : 0;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Refresh_Token_Response.prototype, "_deviceId", {
+                get: $util.oneOfGetter($oneOfFields = ["deviceId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new Refresh_Token_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Refresh_Token_Response} Refresh_Token_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.Refresh_Token_Response.$Shape): lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape;
+             *   (properties?: lingcat.methods.Refresh_Token_Response.$Properties): lingcat.methods.Refresh_Token_Response;
+             * }}
+             */
+            Refresh_Token_Response.create = function(properties) {
+                return new Refresh_Token_Response(properties);
+            };
+
+            /**
+             * Encodes the specified Refresh_Token_Response message. Does not implicitly {@link lingcat.methods.Refresh_Token_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Response.$Properties} message Refresh_Token_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Refresh_Token_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken") && message.refreshToken !== "")
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.refreshToken);
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId") && message.sessionId !== "")
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.sessionId);
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).string(message.deviceId);
+                if (message.expiresAt != null && $Object.hasOwnProperty.call(message, "expiresAt") && (typeof message.expiresAt === "object" ? message.expiresAt.low || message.expiresAt.high : message.expiresAt !== 0))
+                    writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.expiresAt);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Refresh_Token_Response message, length delimited. Does not implicitly {@link lingcat.methods.Refresh_Token_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Response.$Properties} message Refresh_Token_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Refresh_Token_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Refresh_Token_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape} Refresh_Token_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Refresh_Token_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Refresh_Token_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.refreshToken = value;
+                            else
+                                delete message.refreshToken;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.sessionId = value;
+                            else
+                                delete message.sessionId;
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 2)
+                                break;
+                            message.deviceId = reader.stringVerify();
+                            message._deviceId = "deviceId";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 0)
+                                break;
+                            if (typeof (value = reader.uint64()) === "object" ? value.low || value.high : value !== 0)
+                                message.expiresAt = value;
+                            else
+                                delete message.expiresAt;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Refresh_Token_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape} Refresh_Token_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Refresh_Token_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Refresh_Token_Response message.
+             * @function verify
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Refresh_Token_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken"))
+                    if (!$util.isString(message.refreshToken))
+                        return "refreshToken: string expected";
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId"))
+                    if (!$util.isString(message.sessionId))
+                        return "sessionId: string expected";
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId")) {
+                    properties._deviceId = 1;
+                    if (!$util.isString(message.deviceId))
+                        return "deviceId: string expected";
+                }
+                if (message.expiresAt != null && $Object.hasOwnProperty.call(message, "expiresAt"))
+                    if (!$util.isInteger(message.expiresAt) && !(message.expiresAt && $util.isInteger(message.expiresAt.low) && $util.isInteger(message.expiresAt.high)))
+                        return "expiresAt: integer|Long expected";
+                return null;
+            };
+
+            /**
+             * Creates a Refresh_Token_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Refresh_Token_Response} Refresh_Token_Response
+             */
+            Refresh_Token_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Refresh_Token_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Refresh_Token_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Refresh_Token_Response();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.refreshToken != null)
+                    if (typeof object.refreshToken !== "string" || object.refreshToken.length)
+                        message.refreshToken = $String(object.refreshToken);
+                if (object.sessionId != null)
+                    if (typeof object.sessionId !== "string" || object.sessionId.length)
+                        message.sessionId = $String(object.sessionId);
+                if (object.deviceId != null)
+                    message.deviceId = $String(object.deviceId);
+                if (object.expiresAt != null)
+                    if (typeof object.expiresAt === "object" ? object.expiresAt.low || object.expiresAt.high : $Number(object.expiresAt) !== 0)
+                        if ($util.Long)
+                            message.expiresAt = $util.Long.fromValue(object.expiresAt, true);
+                        else if (typeof object.expiresAt === "string")
+                            message.expiresAt = $parseInt(object.expiresAt, 10);
+                        else if (typeof object.expiresAt === "number")
+                            message.expiresAt = object.expiresAt;
+                        else if (typeof object.expiresAt === "object")
+                            message.expiresAt = new $util.LongBits(object.expiresAt.low >>> 0, object.expiresAt.high >>> 0).toNumber(true);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Refresh_Token_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {lingcat.methods.Refresh_Token_Response} message Refresh_Token_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Refresh_Token_Response.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.accessToken = "";
+                    object.refreshToken = "";
+                    object.sessionId = "";
+                    if ($util.Long) {
+                        let long = new $util.Long(0, 0, true);
+                        object.expiresAt = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                    } else
+                        object.expiresAt = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                }
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.refreshToken != null && $Object.hasOwnProperty.call(message, "refreshToken"))
+                    object.refreshToken = message.refreshToken;
+                if (message.sessionId != null && $Object.hasOwnProperty.call(message, "sessionId"))
+                    object.sessionId = message.sessionId;
+                if (message.deviceId != null && $Object.hasOwnProperty.call(message, "deviceId"))
+                    object.deviceId = message.deviceId;
+                if (message.expiresAt != null && $Object.hasOwnProperty.call(message, "expiresAt"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.expiresAt = typeof message.expiresAt === "number" ? $BigInt(message.expiresAt) : $util.Long.fromBits(message.expiresAt.low >>> 0, message.expiresAt.high >>> 0, true).toBigInt();
+                    else if (typeof message.expiresAt === "number")
+                        object.expiresAt = options.longs === $String ? $String(message.expiresAt) : message.expiresAt;
+                    else
+                        object.expiresAt = options.longs === $String ? $util.Long.prototype.toString.call(message.expiresAt) : options.longs === $Number ? new $util.LongBits(message.expiresAt.low >>> 0, message.expiresAt.high >>> 0).toNumber(true) : message.expiresAt;
+                return object;
+            };
+
+            /**
+             * Converts this Refresh_Token_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Refresh_Token_Response.prototype.toJSON = function() {
+                return Refresh_Token_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Refresh_Token_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Refresh_Token_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Refresh_Token_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Refresh_Token_Response";
+            };
+
+            return Refresh_Token_Response;
+        })();
+
         methods.Request_File_Upload_Request = (function() {
 
             /**

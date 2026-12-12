@@ -50,6 +50,68 @@ export default class UserApi {
             timeout,
         })).data).accessToken
     }
+    /** 登录后创建设备会话，获取 refresh token */
+    static async createSession(client: LingCatClient, {
+        access_token,
+        session_id,
+        device_id,
+        device_name,
+        timeout,
+    }: {
+        access_token: string
+        session_id: string
+        device_id?: string
+        device_name?: string
+        timeout?: number
+    }) {
+        const response = decodeOrThrow<LingCatProto.methods.Create_Session_Response>(
+            LingCatProto.methods.Create_Session_Response,
+            (await client.invoke({
+                method_id: Methods.Create_Session_Request,
+                data: LingCatProto.methods.Create_Session_Request.encode({
+                    accessToken: access_token,
+                    sessionId: session_id,
+                    deviceId: device_id,
+                    deviceName: device_name,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+        return {
+            sessionId: response.sessionId,
+            deviceId: response.deviceId ?? null,
+            refreshToken: response.refreshToken,
+            expiresAt: Number(response.expiresAt ?? 0),
+        }
+    }
+
+    /** 使用 refresh token 换取新的访问令牌 */
+    static async refreshToken(client: LingCatClient, {
+        refresh_token,
+        timeout,
+    }: {
+        refresh_token: string
+        timeout?: number
+    }) {
+        const response = decodeOrThrow<LingCatProto.methods.Refresh_Token_Response>(
+            LingCatProto.methods.Refresh_Token_Response,
+            (await client.invoke({
+                method_id: Methods.Refresh_Token_Request,
+                data: LingCatProto.methods.Refresh_Token_Request.encode({
+                    refreshToken: refresh_token,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+        return {
+            accessToken: response.accessToken,
+            refreshToken: response.refreshToken,
+            sessionId: response.sessionId,
+            deviceId: response.deviceId ?? null,
+            expiresAt: Number(response.expiresAt ?? 0),
+        }
+    }
+
     /**
      * 验证访问令牌以接受客户端事件
      * @returns 

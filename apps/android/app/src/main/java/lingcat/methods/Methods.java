@@ -73,14 +73,14 @@ public final class Methods {
      * @param value The requestMethod to set.
      */
     private void setRequestMethod(int value) {
-      
+
       requestMethod_ = value;
     }
     /**
      * <code>uint32 request_method = 1;</code>
      */
     private void clearRequestMethod() {
-      
+
       requestMethod_ = 0;
     }
 
@@ -560,14 +560,14 @@ public final class Methods {
      */
     private void setClientPublicKey(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       clientPublicKey_ = value;
     }
     /**
      * <code>bytes client_public_key = 1;</code>
      */
     private void clearClientPublicKey() {
-      
+
       clientPublicKey_ = getDefaultInstance().getClientPublicKey();
     }
 
@@ -1247,14 +1247,14 @@ public final class Methods {
      */
     private void setSalt(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       salt_ = value;
     }
     /**
      * <code>bytes salt = 1;</code>
      */
     private void clearSalt() {
-      
+
       salt_ = getDefaultInstance().getSalt();
     }
 
@@ -1274,14 +1274,14 @@ public final class Methods {
      */
     private void setMessageToBeVerify(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       messageToBeVerify_ = value;
     }
     /**
      * <code>bytes message_to_be_verify = 2;</code>
      */
     private void clearMessageToBeVerify() {
-      
+
       messageToBeVerify_ = getDefaultInstance().getMessageToBeVerify();
     }
 
@@ -1301,14 +1301,14 @@ public final class Methods {
      */
     private void setServerPublicKey(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       serverPublicKey_ = value;
     }
     /**
      * <code>bytes server_public_key = 3;</code>
      */
     private void clearServerPublicKey() {
-      
+
       serverPublicKey_ = getDefaultInstance().getServerPublicKey();
     }
 
@@ -1974,14 +1974,14 @@ public final class Methods {
      * @param value The time to set.
      */
     private void setTime(long value) {
-      
+
       time_ = value;
     }
     /**
      * <code>uint64 time = 1;</code>
      */
     private void clearTime() {
-      
+
       time_ = 0L;
     }
 
@@ -2217,14 +2217,14 @@ public final class Methods {
      * @param value The usage to set.
      */
     private void setUsage(long value) {
-      
+
       usage_ = value;
     }
     /**
      * <code>uint64 usage = 1;</code>
      */
     private void clearUsage() {
-      
+
       usage_ = 0L;
     }
 
@@ -2565,14 +2565,14 @@ public final class Methods {
     private void setPassword(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       password_ = value;
     }
     /**
      * <code>string password = 2;</code>
      */
     private void clearPassword() {
-      
+
       password_ = getDefaultInstance().getPassword();
     }
     /**
@@ -2583,7 +2583,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       password_ = value.toStringUtf8();
-      
+
     }
 
     public static final int NICKNAME_FIELD_NUMBER = 3;
@@ -2612,14 +2612,14 @@ public final class Methods {
     private void setNickname(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       nickname_ = value;
     }
     /**
      * <code>string nickname = 3;</code>
      */
     private void clearNickname() {
-      
+
       nickname_ = getDefaultInstance().getNickname();
     }
     /**
@@ -2630,7 +2630,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       nickname_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.User_Registration_Request parseFrom(
@@ -3014,14 +3014,14 @@ public final class Methods {
     private void setId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       id_ = value;
     }
     /**
      * <code>string id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = getDefaultInstance().getId();
     }
     /**
@@ -3032,7 +3032,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       id_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.User_Registration_Response parseFrom(
@@ -3319,14 +3319,14 @@ public final class Methods {
     private void setAccount(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       account_ = value;
     }
     /**
      * <code>string account = 1;</code>
      */
     private void clearAccount() {
-      
+
       account_ = getDefaultInstance().getAccount();
     }
     /**
@@ -3337,7 +3337,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       account_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PASSWORD_FIELD_NUMBER = 2;
@@ -3366,14 +3366,14 @@ public final class Methods {
     private void setPassword(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       password_ = value;
     }
     /**
      * <code>string password = 2;</code>
      */
     private void clearPassword() {
-      
+
       password_ = getDefaultInstance().getPassword();
     }
     /**
@@ -3384,7 +3384,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       password_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.User_Login_Request parseFrom(
@@ -3709,14 +3709,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -3727,7 +3727,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.User_Login_Response parseFrom(
@@ -3948,6 +3948,2269 @@ public final class Methods {
     }
   }
 
+  public interface Create_Session_RequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Create_Session_Request)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The sessionId.
+     */
+    java.lang.String getSessionId();
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The bytes for sessionId.
+     */
+    com.google.protobuf.ByteString
+        getSessionIdBytes();
+
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @return Whether the deviceId field is set.
+     */
+    boolean hasDeviceId();
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @return The deviceId.
+     */
+    java.lang.String getDeviceId();
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @return The bytes for deviceId.
+     */
+    com.google.protobuf.ByteString
+        getDeviceIdBytes();
+
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @return Whether the deviceName field is set.
+     */
+    boolean hasDeviceName();
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @return The deviceName.
+     */
+    java.lang.String getDeviceName();
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @return The bytes for deviceName.
+     */
+    com.google.protobuf.ByteString
+        getDeviceNameBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Create_Session_Request}
+   */
+  public  static final class Create_Session_Request extends
+      com.google.protobuf.GeneratedMessageLite<
+          Create_Session_Request, Create_Session_Request.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Create_Session_Request)
+      Create_Session_RequestOrBuilder {
+    private Create_Session_Request() {
+      accessToken_ = "";
+      sessionId_ = "";
+      deviceId_ = "";
+      deviceName_ = "";
+    }
+    private int bitField0_;
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int SESSION_ID_FIELD_NUMBER = 2;
+    private java.lang.String sessionId_;
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The sessionId.
+     */
+    @java.lang.Override
+    public java.lang.String getSessionId() {
+      return sessionId_;
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The bytes for sessionId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSessionIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(sessionId_);
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     * @param value The sessionId to set.
+     */
+    private void setSessionId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      sessionId_ = value;
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     */
+    private void clearSessionId() {
+
+      sessionId_ = getDefaultInstance().getSessionId();
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     * @param value The bytes for sessionId to set.
+     */
+    private void setSessionIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      sessionId_ = value.toStringUtf8();
+
+    }
+
+    public static final int DEVICE_ID_FIELD_NUMBER = 3;
+    private java.lang.String deviceId_;
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @return Whether the deviceId field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeviceId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @return The deviceId.
+     */
+    @java.lang.Override
+    public java.lang.String getDeviceId() {
+      return deviceId_;
+    }
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @return The bytes for deviceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDeviceIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(deviceId_);
+    }
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @param value The deviceId to set.
+     */
+    private void setDeviceId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      deviceId_ = value;
+    }
+    /**
+     * <code>optional string device_id = 3;</code>
+     */
+    private void clearDeviceId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      deviceId_ = getDefaultInstance().getDeviceId();
+    }
+    /**
+     * <code>optional string device_id = 3;</code>
+     * @param value The bytes for deviceId to set.
+     */
+    private void setDeviceIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      deviceId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
+    }
+
+    public static final int DEVICE_NAME_FIELD_NUMBER = 4;
+    private java.lang.String deviceName_;
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @return Whether the deviceName field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeviceName() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @return The deviceName.
+     */
+    @java.lang.Override
+    public java.lang.String getDeviceName() {
+      return deviceName_;
+    }
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @return The bytes for deviceName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDeviceNameBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(deviceName_);
+    }
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @param value The deviceName to set.
+     */
+    private void setDeviceName(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000002;
+      deviceName_ = value;
+    }
+    /**
+     * <code>optional string device_name = 4;</code>
+     */
+    private void clearDeviceName() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      deviceName_ = getDefaultInstance().getDeviceName();
+    }
+    /**
+     * <code>optional string device_name = 4;</code>
+     * @param value The bytes for deviceName to set.
+     */
+    private void setDeviceNameBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      deviceName_ = value.toStringUtf8();
+      bitField0_ |= 0x00000002;
+    }
+
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Create_Session_Request parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Create_Session_Request prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Create_Session_Request}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Create_Session_Request, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Create_Session_Request)
+        lingcat.methods.Methods.Create_Session_RequestOrBuilder {
+      // Construct using lingcat.methods.Methods.Create_Session_Request.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string session_id = 2;</code>
+       * @return The sessionId.
+       */
+      @java.lang.Override
+      public java.lang.String getSessionId() {
+        return instance.getSessionId();
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @return The bytes for sessionId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getSessionIdBytes() {
+        return instance.getSessionIdBytes();
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @param value The sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setSessionId(value);
+        return this;
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSessionId() {
+        copyOnWrite();
+        instance.clearSessionId();
+        return this;
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @param value The bytes for sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setSessionIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string device_id = 3;</code>
+       * @return Whether the deviceId field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeviceId() {
+        return instance.hasDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 3;</code>
+       * @return The deviceId.
+       */
+      @java.lang.Override
+      public java.lang.String getDeviceId() {
+        return instance.getDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 3;</code>
+       * @return The bytes for deviceId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getDeviceIdBytes() {
+        return instance.getDeviceIdBytes();
+      }
+      /**
+       * <code>optional string device_id = 3;</code>
+       * @param value The deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setDeviceId(value);
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeviceId() {
+        copyOnWrite();
+        instance.clearDeviceId();
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 3;</code>
+       * @param value The bytes for deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setDeviceIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string device_name = 4;</code>
+       * @return Whether the deviceName field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeviceName() {
+        return instance.hasDeviceName();
+      }
+      /**
+       * <code>optional string device_name = 4;</code>
+       * @return The deviceName.
+       */
+      @java.lang.Override
+      public java.lang.String getDeviceName() {
+        return instance.getDeviceName();
+      }
+      /**
+       * <code>optional string device_name = 4;</code>
+       * @return The bytes for deviceName.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getDeviceNameBytes() {
+        return instance.getDeviceNameBytes();
+      }
+      /**
+       * <code>optional string device_name = 4;</code>
+       * @param value The deviceName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceName(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setDeviceName(value);
+        return this;
+      }
+      /**
+       * <code>optional string device_name = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeviceName() {
+        copyOnWrite();
+        instance.clearDeviceName();
+        return this;
+      }
+      /**
+       * <code>optional string device_name = 4;</code>
+       * @param value The bytes for deviceName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceNameBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setDeviceNameBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Create_Session_Request)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Create_Session_Request();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "accessToken_",
+              "sessionId_",
+              "deviceId_",
+              "deviceName_",
+            };
+            java.lang.String info =
+                "\u0000\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "\u0003\u1208\u0000\u0004\u1208\u0001";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Create_Session_Request> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Create_Session_Request.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Create_Session_Request>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Create_Session_Request)
+    private static final lingcat.methods.Methods.Create_Session_Request DEFAULT_INSTANCE;
+    static {
+      Create_Session_Request defaultInstance = new Create_Session_Request();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Create_Session_Request.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Create_Session_Request getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Create_Session_Request> PARSER;
+
+    public static com.google.protobuf.Parser<Create_Session_Request> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Create_Session_ResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Create_Session_Response)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The sessionId.
+     */
+    java.lang.String getSessionId();
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The bytes for sessionId.
+     */
+    com.google.protobuf.ByteString
+        getSessionIdBytes();
+
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return Whether the deviceId field is set.
+     */
+    boolean hasDeviceId();
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The deviceId.
+     */
+    java.lang.String getDeviceId();
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The bytes for deviceId.
+     */
+    com.google.protobuf.ByteString
+        getDeviceIdBytes();
+
+    /**
+     * <code>string refresh_token = 3;</code>
+     * @return The refreshToken.
+     */
+    java.lang.String getRefreshToken();
+    /**
+     * <code>string refresh_token = 3;</code>
+     * @return The bytes for refreshToken.
+     */
+    com.google.protobuf.ByteString
+        getRefreshTokenBytes();
+
+    /**
+     * <code>uint64 expires_at = 4;</code>
+     * @return The expiresAt.
+     */
+    long getExpiresAt();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Create_Session_Response}
+   */
+  public  static final class Create_Session_Response extends
+      com.google.protobuf.GeneratedMessageLite<
+          Create_Session_Response, Create_Session_Response.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Create_Session_Response)
+      Create_Session_ResponseOrBuilder {
+    private Create_Session_Response() {
+      sessionId_ = "";
+      deviceId_ = "";
+      refreshToken_ = "";
+    }
+    private int bitField0_;
+    public static final int SESSION_ID_FIELD_NUMBER = 1;
+    private java.lang.String sessionId_;
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The sessionId.
+     */
+    @java.lang.Override
+    public java.lang.String getSessionId() {
+      return sessionId_;
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The bytes for sessionId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSessionIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(sessionId_);
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     * @param value The sessionId to set.
+     */
+    private void setSessionId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      sessionId_ = value;
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     */
+    private void clearSessionId() {
+
+      sessionId_ = getDefaultInstance().getSessionId();
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     * @param value The bytes for sessionId to set.
+     */
+    private void setSessionIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      sessionId_ = value.toStringUtf8();
+
+    }
+
+    public static final int DEVICE_ID_FIELD_NUMBER = 2;
+    private java.lang.String deviceId_;
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return Whether the deviceId field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeviceId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The deviceId.
+     */
+    @java.lang.Override
+    public java.lang.String getDeviceId() {
+      return deviceId_;
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The bytes for deviceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDeviceIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(deviceId_);
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @param value The deviceId to set.
+     */
+    private void setDeviceId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      deviceId_ = value;
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     */
+    private void clearDeviceId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      deviceId_ = getDefaultInstance().getDeviceId();
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @param value The bytes for deviceId to set.
+     */
+    private void setDeviceIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      deviceId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
+    }
+
+    public static final int REFRESH_TOKEN_FIELD_NUMBER = 3;
+    private java.lang.String refreshToken_;
+    /**
+     * <code>string refresh_token = 3;</code>
+     * @return The refreshToken.
+     */
+    @java.lang.Override
+    public java.lang.String getRefreshToken() {
+      return refreshToken_;
+    }
+    /**
+     * <code>string refresh_token = 3;</code>
+     * @return The bytes for refreshToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRefreshTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(refreshToken_);
+    }
+    /**
+     * <code>string refresh_token = 3;</code>
+     * @param value The refreshToken to set.
+     */
+    private void setRefreshToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      refreshToken_ = value;
+    }
+    /**
+     * <code>string refresh_token = 3;</code>
+     */
+    private void clearRefreshToken() {
+
+      refreshToken_ = getDefaultInstance().getRefreshToken();
+    }
+    /**
+     * <code>string refresh_token = 3;</code>
+     * @param value The bytes for refreshToken to set.
+     */
+    private void setRefreshTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      refreshToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int EXPIRES_AT_FIELD_NUMBER = 4;
+    private long expiresAt_;
+    /**
+     * <code>uint64 expires_at = 4;</code>
+     * @return The expiresAt.
+     */
+    @java.lang.Override
+    public long getExpiresAt() {
+      return expiresAt_;
+    }
+    /**
+     * <code>uint64 expires_at = 4;</code>
+     * @param value The expiresAt to set.
+     */
+    private void setExpiresAt(long value) {
+
+      expiresAt_ = value;
+    }
+    /**
+     * <code>uint64 expires_at = 4;</code>
+     */
+    private void clearExpiresAt() {
+
+      expiresAt_ = 0L;
+    }
+
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Create_Session_Response parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Create_Session_Response prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Create_Session_Response}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Create_Session_Response, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Create_Session_Response)
+        lingcat.methods.Methods.Create_Session_ResponseOrBuilder {
+      // Construct using lingcat.methods.Methods.Create_Session_Response.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string session_id = 1;</code>
+       * @return The sessionId.
+       */
+      @java.lang.Override
+      public java.lang.String getSessionId() {
+        return instance.getSessionId();
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @return The bytes for sessionId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getSessionIdBytes() {
+        return instance.getSessionIdBytes();
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @param value The sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setSessionId(value);
+        return this;
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSessionId() {
+        copyOnWrite();
+        instance.clearSessionId();
+        return this;
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @param value The bytes for sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setSessionIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return Whether the deviceId field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeviceId() {
+        return instance.hasDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return The deviceId.
+       */
+      @java.lang.Override
+      public java.lang.String getDeviceId() {
+        return instance.getDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return The bytes for deviceId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getDeviceIdBytes() {
+        return instance.getDeviceIdBytes();
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @param value The deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setDeviceId(value);
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeviceId() {
+        copyOnWrite();
+        instance.clearDeviceId();
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @param value The bytes for deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setDeviceIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string refresh_token = 3;</code>
+       * @return The refreshToken.
+       */
+      @java.lang.Override
+      public java.lang.String getRefreshToken() {
+        return instance.getRefreshToken();
+      }
+      /**
+       * <code>string refresh_token = 3;</code>
+       * @return The bytes for refreshToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getRefreshTokenBytes() {
+        return instance.getRefreshTokenBytes();
+      }
+      /**
+       * <code>string refresh_token = 3;</code>
+       * @param value The refreshToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRefreshToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setRefreshToken(value);
+        return this;
+      }
+      /**
+       * <code>string refresh_token = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRefreshToken() {
+        copyOnWrite();
+        instance.clearRefreshToken();
+        return this;
+      }
+      /**
+       * <code>string refresh_token = 3;</code>
+       * @param value The bytes for refreshToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRefreshTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setRefreshTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>uint64 expires_at = 4;</code>
+       * @return The expiresAt.
+       */
+      @java.lang.Override
+      public long getExpiresAt() {
+        return instance.getExpiresAt();
+      }
+      /**
+       * <code>uint64 expires_at = 4;</code>
+       * @param value The expiresAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExpiresAt(long value) {
+        copyOnWrite();
+        instance.setExpiresAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 expires_at = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearExpiresAt() {
+        copyOnWrite();
+        instance.clearExpiresAt();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Create_Session_Response)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Create_Session_Response();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "sessionId_",
+              "deviceId_",
+              "refreshToken_",
+              "expiresAt_",
+            };
+            java.lang.String info =
+                "\u0000\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u0208\u0002\u1208" +
+                "\u0000\u0003\u0208\u0004\u0003";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Create_Session_Response> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Create_Session_Response.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Create_Session_Response>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Create_Session_Response)
+    private static final lingcat.methods.Methods.Create_Session_Response DEFAULT_INSTANCE;
+    static {
+      Create_Session_Response defaultInstance = new Create_Session_Response();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Create_Session_Response.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Create_Session_Response getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Create_Session_Response> PARSER;
+
+    public static com.google.protobuf.Parser<Create_Session_Response> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Refresh_Token_RequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Refresh_Token_Request)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string refresh_token = 1;</code>
+     * @return The refreshToken.
+     */
+    java.lang.String getRefreshToken();
+    /**
+     * <code>string refresh_token = 1;</code>
+     * @return The bytes for refreshToken.
+     */
+    com.google.protobuf.ByteString
+        getRefreshTokenBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Refresh_Token_Request}
+   */
+  public  static final class Refresh_Token_Request extends
+      com.google.protobuf.GeneratedMessageLite<
+          Refresh_Token_Request, Refresh_Token_Request.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Refresh_Token_Request)
+      Refresh_Token_RequestOrBuilder {
+    private Refresh_Token_Request() {
+      refreshToken_ = "";
+    }
+    public static final int REFRESH_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String refreshToken_;
+    /**
+     * <code>string refresh_token = 1;</code>
+     * @return The refreshToken.
+     */
+    @java.lang.Override
+    public java.lang.String getRefreshToken() {
+      return refreshToken_;
+    }
+    /**
+     * <code>string refresh_token = 1;</code>
+     * @return The bytes for refreshToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRefreshTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(refreshToken_);
+    }
+    /**
+     * <code>string refresh_token = 1;</code>
+     * @param value The refreshToken to set.
+     */
+    private void setRefreshToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      refreshToken_ = value;
+    }
+    /**
+     * <code>string refresh_token = 1;</code>
+     */
+    private void clearRefreshToken() {
+
+      refreshToken_ = getDefaultInstance().getRefreshToken();
+    }
+    /**
+     * <code>string refresh_token = 1;</code>
+     * @param value The bytes for refreshToken to set.
+     */
+    private void setRefreshTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      refreshToken_ = value.toStringUtf8();
+
+    }
+
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Request parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Refresh_Token_Request prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Refresh_Token_Request}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Refresh_Token_Request, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Refresh_Token_Request)
+        lingcat.methods.Methods.Refresh_Token_RequestOrBuilder {
+      // Construct using lingcat.methods.Methods.Refresh_Token_Request.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string refresh_token = 1;</code>
+       * @return The refreshToken.
+       */
+      @java.lang.Override
+      public java.lang.String getRefreshToken() {
+        return instance.getRefreshToken();
+      }
+      /**
+       * <code>string refresh_token = 1;</code>
+       * @return The bytes for refreshToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getRefreshTokenBytes() {
+        return instance.getRefreshTokenBytes();
+      }
+      /**
+       * <code>string refresh_token = 1;</code>
+       * @param value The refreshToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRefreshToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setRefreshToken(value);
+        return this;
+      }
+      /**
+       * <code>string refresh_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRefreshToken() {
+        copyOnWrite();
+        instance.clearRefreshToken();
+        return this;
+      }
+      /**
+       * <code>string refresh_token = 1;</code>
+       * @param value The bytes for refreshToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRefreshTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setRefreshTokenBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Refresh_Token_Request)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Refresh_Token_Request();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "refreshToken_",
+            };
+            java.lang.String info =
+                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0000\u0000\u0001\u0208";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Refresh_Token_Request> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Refresh_Token_Request.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Refresh_Token_Request>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Refresh_Token_Request)
+    private static final lingcat.methods.Methods.Refresh_Token_Request DEFAULT_INSTANCE;
+    static {
+      Refresh_Token_Request defaultInstance = new Refresh_Token_Request();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Refresh_Token_Request.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Refresh_Token_Request getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Refresh_Token_Request> PARSER;
+
+    public static com.google.protobuf.Parser<Refresh_Token_Request> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Refresh_Token_ResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Refresh_Token_Response)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+
+    /**
+     * <code>string refresh_token = 2;</code>
+     * @return The refreshToken.
+     */
+    java.lang.String getRefreshToken();
+    /**
+     * <code>string refresh_token = 2;</code>
+     * @return The bytes for refreshToken.
+     */
+    com.google.protobuf.ByteString
+        getRefreshTokenBytes();
+
+    /**
+     * <code>string session_id = 3;</code>
+     * @return The sessionId.
+     */
+    java.lang.String getSessionId();
+    /**
+     * <code>string session_id = 3;</code>
+     * @return The bytes for sessionId.
+     */
+    com.google.protobuf.ByteString
+        getSessionIdBytes();
+
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @return Whether the deviceId field is set.
+     */
+    boolean hasDeviceId();
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @return The deviceId.
+     */
+    java.lang.String getDeviceId();
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @return The bytes for deviceId.
+     */
+    com.google.protobuf.ByteString
+        getDeviceIdBytes();
+
+    /**
+     * <code>uint64 expires_at = 5;</code>
+     * @return The expiresAt.
+     */
+    long getExpiresAt();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Refresh_Token_Response}
+   */
+  public  static final class Refresh_Token_Response extends
+      com.google.protobuf.GeneratedMessageLite<
+          Refresh_Token_Response, Refresh_Token_Response.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Refresh_Token_Response)
+      Refresh_Token_ResponseOrBuilder {
+    private Refresh_Token_Response() {
+      accessToken_ = "";
+      refreshToken_ = "";
+      sessionId_ = "";
+      deviceId_ = "";
+    }
+    private int bitField0_;
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int REFRESH_TOKEN_FIELD_NUMBER = 2;
+    private java.lang.String refreshToken_;
+    /**
+     * <code>string refresh_token = 2;</code>
+     * @return The refreshToken.
+     */
+    @java.lang.Override
+    public java.lang.String getRefreshToken() {
+      return refreshToken_;
+    }
+    /**
+     * <code>string refresh_token = 2;</code>
+     * @return The bytes for refreshToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRefreshTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(refreshToken_);
+    }
+    /**
+     * <code>string refresh_token = 2;</code>
+     * @param value The refreshToken to set.
+     */
+    private void setRefreshToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      refreshToken_ = value;
+    }
+    /**
+     * <code>string refresh_token = 2;</code>
+     */
+    private void clearRefreshToken() {
+
+      refreshToken_ = getDefaultInstance().getRefreshToken();
+    }
+    /**
+     * <code>string refresh_token = 2;</code>
+     * @param value The bytes for refreshToken to set.
+     */
+    private void setRefreshTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      refreshToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int SESSION_ID_FIELD_NUMBER = 3;
+    private java.lang.String sessionId_;
+    /**
+     * <code>string session_id = 3;</code>
+     * @return The sessionId.
+     */
+    @java.lang.Override
+    public java.lang.String getSessionId() {
+      return sessionId_;
+    }
+    /**
+     * <code>string session_id = 3;</code>
+     * @return The bytes for sessionId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSessionIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(sessionId_);
+    }
+    /**
+     * <code>string session_id = 3;</code>
+     * @param value The sessionId to set.
+     */
+    private void setSessionId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      sessionId_ = value;
+    }
+    /**
+     * <code>string session_id = 3;</code>
+     */
+    private void clearSessionId() {
+
+      sessionId_ = getDefaultInstance().getSessionId();
+    }
+    /**
+     * <code>string session_id = 3;</code>
+     * @param value The bytes for sessionId to set.
+     */
+    private void setSessionIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      sessionId_ = value.toStringUtf8();
+
+    }
+
+    public static final int DEVICE_ID_FIELD_NUMBER = 4;
+    private java.lang.String deviceId_;
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @return Whether the deviceId field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeviceId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @return The deviceId.
+     */
+    @java.lang.Override
+    public java.lang.String getDeviceId() {
+      return deviceId_;
+    }
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @return The bytes for deviceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDeviceIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(deviceId_);
+    }
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @param value The deviceId to set.
+     */
+    private void setDeviceId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      deviceId_ = value;
+    }
+    /**
+     * <code>optional string device_id = 4;</code>
+     */
+    private void clearDeviceId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      deviceId_ = getDefaultInstance().getDeviceId();
+    }
+    /**
+     * <code>optional string device_id = 4;</code>
+     * @param value The bytes for deviceId to set.
+     */
+    private void setDeviceIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      deviceId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
+    }
+
+    public static final int EXPIRES_AT_FIELD_NUMBER = 5;
+    private long expiresAt_;
+    /**
+     * <code>uint64 expires_at = 5;</code>
+     * @return The expiresAt.
+     */
+    @java.lang.Override
+    public long getExpiresAt() {
+      return expiresAt_;
+    }
+    /**
+     * <code>uint64 expires_at = 5;</code>
+     * @param value The expiresAt to set.
+     */
+    private void setExpiresAt(long value) {
+
+      expiresAt_ = value;
+    }
+    /**
+     * <code>uint64 expires_at = 5;</code>
+     */
+    private void clearExpiresAt() {
+
+      expiresAt_ = 0L;
+    }
+
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Refresh_Token_Response prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Refresh_Token_Response}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Refresh_Token_Response, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Refresh_Token_Response)
+        lingcat.methods.Methods.Refresh_Token_ResponseOrBuilder {
+      // Construct using lingcat.methods.Methods.Refresh_Token_Response.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string refresh_token = 2;</code>
+       * @return The refreshToken.
+       */
+      @java.lang.Override
+      public java.lang.String getRefreshToken() {
+        return instance.getRefreshToken();
+      }
+      /**
+       * <code>string refresh_token = 2;</code>
+       * @return The bytes for refreshToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getRefreshTokenBytes() {
+        return instance.getRefreshTokenBytes();
+      }
+      /**
+       * <code>string refresh_token = 2;</code>
+       * @param value The refreshToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRefreshToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setRefreshToken(value);
+        return this;
+      }
+      /**
+       * <code>string refresh_token = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRefreshToken() {
+        copyOnWrite();
+        instance.clearRefreshToken();
+        return this;
+      }
+      /**
+       * <code>string refresh_token = 2;</code>
+       * @param value The bytes for refreshToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRefreshTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setRefreshTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string session_id = 3;</code>
+       * @return The sessionId.
+       */
+      @java.lang.Override
+      public java.lang.String getSessionId() {
+        return instance.getSessionId();
+      }
+      /**
+       * <code>string session_id = 3;</code>
+       * @return The bytes for sessionId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getSessionIdBytes() {
+        return instance.getSessionIdBytes();
+      }
+      /**
+       * <code>string session_id = 3;</code>
+       * @param value The sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setSessionId(value);
+        return this;
+      }
+      /**
+       * <code>string session_id = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSessionId() {
+        copyOnWrite();
+        instance.clearSessionId();
+        return this;
+      }
+      /**
+       * <code>string session_id = 3;</code>
+       * @param value The bytes for sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setSessionIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string device_id = 4;</code>
+       * @return Whether the deviceId field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeviceId() {
+        return instance.hasDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 4;</code>
+       * @return The deviceId.
+       */
+      @java.lang.Override
+      public java.lang.String getDeviceId() {
+        return instance.getDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 4;</code>
+       * @return The bytes for deviceId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getDeviceIdBytes() {
+        return instance.getDeviceIdBytes();
+      }
+      /**
+       * <code>optional string device_id = 4;</code>
+       * @param value The deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setDeviceId(value);
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeviceId() {
+        copyOnWrite();
+        instance.clearDeviceId();
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 4;</code>
+       * @param value The bytes for deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setDeviceIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>uint64 expires_at = 5;</code>
+       * @return The expiresAt.
+       */
+      @java.lang.Override
+      public long getExpiresAt() {
+        return instance.getExpiresAt();
+      }
+      /**
+       * <code>uint64 expires_at = 5;</code>
+       * @param value The expiresAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExpiresAt(long value) {
+        copyOnWrite();
+        instance.setExpiresAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 expires_at = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearExpiresAt() {
+        copyOnWrite();
+        instance.clearExpiresAt();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Refresh_Token_Response)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Refresh_Token_Response();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "accessToken_",
+              "refreshToken_",
+              "sessionId_",
+              "deviceId_",
+              "expiresAt_",
+            };
+            java.lang.String info =
+                "\u0000\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "\u0003\u0208\u0004\u1208\u0000\u0005\u0003";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Refresh_Token_Response> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Refresh_Token_Response.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Refresh_Token_Response>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Refresh_Token_Response)
+    private static final lingcat.methods.Methods.Refresh_Token_Response DEFAULT_INSTANCE;
+    static {
+      Refresh_Token_Response defaultInstance = new Refresh_Token_Response();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Refresh_Token_Response.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Refresh_Token_Response getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Refresh_Token_Response> PARSER;
+
+    public static com.google.protobuf.Parser<Refresh_Token_Response> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
   public interface Request_File_Upload_RequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:lingcat.methods.Request_File_Upload_Request)
       com.google.protobuf.MessageLiteOrBuilder {
@@ -4001,14 +6264,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -4019,7 +6282,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Request_File_Upload_Request parseFrom(
@@ -4293,14 +6556,14 @@ public final class Methods {
     private void setToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       token_ = value;
     }
     /**
      * <code>string token = 1;</code>
      */
     private void clearToken() {
-      
+
       token_ = getDefaultInstance().getToken();
     }
     /**
@@ -4311,7 +6574,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       token_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Request_File_Upload_Response parseFrom(
@@ -4604,14 +6867,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -4622,7 +6885,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int FILE_HASH_FIELD_NUMBER = 2;
@@ -5011,14 +7274,14 @@ public final class Methods {
     private void setToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       token_ = value;
     }
     /**
      * <code>string token = 1;</code>
      */
     private void clearToken() {
-      
+
       token_ = getDefaultInstance().getToken();
     }
     /**
@@ -5029,7 +7292,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       token_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Request_File_Access_Response parseFrom(
@@ -5316,14 +7579,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -5334,7 +7597,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int SESSION_ID_FIELD_NUMBER = 2;
@@ -5363,14 +7626,14 @@ public final class Methods {
     private void setSessionId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       sessionId_ = value;
     }
     /**
      * <code>string session_id = 2;</code>
      */
     private void clearSessionId() {
-      
+
       sessionId_ = getDefaultInstance().getSessionId();
     }
     /**
@@ -5381,7 +7644,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       sessionId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Authorize_Request parseFrom(
@@ -5899,14 +8162,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -5917,7 +8180,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USER_ID_FIELD_NUMBER = 2;
@@ -5946,14 +8209,14 @@ public final class Methods {
     private void setUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       userId_ = value;
     }
     /**
      * <code>string user_id = 2;</code>
      */
     private void clearUserId() {
-      
+
       userId_ = getDefaultInstance().getUserId();
     }
     /**
@@ -5964,7 +8227,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       userId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Query_User_Info_Request parseFrom(
@@ -6289,14 +8552,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -6307,7 +8570,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Query_My_User_Info_Request parseFrom(
@@ -6545,7 +8808,7 @@ public final class Methods {
   }
   /**
    * <pre>
-   ** see { &#64;link classes-interfaces.ts } 
+   ** see { &#64;link classes-interfaces.ts }
    * </pre>
    *
    * Protobuf type {@code lingcat.methods.Query_User_Info_Response}
@@ -6579,7 +8842,7 @@ public final class Methods {
     private void setInfo(lingcat.classes.Classes.IUser value) {
       value.getClass();
   info_ = value;
-      
+
       }
     /**
      * <code>.lingcat.classes.IUser info = 1;</code>
@@ -6594,13 +8857,13 @@ public final class Methods {
       } else {
         info_ = value;
       }
-      
+
     }
     /**
      * <code>.lingcat.classes.IUser info = 1;</code>
      */
     private void clearInfo() {  info_ = null;
-      
+
     }
 
     public static lingcat.methods.Methods.Query_User_Info_Response parseFrom(
@@ -6686,7 +8949,7 @@ public final class Methods {
 
     /**
      * <pre>
-     ** see { &#64;link classes-interfaces.ts } 
+     ** see { &#64;link classes-interfaces.ts }
      * </pre>
      *
      * Protobuf type {@code lingcat.methods.Query_User_Info_Response}
@@ -6870,7 +9133,7 @@ public final class Methods {
     private void setInfo(lingcat.classes.Classes.IUser value) {
       value.getClass();
   info_ = value;
-      
+
       }
     /**
      * <code>.lingcat.classes.IUser info = 1;</code>
@@ -6885,13 +9148,13 @@ public final class Methods {
       } else {
         info_ = value;
       }
-      
+
     }
     /**
      * <code>.lingcat.classes.IUser info = 1;</code>
      */
     private void clearInfo() {  info_ = null;
-      
+
     }
 
     public static lingcat.methods.Methods.Query_My_User_Info_Response parseFrom(
@@ -7236,14 +9499,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -7254,7 +9517,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int AVATAR_FILE_HASH_FIELD_NUMBER = 2;
@@ -8248,14 +10511,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -8266,7 +10529,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -8295,14 +10558,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -8313,7 +10576,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int AVATAR_FILE_HASH_FIELD_NUMBER = 3;
@@ -9261,7 +11524,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMessageEntity> 
+    java.util.List<lingcat.classes.Classes.IMessageEntity>
         getEntitiesList();
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
@@ -9331,14 +11594,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -9349,7 +11612,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -9378,14 +11641,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -9396,7 +11659,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TEXT_FIELD_NUMBER = 3;
@@ -9425,14 +11688,14 @@ public final class Methods {
     private void setText(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       text_ = value;
     }
     /**
      * <code>string text = 3;</code>
      */
     private void clearText() {
-      
+
       text_ = getDefaultInstance().getText();
     }
     /**
@@ -9443,7 +11706,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       text_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ENTITIES_FIELD_NUMBER = 4;
@@ -9458,7 +11721,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder>
         getEntitiesOrBuilderList() {
       return entities_;
     }
@@ -10112,14 +12375,14 @@ public final class Methods {
      * @param value The id to set.
      */
     private void setId(int value) {
-      
+
       id_ = value;
     }
     /**
      * <code>uint32 id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = 0;
     }
 
@@ -10367,7 +12630,7 @@ public final class Methods {
     private void setMsg(lingcat.classes.Classes.IMessage value) {
       value.getClass();
   msg_ = value;
-      
+
       }
     /**
      * <code>.lingcat.classes.IMessage msg = 1;</code>
@@ -10382,13 +12645,13 @@ public final class Methods {
       } else {
         msg_ = value;
       }
-      
+
     }
     /**
      * <code>.lingcat.classes.IMessage msg = 1;</code>
      */
     private void clearMsg() {  msg_ = null;
-      
+
     }
 
     public static lingcat.methods.Methods.Receive_Chat_Message_Event parseFrom(
@@ -10707,14 +12970,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -10725,7 +12988,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -10754,14 +13017,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -10772,7 +13035,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int BEFORE_FIELD_NUMBER = 3;
@@ -11265,7 +13528,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMessage> 
+    java.util.List<lingcat.classes.Classes.IMessage>
         getMessagesList();
     /**
      * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
@@ -11322,7 +13585,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMessageOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMessageOrBuilder>
         getMessagesOrBuilderList() {
       return messages_;
     }
@@ -11886,14 +14149,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -11904,7 +14167,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -11933,14 +14196,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -11951,7 +14214,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Query_Chat_Info_Request parseFrom(
@@ -12270,7 +14533,7 @@ public final class Methods {
     private void setInfo(lingcat.classes.Classes.IChat value) {
       value.getClass();
   info_ = value;
-      
+
       }
     /**
      * <code>.lingcat.classes.IChat info = 1;</code>
@@ -12285,13 +14548,13 @@ public final class Methods {
       } else {
         info_ = value;
       }
-      
+
     }
     /**
      * <code>.lingcat.classes.IChat info = 1;</code>
      */
     private void clearInfo() {  info_ = null;
-      
+
     }
 
     public static lingcat.methods.Methods.Query_Chat_Info_Response parseFrom(
@@ -12576,14 +14839,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -12594,7 +14857,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_USER_ID_FIELD_NUMBER = 2;
@@ -12623,14 +14886,14 @@ public final class Methods {
     private void setTargetUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetUserId_ = value;
     }
     /**
      * <code>string target_user_id = 2;</code>
      */
     private void clearTargetUserId() {
-      
+
       targetUserId_ = getDefaultInstance().getTargetUserId();
     }
     /**
@@ -12641,7 +14904,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Or_Create_Private_Chat_Request parseFrom(
@@ -12966,14 +15229,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -12984,7 +15247,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Or_Create_Private_Chat_Response parseFrom(
@@ -13285,14 +15548,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -13303,7 +15566,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int LIMIT_FIELD_NUMBER = 2;
@@ -13679,7 +15942,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IChat> 
+    java.util.List<lingcat.classes.Classes.IChat>
         getChatsList();
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
@@ -13713,7 +15976,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IChatOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IChatOrBuilder>
         getChatsOrBuilderList() {
       return chats_;
     }
@@ -14148,14 +16411,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -14166,7 +16429,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int LIMIT_FIELD_NUMBER = 2;
@@ -14543,7 +16806,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IChat> 
+    java.util.List<lingcat.classes.Classes.IChat>
         getChatsList();
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
@@ -14581,7 +16844,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IChatOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IChatOrBuilder>
         getChatsOrBuilderList() {
       return chats_;
     }
@@ -15021,14 +17284,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -15039,7 +17302,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KEYWORD_FIELD_NUMBER = 2;
@@ -15068,14 +17331,14 @@ public final class Methods {
     private void setKeyword(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       keyword_ = value;
     }
     /**
      * <code>string keyword = 2;</code>
      */
     private void clearKeyword() {
-      
+
       keyword_ = getDefaultInstance().getKeyword();
     }
     /**
@@ -15086,7 +17349,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       keyword_ = value.toStringUtf8();
-      
+
     }
 
     public static final int LIMIT_FIELD_NUMBER = 3;
@@ -15441,7 +17704,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IChat> 
+    java.util.List<lingcat.classes.Classes.IChat>
         getChatsList();
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
@@ -15475,7 +17738,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChat chats = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IChatOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IChatOrBuilder>
         getChatsOrBuilderList() {
       return chats_;
     }
@@ -15895,14 +18158,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -15913,7 +18176,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_CHAT_ID_FIELD_NUMBER = 2;
@@ -15942,14 +18205,14 @@ public final class Methods {
     private void setTargetChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetChatId_ = value;
     }
     /**
      * <code>string target_chat_id = 2;</code>
      */
     private void clearTargetChatId() {
-      
+
       targetChatId_ = getDefaultInstance().getTargetChatId();
     }
     /**
@@ -15960,7 +18223,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetChatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Another_User_From_Private_Chat_Request parseFrom(
@@ -16285,14 +18548,14 @@ public final class Methods {
     private void setUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       userId_ = value;
     }
     /**
      * <code>string user_id = 1;</code>
      */
     private void clearUserId() {
-      
+
       userId_ = getDefaultInstance().getUserId();
     }
     /**
@@ -16303,7 +18566,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       userId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Another_User_From_Private_Chat_Response parseFrom(
@@ -16596,14 +18859,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -16614,7 +18877,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -16643,14 +18906,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -16661,7 +18924,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int FAVOURITED_FIELD_NUMBER = 3;
@@ -16679,14 +18942,14 @@ public final class Methods {
      * @param value The favourited to set.
      */
     private void setFavourited(boolean value) {
-      
+
       favourited_ = value;
     }
     /**
      * <code>bool favourited = 3;</code>
      */
     private void clearFavourited() {
-      
+
       favourited_ = false;
     }
 
@@ -17234,14 +19497,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -17252,7 +19515,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USERNAME_FIELD_NUMBER = 2;
@@ -17281,14 +19544,14 @@ public final class Methods {
     private void setUsername(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       username_ = value;
     }
     /**
      * <code>string username = 2;</code>
      */
     private void clearUsername() {
-      
+
       username_ = getDefaultInstance().getUsername();
     }
     /**
@@ -17299,7 +19562,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       username_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_User_Id_By_Username_Request parseFrom(
@@ -17624,14 +19887,14 @@ public final class Methods {
     private void setUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       userId_ = value;
     }
     /**
      * <code>string user_id = 1;</code>
      */
     private void clearUserId() {
-      
+
       userId_ = getDefaultInstance().getUserId();
     }
     /**
@@ -17642,7 +19905,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       userId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_User_Id_By_Username_Response parseFrom(
@@ -17929,14 +20192,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -17947,7 +20210,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int IDENTIFIER_FIELD_NUMBER = 2;
@@ -17976,14 +20239,14 @@ public final class Methods {
     private void setIdentifier(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       identifier_ = value;
     }
     /**
      * <code>string identifier = 2;</code>
      */
     private void clearIdentifier() {
-      
+
       identifier_ = getDefaultInstance().getIdentifier();
     }
     /**
@@ -17994,7 +20257,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       identifier_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Resolve_Chat_Identifier_Request parseFrom(
@@ -18319,14 +20582,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -18337,7 +20600,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Resolve_Chat_Identifier_Response parseFrom(
@@ -18823,14 +21086,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -18841,7 +21104,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 2;
@@ -18870,14 +21133,14 @@ public final class Methods {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 2;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -18888,7 +21151,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static final int UNIQUE_FIELD_NUMBER = 3;
@@ -19327,14 +21590,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -19345,7 +21608,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Create_Group_Response parseFrom(
@@ -19651,14 +21914,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -19669,7 +21932,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -19698,14 +21961,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -19716,7 +21979,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ANSWER_FIELD_NUMBER = 3;
@@ -20137,14 +22400,14 @@ public final class Methods {
      * @param value The pendingApproval to set.
      */
     private void setPendingApproval(boolean value) {
-      
+
       pendingApproval_ = value;
     }
     /**
      * <code>bool pending_approval = 1;</code>
      */
     private void clearPendingApproval() {
-      
+
       pendingApproval_ = false;
     }
 
@@ -20424,14 +22687,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -20442,7 +22705,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -20471,14 +22734,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -20489,7 +22752,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_USER_ID_FIELD_NUMBER = 3;
@@ -20518,14 +22781,14 @@ public final class Methods {
     private void setTargetUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetUserId_ = value;
     }
     /**
      * <code>string target_user_id = 3;</code>
      */
     private void clearTargetUserId() {
-      
+
       targetUserId_ = getDefaultInstance().getTargetUserId();
     }
     /**
@@ -20536,7 +22799,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Remove_Chat_Member_Request parseFrom(
@@ -21117,14 +23380,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -21135,7 +23398,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -21164,14 +23427,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -21182,7 +23445,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int SETTINGS_FIELD_NUMBER = 3;
@@ -21211,14 +23474,14 @@ public final class Methods {
     private void setSettings(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       settings_ = value;
     }
     /**
      * <code>string settings = 3;</code>
      */
     private void clearSettings() {
-      
+
       settings_ = getDefaultInstance().getSettings();
     }
     /**
@@ -21229,7 +23492,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       settings_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Update_Chat_Settings_Request parseFrom(
@@ -21797,14 +24060,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -21815,7 +24078,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -21844,14 +24107,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -21862,7 +24125,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Chat_Admins_Request parseFrom(
@@ -22141,7 +24404,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChatAdmin admins = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IChatAdmin> 
+    java.util.List<lingcat.classes.Classes.IChatAdmin>
         getAdminsList();
     /**
      * <code>repeated .lingcat.classes.IChatAdmin admins = 1;</code>
@@ -22175,7 +24438,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IChatAdmin admins = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IChatAdminOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IChatAdminOrBuilder>
         getAdminsOrBuilderList() {
       return admins_;
     }
@@ -22595,14 +24858,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -22613,7 +24876,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -22642,14 +24905,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -22660,7 +24923,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Chat_Members_Request parseFrom(
@@ -22939,7 +25202,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUser members = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IUser> 
+    java.util.List<lingcat.classes.Classes.IUser>
         getMembersList();
     /**
      * <code>repeated .lingcat.classes.IUser members = 1;</code>
@@ -22973,7 +25236,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUser members = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IUserOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IUserOrBuilder>
         getMembersOrBuilderList() {
       return members_;
     }
@@ -23425,14 +25688,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -23443,7 +25706,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -23472,14 +25735,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -23490,7 +25753,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_USER_ID_FIELD_NUMBER = 3;
@@ -23519,14 +25782,14 @@ public final class Methods {
     private void setTargetUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetUserId_ = value;
     }
     /**
      * <code>string target_user_id = 3;</code>
      */
     private void clearTargetUserId() {
-      
+
       targetUserId_ = getDefaultInstance().getTargetUserId();
     }
     /**
@@ -23537,7 +25800,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PERMISSIONS_FIELD_NUMBER = 4;
@@ -24245,14 +26508,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -24263,7 +26526,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -24292,14 +26555,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -24310,7 +26573,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_USER_ID_FIELD_NUMBER = 3;
@@ -24339,14 +26602,14 @@ public final class Methods {
     private void setTargetUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetUserId_ = value;
     }
     /**
      * <code>string target_user_id = 3;</code>
      */
     private void clearTargetUserId() {
-      
+
       targetUserId_ = getDefaultInstance().getTargetUserId();
     }
     /**
@@ -24357,7 +26620,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PERMISSIONS_FIELD_NUMBER = 4;
@@ -24386,14 +26649,14 @@ public final class Methods {
     private void setPermissions(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       permissions_ = value;
     }
     /**
      * <code>string permissions = 4;</code>
      */
     private void clearPermissions() {
-      
+
       permissions_ = getDefaultInstance().getPermissions();
     }
     /**
@@ -24404,7 +26667,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       permissions_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Edit_Chat_Admin_Permissions_Request parseFrom(
@@ -25035,14 +27298,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -25053,7 +27316,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -25082,14 +27345,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -25100,7 +27363,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_USER_ID_FIELD_NUMBER = 3;
@@ -25129,14 +27392,14 @@ public final class Methods {
     private void setTargetUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetUserId_ = value;
     }
     /**
      * <code>string target_user_id = 3;</code>
      */
     private void clearTargetUserId() {
-      
+
       targetUserId_ = getDefaultInstance().getTargetUserId();
     }
     /**
@@ -25147,7 +27410,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Remove_Chat_Admin_Request parseFrom(
@@ -25733,14 +27996,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -25751,7 +28014,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int OLD_PASSWORD_FIELD_NUMBER = 2;
@@ -26188,14 +28451,14 @@ public final class Methods {
     private void setChangeToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       changeToken_ = value;
     }
     /**
      * <code>string change_token = 1;</code>
      */
     private void clearChangeToken() {
-      
+
       changeToken_ = getDefaultInstance().getChangeToken();
     }
     /**
@@ -26206,7 +28469,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       changeToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Verify_Password_Identity_Response parseFrom(
@@ -26506,14 +28769,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -26524,7 +28787,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHANGE_TOKEN_FIELD_NUMBER = 2;
@@ -26553,14 +28816,14 @@ public final class Methods {
     private void setChangeToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       changeToken_ = value;
     }
     /**
      * <code>string change_token = 2;</code>
      */
     private void clearChangeToken() {
-      
+
       changeToken_ = getDefaultInstance().getChangeToken();
     }
     /**
@@ -26571,7 +28834,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       changeToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int NEW_PASSWORD_FIELD_NUMBER = 3;
@@ -26600,14 +28863,14 @@ public final class Methods {
     private void setNewPassword(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       newPassword_ = value;
     }
     /**
      * <code>string new_password = 3;</code>
      */
     private void clearNewPassword() {
-      
+
       newPassword_ = getDefaultInstance().getNewPassword();
     }
     /**
@@ -26618,7 +28881,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       newPassword_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Change_Password_Request parseFrom(
@@ -27169,7 +29432,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 5;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMessageEntity> 
+    java.util.List<lingcat.classes.Classes.IMessageEntity>
         getEntitiesList();
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 5;</code>
@@ -27220,14 +29483,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -27238,7 +29501,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -27267,14 +29530,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -27285,7 +29548,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MESSAGE_ID_FIELD_NUMBER = 3;
@@ -27303,14 +29566,14 @@ public final class Methods {
      * @param value The messageId to set.
      */
     private void setMessageId(int value) {
-      
+
       messageId_ = value;
     }
     /**
      * <code>uint32 message_id = 3;</code>
      */
     private void clearMessageId() {
-      
+
       messageId_ = 0;
     }
 
@@ -27340,14 +29603,14 @@ public final class Methods {
     private void setText(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       text_ = value;
     }
     /**
      * <code>string text = 4;</code>
      */
     private void clearText() {
-      
+
       text_ = getDefaultInstance().getText();
     }
     /**
@@ -27358,7 +29621,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       text_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ENTITIES_FIELD_NUMBER = 5;
@@ -27373,7 +29636,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 5;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder>
         getEntitiesOrBuilderList() {
       return entities_;
     }
@@ -28124,7 +30387,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMessageEntity> 
+    java.util.List<lingcat.classes.Classes.IMessageEntity>
         getEntitiesList();
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
@@ -28169,14 +30432,14 @@ public final class Methods {
      * @param value The id to set.
      */
     private void setId(int value) {
-      
+
       id_ = value;
     }
     /**
      * <code>uint32 id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = 0;
     }
 
@@ -28206,14 +30469,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -28224,7 +30487,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TEXT_FIELD_NUMBER = 3;
@@ -28253,14 +30516,14 @@ public final class Methods {
     private void setText(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       text_ = value;
     }
     /**
      * <code>string text = 3;</code>
      */
     private void clearText() {
-      
+
       text_ = getDefaultInstance().getText();
     }
     /**
@@ -28271,7 +30534,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       text_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ENTITIES_FIELD_NUMBER = 4;
@@ -28286,7 +30549,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder>
         getEntitiesOrBuilderList() {
       return entities_;
     }
@@ -28383,14 +30646,14 @@ public final class Methods {
      * @param value The editedAt to set.
      */
     private void setEditedAt(long value) {
-      
+
       editedAt_ = value;
     }
     /**
      * <code>uint64 edited_at = 5;</code>
      */
     private void clearEditedAt() {
-      
+
       editedAt_ = 0L;
     }
 
@@ -28914,14 +31177,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -28932,7 +31195,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -28961,14 +31224,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -28979,7 +31242,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 3;
@@ -29448,14 +31711,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 1;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -29466,7 +31729,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ROOM_FIELD_NUMBER = 2;
@@ -29495,14 +31758,14 @@ public final class Methods {
     private void setRoom(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       room_ = value;
     }
     /**
      * <code>string room = 2;</code>
      */
     private void clearRoom() {
-      
+
       room_ = getDefaultInstance().getRoom();
     }
     /**
@@ -29513,7 +31776,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       room_ = value.toStringUtf8();
-      
+
     }
 
     public static final int STARTER_USER_ID_FIELD_NUMBER = 3;
@@ -29542,14 +31805,14 @@ public final class Methods {
     private void setStarterUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       starterUserId_ = value;
     }
     /**
      * <code>string starter_user_id = 3;</code>
      */
     private void clearStarterUserId() {
-      
+
       starterUserId_ = getDefaultInstance().getStarterUserId();
     }
     /**
@@ -29560,7 +31823,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       starterUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Start_Meeting_Response parseFrom(
@@ -29965,14 +32228,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -29983,7 +32246,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -30012,14 +32275,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -30030,7 +32293,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 3;
@@ -30059,14 +32322,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 3;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -30077,7 +32340,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Meeting_Token_Request parseFrom(
@@ -30488,14 +32751,14 @@ public final class Methods {
     private void setUrl(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       url_ = value;
     }
     /**
      * <code>string url = 1;</code>
      */
     private void clearUrl() {
-      
+
       url_ = getDefaultInstance().getUrl();
     }
     /**
@@ -30506,7 +32769,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       url_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ROOM_FIELD_NUMBER = 2;
@@ -30535,14 +32798,14 @@ public final class Methods {
     private void setRoom(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       room_ = value;
     }
     /**
      * <code>string room = 2;</code>
      */
     private void clearRoom() {
-      
+
       room_ = getDefaultInstance().getRoom();
     }
     /**
@@ -30553,7 +32816,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       room_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TOKEN_FIELD_NUMBER = 3;
@@ -30582,14 +32845,14 @@ public final class Methods {
     private void setToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       token_ = value;
     }
     /**
      * <code>string token = 3;</code>
      */
     private void clearToken() {
-      
+
       token_ = getDefaultInstance().getToken();
     }
     /**
@@ -30600,7 +32863,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       token_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MAX_PARTICIPANTS_FIELD_NUMBER = 4;
@@ -30618,14 +32881,14 @@ public final class Methods {
      * @param value The maxParticipants to set.
      */
     private void setMaxParticipants(int value) {
-      
+
       maxParticipants_ = value;
     }
     /**
      * <code>uint32 max_participants = 4;</code>
      */
     private void clearMaxParticipants() {
-      
+
       maxParticipants_ = 0;
     }
 
@@ -31060,14 +33323,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -31078,7 +33341,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -31107,14 +33370,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -31125,7 +33388,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 3;
@@ -31154,14 +33417,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 3;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -31172,7 +33435,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.End_Meeting_Request parseFrom(
@@ -31793,14 +34056,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -31811,7 +34074,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 2;
@@ -31840,14 +34103,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 2;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -31858,7 +34121,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ROOM_FIELD_NUMBER = 3;
@@ -31887,14 +34150,14 @@ public final class Methods {
     private void setRoom(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       room_ = value;
     }
     /**
      * <code>string room = 3;</code>
      */
     private void clearRoom() {
-      
+
       room_ = getDefaultInstance().getRoom();
     }
     /**
@@ -31905,7 +34168,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       room_ = value.toStringUtf8();
-      
+
     }
 
     public static final int STARTER_USER_ID_FIELD_NUMBER = 4;
@@ -31934,14 +34197,14 @@ public final class Methods {
     private void setStarterUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       starterUserId_ = value;
     }
     /**
      * <code>string starter_user_id = 4;</code>
      */
     private void clearStarterUserId() {
-      
+
       starterUserId_ = getDefaultInstance().getStarterUserId();
     }
     /**
@@ -31952,7 +34215,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       starterUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 5;
@@ -32512,14 +34775,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -32530,7 +34793,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 2;
@@ -32559,14 +34822,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 2;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -32577,7 +34840,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Meeting_Ended_Event parseFrom(
@@ -32949,14 +35212,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -32967,7 +35230,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -32996,14 +35259,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -33014,7 +35277,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 3;
@@ -33043,14 +35306,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 3;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -33061,7 +35324,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 4;
@@ -33090,14 +35353,14 @@ public final class Methods {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 4;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -33108,7 +35371,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Update_Meeting_Title_Request parseFrom(
@@ -33537,14 +35800,14 @@ public final class Methods {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 1;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -33555,7 +35818,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Update_Meeting_Title_Response parseFrom(
@@ -33855,14 +36118,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -33873,7 +36136,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 2;
@@ -33902,14 +36165,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 2;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -33920,7 +36183,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 3;
@@ -33949,14 +36212,14 @@ public final class Methods {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 3;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -33967,7 +36230,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Meeting_Title_Changed_Event parseFrom(
@@ -34359,14 +36622,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -34377,7 +36640,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -34406,14 +36669,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -34424,7 +36687,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_Active_Meeting_Request parseFrom(
@@ -34808,14 +37071,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 1;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -34826,7 +37089,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int HAS_MEETING_FIELD_NUMBER = 2;
@@ -34844,14 +37107,14 @@ public final class Methods {
      * @param value The hasMeeting to set.
      */
     private void setHasMeeting(boolean value) {
-      
+
       hasMeeting_ = value;
     }
     /**
      * <code>bool has_meeting = 2;</code>
      */
     private void clearHasMeeting() {
-      
+
       hasMeeting_ = false;
     }
 
@@ -34881,14 +37144,14 @@ public final class Methods {
     private void setRoom(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       room_ = value;
     }
     /**
      * <code>string room = 3;</code>
      */
     private void clearRoom() {
-      
+
       room_ = getDefaultInstance().getRoom();
     }
     /**
@@ -34899,7 +37162,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       room_ = value.toStringUtf8();
-      
+
     }
 
     public static final int STARTER_USER_ID_FIELD_NUMBER = 4;
@@ -34928,14 +37191,14 @@ public final class Methods {
     private void setStarterUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       starterUserId_ = value;
     }
     /**
      * <code>string starter_user_id = 4;</code>
      */
     private void clearStarterUserId() {
-      
+
       starterUserId_ = getDefaultInstance().getStarterUserId();
     }
     /**
@@ -34946,7 +37209,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       starterUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 5;
@@ -35468,14 +37731,14 @@ public final class Methods {
     private void setTicket(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       ticket_ = value;
     }
     /**
      * <code>string ticket = 1;</code>
      */
     private void clearTicket() {
-      
+
       ticket_ = getDefaultInstance().getTicket();
     }
     /**
@@ -35486,7 +37749,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       ticket_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Exchange_OAuth_Code_Request parseFrom(
@@ -35760,14 +38023,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -35778,7 +38041,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Exchange_OAuth_Code_Response parseFrom(
@@ -36056,14 +38319,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -36074,7 +38337,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_OAuth_Bindings_Request parseFrom(
@@ -36763,14 +39026,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -36781,7 +39044,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PROVIDER_FIELD_NUMBER = 2;
@@ -36810,14 +39073,14 @@ public final class Methods {
     private void setProvider(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       provider_ = value;
     }
     /**
      * <code>string provider = 2;</code>
      */
     private void clearProvider() {
-      
+
       provider_ = getDefaultInstance().getProvider();
     }
     /**
@@ -36828,7 +39091,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       provider_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Unbind_OAuth_Request parseFrom(
@@ -37385,14 +39648,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -37403,7 +39666,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int CHAT_ID_FIELD_NUMBER = 2;
@@ -37432,14 +39695,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 2;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -37450,7 +39713,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 3;
@@ -37925,7 +40188,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMeetingParticipant participants = 4;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMeetingParticipant> 
+    java.util.List<lingcat.classes.Classes.IMeetingParticipant>
         getParticipantsList();
     /**
      * <code>repeated .lingcat.classes.IMeetingParticipant participants = 4;</code>
@@ -37979,14 +40242,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 1;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -37997,7 +40260,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ROOM_FIELD_NUMBER = 2;
@@ -38026,14 +40289,14 @@ public final class Methods {
     private void setRoom(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       room_ = value;
     }
     /**
      * <code>string room = 2;</code>
      */
     private void clearRoom() {
-      
+
       room_ = getDefaultInstance().getRoom();
     }
     /**
@@ -38044,7 +40307,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       room_ = value.toStringUtf8();
-      
+
     }
 
     public static final int COUNT_FIELD_NUMBER = 3;
@@ -38062,14 +40325,14 @@ public final class Methods {
      * @param value The count to set.
      */
     private void setCount(int value) {
-      
+
       count_ = value;
     }
     /**
      * <code>uint32 count = 3;</code>
      */
     private void clearCount() {
-      
+
       count_ = 0;
     }
 
@@ -38085,7 +40348,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMeetingParticipant participants = 4;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMeetingParticipantOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMeetingParticipantOrBuilder>
         getParticipantsOrBuilderList() {
       return participants_;
     }
@@ -38622,7 +40885,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMeetingParticipant participants = 5;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMeetingParticipant> 
+    java.util.List<lingcat.classes.Classes.IMeetingParticipant>
         getParticipantsList();
     /**
      * <code>repeated .lingcat.classes.IMeetingParticipant participants = 5;</code>
@@ -38673,14 +40936,14 @@ public final class Methods {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 1;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -38691,7 +40954,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MEETING_ID_FIELD_NUMBER = 2;
@@ -38720,14 +40983,14 @@ public final class Methods {
     private void setMeetingId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       meetingId_ = value;
     }
     /**
      * <code>string meeting_id = 2;</code>
      */
     private void clearMeetingId() {
-      
+
       meetingId_ = getDefaultInstance().getMeetingId();
     }
     /**
@@ -38738,7 +41001,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       meetingId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ROOM_FIELD_NUMBER = 3;
@@ -38767,14 +41030,14 @@ public final class Methods {
     private void setRoom(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       room_ = value;
     }
     /**
      * <code>string room = 3;</code>
      */
     private void clearRoom() {
-      
+
       room_ = getDefaultInstance().getRoom();
     }
     /**
@@ -38785,7 +41048,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       room_ = value.toStringUtf8();
-      
+
     }
 
     public static final int COUNT_FIELD_NUMBER = 4;
@@ -38803,14 +41066,14 @@ public final class Methods {
      * @param value The count to set.
      */
     private void setCount(int value) {
-      
+
       count_ = value;
     }
     /**
      * <code>uint32 count = 4;</code>
      */
     private void clearCount() {
-      
+
       count_ = 0;
     }
 
@@ -38826,7 +41089,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IMeetingParticipant participants = 5;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMeetingParticipantOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMeetingParticipantOrBuilder>
         getParticipantsOrBuilderList() {
       return participants_;
     }
@@ -39451,14 +41714,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -39469,7 +41732,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_USER_ID_FIELD_NUMBER = 2;
@@ -39498,14 +41761,14 @@ public final class Methods {
     private void setTargetUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetUserId_ = value;
     }
     /**
      * <code>string target_user_id = 2;</code>
      */
     private void clearTargetUserId() {
-      
+
       targetUserId_ = getDefaultInstance().getTargetUserId();
     }
     /**
@@ -39516,7 +41779,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int REMARK_FIELD_NUMBER = 3;
@@ -39557,7 +41820,7 @@ public final class Methods {
     private void setRemark(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       remark_ = value;
     }
     /**
@@ -39568,7 +41831,7 @@ public final class Methods {
      * <code>string remark = 3;</code>
      */
     private void clearRemark() {
-      
+
       remark_ = getDefaultInstance().getRemark();
     }
     /**
@@ -39583,7 +41846,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       remark_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Set_User_Remark_Request parseFrom(
@@ -40166,14 +42429,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -40184,7 +42447,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_My_User_Remarks_Request parseFrom(
@@ -40436,7 +42699,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUserRemark remarks = 2;</code>
      */
-    java.util.List<lingcat.classes.Classes.IUserRemark> 
+    java.util.List<lingcat.classes.Classes.IUserRemark>
         getRemarksList();
     /**
      * <code>repeated .lingcat.classes.IUserRemark remarks = 2;</code>
@@ -40497,7 +42760,7 @@ public final class Methods {
     private void setMyUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       myUserId_ = value;
     }
     /**
@@ -40508,7 +42771,7 @@ public final class Methods {
      * <code>string my_user_id = 1;</code>
      */
     private void clearMyUserId() {
-      
+
       myUserId_ = getDefaultInstance().getMyUserId();
     }
     /**
@@ -40523,7 +42786,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       myUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int REMARKS_FIELD_NUMBER = 2;
@@ -40538,7 +42801,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUserRemark remarks = 2;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IUserRemarkOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IUserRemarkOrBuilder>
         getRemarksOrBuilderList() {
       return remarks_;
     }
@@ -41275,14 +43538,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -41293,7 +43556,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PUBLIC_KEY_FIELD_NUMBER = 2;
@@ -41322,14 +43585,14 @@ public final class Methods {
     private void setPublicKey(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       publicKey_ = value;
     }
     /**
      * <code>string public_key = 2;</code>
      */
     private void clearPublicKey() {
-      
+
       publicKey_ = getDefaultInstance().getPublicKey();
     }
     /**
@@ -41340,7 +43603,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       publicKey_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ENCRYPTED_PRIVATE_KEY_FIELD_NUMBER = 3;
@@ -41369,14 +43632,14 @@ public final class Methods {
     private void setEncryptedPrivateKey(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       encryptedPrivateKey_ = value;
     }
     /**
      * <code>string encrypted_private_key = 3;</code>
      */
     private void clearEncryptedPrivateKey() {
-      
+
       encryptedPrivateKey_ = getDefaultInstance().getEncryptedPrivateKey();
     }
     /**
@@ -41387,7 +43650,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       encryptedPrivateKey_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KDF_SALT_FIELD_NUMBER = 4;
@@ -41416,14 +43679,14 @@ public final class Methods {
     private void setKdfSalt(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       kdfSalt_ = value;
     }
     /**
      * <code>string kdf_salt = 4;</code>
      */
     private void clearKdfSalt() {
-      
+
       kdfSalt_ = getDefaultInstance().getKdfSalt();
     }
     /**
@@ -41434,7 +43697,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       kdfSalt_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KDF_PARAMS_FIELD_NUMBER = 5;
@@ -41463,14 +43726,14 @@ public final class Methods {
     private void setKdfParams(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       kdfParams_ = value;
     }
     /**
      * <code>string kdf_params = 5;</code>
      */
     private void clearKdfParams() {
-      
+
       kdfParams_ = getDefaultInstance().getKdfParams();
     }
     /**
@@ -41481,7 +43744,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       kdfParams_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PRIV_NONCE_FIELD_NUMBER = 6;
@@ -41510,14 +43773,14 @@ public final class Methods {
     private void setPrivNonce(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       privNonce_ = value;
     }
     /**
      * <code>string priv_nonce = 6;</code>
      */
     private void clearPrivNonce() {
-      
+
       privNonce_ = getDefaultInstance().getPrivNonce();
     }
     /**
@@ -41528,7 +43791,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       privNonce_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KEY_VERSION_FIELD_NUMBER = 7;
@@ -41546,14 +43809,14 @@ public final class Methods {
      * @param value The keyVersion to set.
      */
     private void setKeyVersion(int value) {
-      
+
       keyVersion_ = value;
     }
     /**
      * <code>int32 key_version = 7;</code>
      */
     private void clearKeyVersion() {
-      
+
       keyVersion_ = 0;
     }
 
@@ -42308,14 +44571,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -42326,7 +44589,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KEY_VERSION_FIELD_NUMBER = 2;
@@ -43020,14 +45283,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -43038,7 +45301,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USER_IDS_FIELD_NUMBER = 2;
@@ -43465,7 +45728,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.E2E_PublicKeyItem keys = 2;</code>
      */
-    java.util.List<lingcat.classes.Classes.E2E_PublicKeyItem> 
+    java.util.List<lingcat.classes.Classes.E2E_PublicKeyItem>
         getKeysList();
     /**
      * <code>repeated .lingcat.classes.E2E_PublicKeyItem keys = 2;</code>
@@ -43514,14 +45777,14 @@ public final class Methods {
     private void setMyUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       myUserId_ = value;
     }
     /**
      * <code>string my_user_id = 1;</code>
      */
     private void clearMyUserId() {
-      
+
       myUserId_ = getDefaultInstance().getMyUserId();
     }
     /**
@@ -43532,7 +45795,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       myUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KEYS_FIELD_NUMBER = 2;
@@ -43547,7 +45810,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.E2E_PublicKeyItem keys = 2;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.E2E_PublicKeyItemOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.E2E_PublicKeyItemOrBuilder>
         getKeysOrBuilderList() {
       return keys_;
     }
@@ -44005,14 +46268,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -44023,7 +46286,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_All_My_E2E_Keys_Request parseFrom(
@@ -44263,7 +46526,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUserE2EKey keys = 2;</code>
      */
-    java.util.List<lingcat.classes.Classes.IUserE2EKey> 
+    java.util.List<lingcat.classes.Classes.IUserE2EKey>
         getKeysList();
     /**
      * <code>repeated .lingcat.classes.IUserE2EKey keys = 2;</code>
@@ -44312,14 +46575,14 @@ public final class Methods {
     private void setMyUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       myUserId_ = value;
     }
     /**
      * <code>string my_user_id = 1;</code>
      */
     private void clearMyUserId() {
-      
+
       myUserId_ = getDefaultInstance().getMyUserId();
     }
     /**
@@ -44330,7 +46593,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       myUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KEYS_FIELD_NUMBER = 2;
@@ -44345,7 +46608,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUserE2EKey keys = 2;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IUserE2EKeyOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IUserE2EKeyOrBuilder>
         getKeysOrBuilderList() {
       return keys_;
     }
@@ -44833,14 +47096,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -44851,7 +47114,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USER_IDS_FIELD_NUMBER = 2;
@@ -45270,7 +47533,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUserOnlineStatus statuses = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IUserOnlineStatus> 
+    java.util.List<lingcat.classes.Classes.IUserOnlineStatus>
         getStatusesList();
     /**
      * <code>repeated .lingcat.classes.IUserOnlineStatus statuses = 1;</code>
@@ -45308,7 +47571,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IUserOnlineStatus statuses = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IUserOnlineStatusOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IUserOnlineStatusOrBuilder>
         getStatusesOrBuilderList() {
       return statuses_;
     }
@@ -45723,14 +47986,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -45741,7 +48004,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Get_My_Sticker_Packs_Request parseFrom(
@@ -45973,7 +48236,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IStickerPack packs = 1;</code>
      */
-    java.util.List<lingcat.classes.Classes.IStickerPack> 
+    java.util.List<lingcat.classes.Classes.IStickerPack>
         getPacksList();
     /**
      * <code>repeated .lingcat.classes.IStickerPack packs = 1;</code>
@@ -45987,7 +48250,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.ISticker stickers = 2;</code>
      */
-    java.util.List<lingcat.classes.Classes.ISticker> 
+    java.util.List<lingcat.classes.Classes.ISticker>
         getStickersList();
     /**
      * <code>repeated .lingcat.classes.ISticker stickers = 2;</code>
@@ -46022,7 +48285,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.IStickerPack packs = 1;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IStickerPackOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IStickerPackOrBuilder>
         getPacksOrBuilderList() {
       return packs_;
     }
@@ -46116,7 +48379,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.ISticker stickers = 2;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IStickerOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IStickerOrBuilder>
         getStickersOrBuilderList() {
       return stickers_;
     }
@@ -46645,14 +48908,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -46663,7 +48926,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PACK_ID_FIELD_NUMBER = 2;
@@ -46692,14 +48955,14 @@ public final class Methods {
     private void setPackId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       packId_ = value;
     }
     /**
      * <code>string pack_id = 2;</code>
      */
     private void clearPackId() {
-      
+
       packId_ = getDefaultInstance().getPackId();
     }
     /**
@@ -46710,7 +48973,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       packId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Query_Sticker_Pack_Request parseFrom(
@@ -47004,7 +49267,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.ISticker stickers = 2;</code>
      */
-    java.util.List<lingcat.classes.Classes.ISticker> 
+    java.util.List<lingcat.classes.Classes.ISticker>
         getStickersList();
     /**
      * <code>repeated .lingcat.classes.ISticker stickers = 2;</code>
@@ -47048,7 +49311,7 @@ public final class Methods {
     private void setPack(lingcat.classes.Classes.IStickerPack value) {
       value.getClass();
   pack_ = value;
-      
+
       }
     /**
      * <code>.lingcat.classes.IStickerPack pack = 1;</code>
@@ -47063,13 +49326,13 @@ public final class Methods {
       } else {
         pack_ = value;
       }
-      
+
     }
     /**
      * <code>.lingcat.classes.IStickerPack pack = 1;</code>
      */
     private void clearPack() {  pack_ = null;
-      
+
     }
 
     public static final int STICKERS_FIELD_NUMBER = 2;
@@ -47084,7 +49347,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.classes.ISticker stickers = 2;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IStickerOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IStickerOrBuilder>
         getStickersOrBuilderList() {
       return stickers_;
     }
@@ -47553,14 +49816,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -47571,7 +49834,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 2;
@@ -47600,14 +49863,14 @@ public final class Methods {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 2;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -47618,7 +49881,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Create_Sticker_Pack_Request parseFrom(
@@ -47937,7 +50200,7 @@ public final class Methods {
     private void setPack(lingcat.classes.Classes.IStickerPack value) {
       value.getClass();
   pack_ = value;
-      
+
       }
     /**
      * <code>.lingcat.classes.IStickerPack pack = 1;</code>
@@ -47952,13 +50215,13 @@ public final class Methods {
       } else {
         pack_ = value;
       }
-      
+
     }
     /**
      * <code>.lingcat.classes.IStickerPack pack = 1;</code>
      */
     private void clearPack() {  pack_ = null;
-      
+
     }
 
     public static lingcat.methods.Methods.Create_Sticker_Pack_Response parseFrom(
@@ -48260,14 +50523,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -48278,7 +50541,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PACK_ID_FIELD_NUMBER = 2;
@@ -48307,14 +50570,14 @@ public final class Methods {
     private void setPackId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       packId_ = value;
     }
     /**
      * <code>string pack_id = 2;</code>
      */
     private void clearPackId() {
-      
+
       packId_ = getDefaultInstance().getPackId();
     }
     /**
@@ -48325,7 +50588,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       packId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 3;
@@ -48354,14 +50617,14 @@ public final class Methods {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 3;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -48372,7 +50635,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Update_Sticker_Pack_Title_Request parseFrom(
@@ -48954,14 +51217,14 @@ public final class Methods {
     private void setHash(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       hash_ = value;
     }
     /**
      * <code>string hash = 1;</code>
      */
     private void clearHash() {
-      
+
       hash_ = getDefaultInstance().getHash();
     }
     /**
@@ -48972,7 +51235,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       hash_ = value.toStringUtf8();
-      
+
     }
 
     public static final int EMOJI_FIELD_NUMBER = 2;
@@ -49343,7 +51606,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.methods.StickerInput stickers = 3;</code>
      */
-    java.util.List<lingcat.methods.Methods.StickerInput> 
+    java.util.List<lingcat.methods.Methods.StickerInput>
         getStickersList();
     /**
      * <code>repeated .lingcat.methods.StickerInput stickers = 3;</code>
@@ -49424,14 +51687,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -49442,7 +51705,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PACK_ID_FIELD_NUMBER = 2;
@@ -49471,14 +51734,14 @@ public final class Methods {
     private void setPackId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       packId_ = value;
     }
     /**
      * <code>string pack_id = 2;</code>
      */
     private void clearPackId() {
-      
+
       packId_ = getDefaultInstance().getPackId();
     }
     /**
@@ -49489,7 +51752,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       packId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int STICKERS_FIELD_NUMBER = 3;
@@ -49504,7 +51767,7 @@ public final class Methods {
     /**
      * <code>repeated .lingcat.methods.StickerInput stickers = 3;</code>
      */
-    public java.util.List<? extends lingcat.methods.Methods.StickerInputOrBuilder> 
+    public java.util.List<? extends lingcat.methods.Methods.StickerInputOrBuilder>
         getStickersOrBuilderList() {
       return stickers_;
     }
@@ -50373,14 +52636,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -50391,7 +52654,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PACK_ID_FIELD_NUMBER = 2;
@@ -50420,14 +52683,14 @@ public final class Methods {
     private void setPackId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       packId_ = value;
     }
     /**
      * <code>string pack_id = 2;</code>
      */
     private void clearPackId() {
-      
+
       packId_ = getDefaultInstance().getPackId();
     }
     /**
@@ -50438,7 +52701,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       packId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int SUBSCRIBED_FIELD_NUMBER = 3;
@@ -50456,14 +52719,14 @@ public final class Methods {
      * @param value The subscribed to set.
      */
     private void setSubscribed(boolean value) {
-      
+
       subscribed_ = value;
     }
     /**
      * <code>bool subscribed = 3;</code>
      */
     private void clearSubscribed() {
-      
+
       subscribed_ = false;
     }
 
@@ -51011,14 +53274,14 @@ public final class Methods {
     private void setAccessToken(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       accessToken_ = value;
     }
     /**
      * <code>string access_token = 1;</code>
      */
     private void clearAccessToken() {
-      
+
       accessToken_ = getDefaultInstance().getAccessToken();
     }
     /**
@@ -51029,7 +53292,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       accessToken_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PACK_ID_FIELD_NUMBER = 2;
@@ -51058,14 +53321,14 @@ public final class Methods {
     private void setPackId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       packId_ = value;
     }
     /**
      * <code>string pack_id = 2;</code>
      */
     private void clearPackId() {
-      
+
       packId_ = getDefaultInstance().getPackId();
     }
     /**
@@ -51076,7 +53339,7 @@ public final class Methods {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       packId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.methods.Methods.Delete_Sticker_Pack_Request parseFrom(

@@ -97,6 +97,11 @@ export default class Methods {
     static Get_All_My_E2E_Keys_Request = 0x9c
     static Get_All_My_E2E_Keys_Response = 0x9d
 
+    static Create_Session_Request = 0xb1
+    static Create_Session_Response = 0xb2
+    static Refresh_Token_Request = 0xb3
+    static Refresh_Token_Response = 0xb4
+
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f
 

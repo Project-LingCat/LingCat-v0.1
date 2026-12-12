@@ -200,7 +200,7 @@ public final class Classes {
      * @param value The methodId to set.
      */
     private void setMethodId(int value) {
-      
+
       methodId_ = value;
     }
     /**
@@ -211,7 +211,7 @@ public final class Classes {
      * <code>uint32 method_id = 1;</code>
      */
     private void clearMethodId() {
-      
+
       methodId_ = 0;
     }
 
@@ -238,7 +238,7 @@ public final class Classes {
      * @param value The flags to set.
      */
     private void setFlags(int value) {
-      
+
       flags_ = value;
     }
     /**
@@ -249,7 +249,7 @@ public final class Classes {
      * <code>uint32 flags = 2;</code>
      */
     private void clearFlags() {
-      
+
       flags_ = 0;
     }
 
@@ -277,7 +277,7 @@ public final class Classes {
      */
     private void setRequestId(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       requestId_ = value;
     }
     /**
@@ -288,7 +288,7 @@ public final class Classes {
      * <code>bytes request_id = 3;</code>
      */
     private void clearRequestId() {
-      
+
       requestId_ = getDefaultInstance().getRequestId();
     }
 
@@ -315,7 +315,7 @@ public final class Classes {
      * @param value The seq to set.
      */
     private void setSeq(int value) {
-      
+
       seq_ = value;
     }
     /**
@@ -326,7 +326,7 @@ public final class Classes {
      * <code>uint32 seq = 4;</code>
      */
     private void clearSeq() {
-      
+
       seq_ = 0;
     }
 
@@ -354,7 +354,7 @@ public final class Classes {
      */
     private void setData(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       data_ = value;
     }
     /**
@@ -365,7 +365,7 @@ public final class Classes {
      * <code>bytes data = 5;</code>
      */
     private void clearData() {
-      
+
       data_ = getDefaultInstance().getData();
     }
 
@@ -393,7 +393,7 @@ public final class Classes {
      */
     private void setIv(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       iv_ = value;
     }
     /**
@@ -404,7 +404,7 @@ public final class Classes {
      * <code>bytes iv = 6;</code>
      */
     private void clearIv() {
-      
+
       iv_ = getDefaultInstance().getIv();
     }
 
@@ -432,7 +432,7 @@ public final class Classes {
      */
     private void setAad(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       aad_ = value;
     }
     /**
@@ -443,7 +443,7 @@ public final class Classes {
      * <code>bytes aad = 7;</code>
      */
     private void clearAad() {
-      
+
       aad_ = getDefaultInstance().getAad();
     }
 
@@ -471,7 +471,7 @@ public final class Classes {
      */
     private void setTag(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       tag_ = value;
     }
     /**
@@ -482,7 +482,7 @@ public final class Classes {
      * <code>bytes tag = 8;</code>
      */
     private void clearTag() {
-      
+
       tag_ = getDefaultInstance().getTag();
     }
 
@@ -1447,14 +1447,14 @@ public final class Classes {
     private void setOriginServer(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       originServer_ = value;
     }
     /**
      * <code>string origin_server = 1;</code>
      */
     private void clearOriginServer() {
-      
+
       originServer_ = getDefaultInstance().getOriginServer();
     }
     /**
@@ -1465,7 +1465,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       originServer_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TARGET_SERVER_FIELD_NUMBER = 2;
@@ -1494,14 +1494,14 @@ public final class Classes {
     private void setTargetServer(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       targetServer_ = value;
     }
     /**
      * <code>string target_server = 2;</code>
      */
     private void clearTargetServer() {
-      
+
       targetServer_ = getDefaultInstance().getTargetServer();
     }
     /**
@@ -1512,7 +1512,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       targetServer_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TIMESTAMP_FIELD_NUMBER = 3;
@@ -1538,7 +1538,7 @@ public final class Classes {
      * @param value The timestamp to set.
      */
     private void setTimestamp(long value) {
-      
+
       timestamp_ = value;
     }
     /**
@@ -1549,7 +1549,7 @@ public final class Classes {
      * <code>uint64 timestamp = 3;</code>
      */
     private void clearTimestamp() {
-      
+
       timestamp_ = 0L;
     }
 
@@ -1569,14 +1569,14 @@ public final class Classes {
      */
     private void setPayload(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       payload_ = value;
     }
     /**
      * <code>bytes payload = 4;</code>
      */
     private void clearPayload() {
-      
+
       payload_ = getDefaultInstance().getPayload();
     }
 
@@ -1604,7 +1604,7 @@ public final class Classes {
      */
     private void setSignature(com.google.protobuf.ByteString value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       signature_ = value;
     }
     /**
@@ -1615,7 +1615,7 @@ public final class Classes {
      * <code>bytes signature = 5;</code>
      */
     private void clearSignature() {
-      
+
       signature_ = getDefaultInstance().getSignature();
     }
 
@@ -2120,14 +2120,14 @@ public final class Classes {
     private void setId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       id_ = value;
     }
     /**
      * <code>string id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = getDefaultInstance().getId();
     }
     /**
@@ -2138,7 +2138,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       id_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USERNAME_FIELD_NUMBER = 2;
@@ -2222,14 +2222,14 @@ public final class Classes {
     private void setNickname(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       nickname_ = value;
     }
     /**
      * <code>string nickname = 3;</code>
      */
     private void clearNickname() {
-      
+
       nickname_ = getDefaultInstance().getNickname();
     }
     /**
@@ -2240,7 +2240,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       nickname_ = value.toStringUtf8();
-      
+
     }
 
     public static final int DESCRIPTION_FIELD_NUMBER = 4;
@@ -2957,14 +2957,14 @@ public final class Classes {
     private void setId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       id_ = value;
     }
     /**
      * <code>string id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = getDefaultInstance().getId();
     }
     /**
@@ -2975,7 +2975,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       id_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USERNAME_FIELD_NUMBER = 2;
@@ -3059,14 +3059,14 @@ public final class Classes {
     private void setNickname(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       nickname_ = value;
     }
     /**
      * <code>string nickname = 3;</code>
      */
     private void clearNickname() {
-      
+
       nickname_ = getDefaultInstance().getNickname();
     }
     /**
@@ -3077,7 +3077,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       nickname_ = value.toStringUtf8();
-      
+
     }
 
     public static final int DESCRIPTION_FIELD_NUMBER = 4;
@@ -3216,14 +3216,14 @@ public final class Classes {
     private void setRole(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       role_ = value;
     }
     /**
      * <code>string role = 6;</code>
      */
     private void clearRole() {
-      
+
       role_ = getDefaultInstance().getRole();
     }
     /**
@@ -3234,7 +3234,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       role_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PERMISSIONS_FIELD_NUMBER = 7;
@@ -3263,14 +3263,14 @@ public final class Classes {
     private void setPermissions(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       permissions_ = value;
     }
     /**
      * <code>string permissions = 7;</code>
      */
     private void clearPermissions() {
-      
+
       permissions_ = getDefaultInstance().getPermissions();
     }
     /**
@@ -3281,7 +3281,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       permissions_ = value.toStringUtf8();
-      
+
     }
 
     public static final int BELONG_TO_CHAT_ID_FIELD_NUMBER = 8;
@@ -3310,14 +3310,14 @@ public final class Classes {
     private void setBelongToChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       belongToChatId_ = value;
     }
     /**
      * <code>string belong_to_chat_id = 8;</code>
      */
     private void clearBelongToChatId() {
-      
+
       belongToChatId_ = getDefaultInstance().getBelongToChatId();
     }
     /**
@@ -3328,7 +3328,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       belongToChatId_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.classes.Classes.IChatAdmin parseFrom(
@@ -4164,14 +4164,14 @@ public final class Classes {
     private void setId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       id_ = value;
     }
     /**
      * <code>string id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = getDefaultInstance().getId();
     }
     /**
@@ -4182,7 +4182,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       id_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 2;
@@ -4321,14 +4321,14 @@ public final class Classes {
     private void setType(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       type_ = value;
     }
     /**
      * <code>string type = 4;</code>
      */
     private void clearType() {
-      
+
       type_ = getDefaultInstance().getType();
     }
     /**
@@ -4339,7 +4339,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       type_ = value.toStringUtf8();
-      
+
     }
 
     public static final int AVATAR_FILE_HASH_FIELD_NUMBER = 5;
@@ -4423,14 +4423,14 @@ public final class Classes {
     private void setSettings(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       settings_ = value;
     }
     /**
      * <code>string settings = 6;</code>
      */
     private void clearSettings() {
-      
+
       settings_ = getDefaultInstance().getSettings();
     }
     /**
@@ -4441,7 +4441,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       settings_ = value.toStringUtf8();
-      
+
     }
 
     public static final int LAST_MESSAGE_ID_FIELD_NUMBER = 7;
@@ -4459,14 +4459,14 @@ public final class Classes {
      * @param value The lastMessageId to set.
      */
     private void setLastMessageId(int value) {
-      
+
       lastMessageId_ = value;
     }
     /**
      * <code>uint32 last_message_id = 7;</code>
      */
     private void clearLastMessageId() {
-      
+
       lastMessageId_ = 0;
     }
 
@@ -4485,14 +4485,14 @@ public final class Classes {
      * @param value The lastMessageTime to set.
      */
     private void setLastMessageTime(long value) {
-      
+
       lastMessageTime_ = value;
     }
     /**
      * <code>uint64 last_message_time = 8;</code>
      */
     private void clearLastMessageTime() {
-      
+
       lastMessageTime_ = 0L;
     }
 
@@ -4621,14 +4621,14 @@ public final class Classes {
      * @param value The isMember to set.
      */
     private void setIsMember(boolean value) {
-      
+
       isMember_ = value;
     }
     /**
      * <code>bool is_member = 11;</code>
      */
     private void clearIsMember() {
-      
+
       isMember_ = false;
     }
 
@@ -5711,14 +5711,14 @@ public final class Classes {
     private void setHash(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       hash_ = value;
     }
     /**
      * <code>string hash = 1;</code>
      */
     private void clearHash() {
-      
+
       hash_ = getDefaultInstance().getHash();
     }
     /**
@@ -5729,7 +5729,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       hash_ = value.toStringUtf8();
-      
+
     }
 
     public static final int FIRST_UPLOAD_FILE_NAME_FIELD_NUMBER = 2;
@@ -5868,14 +5868,14 @@ public final class Classes {
     private void setMime(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       mime_ = value;
     }
     /**
      * <code>string mime = 4;</code>
      */
     private void clearMime() {
-      
+
       mime_ = getDefaultInstance().getMime();
     }
     /**
@@ -5886,7 +5886,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       mime_ = value.toStringUtf8();
-      
+
     }
 
     public static final int UPLOADED_AT_FIELD_NUMBER = 5;
@@ -5904,14 +5904,14 @@ public final class Classes {
      * @param value The uploadedAt to set.
      */
     private void setUploadedAt(long value) {
-      
+
       uploadedAt_ = value;
     }
     /**
      * <code>uint64 uploaded_at = 5;</code>
      */
     private void clearUploadedAt() {
-      
+
       uploadedAt_ = 0L;
     }
 
@@ -6462,7 +6462,7 @@ public final class Classes {
     private void setHash(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       hash_ = value;
     }
     /**
@@ -6473,7 +6473,7 @@ public final class Classes {
      * <code>string hash = 1;</code>
      */
     private void clearHash() {
-      
+
       hash_ = getDefaultInstance().getHash();
     }
     /**
@@ -6488,7 +6488,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       hash_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PACK_ID_FIELD_NUMBER = 2;
@@ -6517,14 +6517,14 @@ public final class Classes {
     private void setPackId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       packId_ = value;
     }
     /**
      * <code>string pack_id = 2;</code>
      */
     private void clearPackId() {
-      
+
       packId_ = getDefaultInstance().getPackId();
     }
     /**
@@ -6535,7 +6535,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       packId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int MIME_FIELD_NUMBER = 3;
@@ -6576,7 +6576,7 @@ public final class Classes {
     private void setMime(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       mime_ = value;
     }
     /**
@@ -6587,7 +6587,7 @@ public final class Classes {
      * <code>string mime = 3;</code>
      */
     private void clearMime() {
-      
+
       mime_ = getDefaultInstance().getMime();
     }
     /**
@@ -6602,7 +6602,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       mime_ = value.toStringUtf8();
-      
+
     }
 
     public static final int EMOJI_FIELD_NUMBER = 4;
@@ -6675,14 +6675,14 @@ public final class Classes {
      * @param value The sort to set.
      */
     private void setSort(int value) {
-      
+
       sort_ = value;
     }
     /**
      * <code>uint32 sort = 5;</code>
      */
     private void clearSort() {
-      
+
       sort_ = 0;
     }
 
@@ -7281,14 +7281,14 @@ public final class Classes {
     private void setId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       id_ = value;
     }
     /**
      * <code>string id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = getDefaultInstance().getId();
     }
     /**
@@ -7299,7 +7299,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       id_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TITLE_FIELD_NUMBER = 2;
@@ -7328,14 +7328,14 @@ public final class Classes {
     private void setTitle(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       title_ = value;
     }
     /**
      * <code>string title = 2;</code>
      */
     private void clearTitle() {
-      
+
       title_ = getDefaultInstance().getTitle();
     }
     /**
@@ -7346,7 +7346,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       title_ = value.toStringUtf8();
-      
+
     }
 
     public static final int AUTHOR_USER_ID_FIELD_NUMBER = 3;
@@ -7375,14 +7375,14 @@ public final class Classes {
     private void setAuthorUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       authorUserId_ = value;
     }
     /**
      * <code>string author_user_id = 3;</code>
      */
     private void clearAuthorUserId() {
-      
+
       authorUserId_ = getDefaultInstance().getAuthorUserId();
     }
     /**
@@ -7393,7 +7393,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       authorUserId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int COVER_FILE_HASH_FIELD_NUMBER = 4;
@@ -7466,14 +7466,14 @@ public final class Classes {
      * @param value The createdAt to set.
      */
     private void setCreatedAt(long value) {
-      
+
       createdAt_ = value;
     }
     /**
      * <code>uint64 created_at = 5;</code>
      */
     private void clearCreatedAt() {
-      
+
       createdAt_ = 0L;
     }
 
@@ -7492,14 +7492,14 @@ public final class Classes {
      * @param value The updatedAt to set.
      */
     private void setUpdatedAt(long value) {
-      
+
       updatedAt_ = value;
     }
     /**
      * <code>uint64 updated_at = 6;</code>
      */
     private void clearUpdatedAt() {
-      
+
       updatedAt_ = 0L;
     }
 
@@ -8274,7 +8274,7 @@ public final class Classes {
     private void setType(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       type_ = value;
     }
     /**
@@ -8286,7 +8286,7 @@ public final class Classes {
      * <code>string type = 1;</code>
      */
     private void clearType() {
-      
+
       type_ = getDefaultInstance().getType();
     }
     /**
@@ -8302,7 +8302,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       type_ = value.toStringUtf8();
-      
+
     }
 
     public static final int OFFSET_FIELD_NUMBER = 2;
@@ -8328,7 +8328,7 @@ public final class Classes {
      * @param value The offset to set.
      */
     private void setOffset(int value) {
-      
+
       offset_ = value;
     }
     /**
@@ -8339,7 +8339,7 @@ public final class Classes {
      * <code>uint32 offset = 2;</code>
      */
     private void clearOffset() {
-      
+
       offset_ = 0;
     }
 
@@ -8366,7 +8366,7 @@ public final class Classes {
      * @param value The length to set.
      */
     private void setLength(int value) {
-      
+
       length_ = value;
     }
     /**
@@ -8377,7 +8377,7 @@ public final class Classes {
      * <code>uint32 length = 3;</code>
      */
     private void clearLength() {
-      
+
       length_ = 0;
     }
 
@@ -8940,7 +8940,7 @@ public final class Classes {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 7;</code>
      */
-    java.util.List<lingcat.classes.Classes.IMessageEntity> 
+    java.util.List<lingcat.classes.Classes.IMessageEntity>
         getEntitiesList();
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 7;</code>
@@ -9010,14 +9010,14 @@ public final class Classes {
      * @param value The id to set.
      */
     private void setId(int value) {
-      
+
       id_ = value;
     }
     /**
      * <code>uint32 id = 1;</code>
      */
     private void clearId() {
-      
+
       id_ = 0;
     }
 
@@ -9136,14 +9136,14 @@ public final class Classes {
     private void setChatId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       chatId_ = value;
     }
     /**
      * <code>string chat_id = 4;</code>
      */
     private void clearChatId() {
-      
+
       chatId_ = getDefaultInstance().getChatId();
     }
     /**
@@ -9154,7 +9154,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       chatId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TEXT_FIELD_NUMBER = 5;
@@ -9183,14 +9183,14 @@ public final class Classes {
     private void setText(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       text_ = value;
     }
     /**
      * <code>string text = 5;</code>
      */
     private void clearText() {
-      
+
       text_ = getDefaultInstance().getText();
     }
     /**
@@ -9201,7 +9201,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       text_ = value.toStringUtf8();
-      
+
     }
 
     public static final int TIME_FIELD_NUMBER = 6;
@@ -9219,14 +9219,14 @@ public final class Classes {
      * @param value The time to set.
      */
     private void setTime(long value) {
-      
+
       time_ = value;
     }
     /**
      * <code>uint64 time = 6;</code>
      */
     private void clearTime() {
-      
+
       time_ = 0L;
     }
 
@@ -9242,7 +9242,7 @@ public final class Classes {
     /**
      * <code>repeated .lingcat.classes.IMessageEntity entities = 7;</code>
      */
-    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder> 
+    public java.util.List<? extends lingcat.classes.Classes.IMessageEntityOrBuilder>
         getEntitiesOrBuilderList() {
       return entities_;
     }
@@ -10102,14 +10102,14 @@ public final class Classes {
     private void setUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       userId_ = value;
     }
     /**
      * <code>string user_id = 1;</code>
      */
     private void clearUserId() {
-      
+
       userId_ = getDefaultInstance().getUserId();
     }
     /**
@@ -10120,7 +10120,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       userId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int REMARK_FIELD_NUMBER = 2;
@@ -10149,14 +10149,14 @@ public final class Classes {
     private void setRemark(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       remark_ = value;
     }
     /**
      * <code>string remark = 2;</code>
      */
     private void clearRemark() {
-      
+
       remark_ = getDefaultInstance().getRemark();
     }
     /**
@@ -10167,7 +10167,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       remark_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.classes.Classes.IUserRemark parseFrom(
@@ -10505,14 +10505,14 @@ public final class Classes {
     private void setUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       userId_ = value;
     }
     /**
      * <code>string user_id = 1;</code>
      */
     private void clearUserId() {
-      
+
       userId_ = getDefaultInstance().getUserId();
     }
     /**
@@ -10523,7 +10523,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       userId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PUBLIC_KEY_FIELD_NUMBER = 2;
@@ -10552,14 +10552,14 @@ public final class Classes {
     private void setPublicKey(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       publicKey_ = value;
     }
     /**
      * <code>string public_key = 2;</code>
      */
     private void clearPublicKey() {
-      
+
       publicKey_ = getDefaultInstance().getPublicKey();
     }
     /**
@@ -10570,7 +10570,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       publicKey_ = value.toStringUtf8();
-      
+
     }
 
     public static lingcat.classes.Classes.E2E_PublicKeyItem parseFrom(
@@ -10953,14 +10953,14 @@ public final class Classes {
     private void setPublicKey(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       publicKey_ = value;
     }
     /**
      * <code>string public_key = 1;</code>
      */
     private void clearPublicKey() {
-      
+
       publicKey_ = getDefaultInstance().getPublicKey();
     }
     /**
@@ -10971,7 +10971,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       publicKey_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ENCRYPTED_PRIVATE_KEY_FIELD_NUMBER = 2;
@@ -11000,14 +11000,14 @@ public final class Classes {
     private void setEncryptedPrivateKey(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       encryptedPrivateKey_ = value;
     }
     /**
      * <code>string encrypted_private_key = 2;</code>
      */
     private void clearEncryptedPrivateKey() {
-      
+
       encryptedPrivateKey_ = getDefaultInstance().getEncryptedPrivateKey();
     }
     /**
@@ -11018,7 +11018,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       encryptedPrivateKey_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KDF_SALT_FIELD_NUMBER = 3;
@@ -11047,14 +11047,14 @@ public final class Classes {
     private void setKdfSalt(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       kdfSalt_ = value;
     }
     /**
      * <code>string kdf_salt = 3;</code>
      */
     private void clearKdfSalt() {
-      
+
       kdfSalt_ = getDefaultInstance().getKdfSalt();
     }
     /**
@@ -11065,7 +11065,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       kdfSalt_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KDF_PARAMS_FIELD_NUMBER = 4;
@@ -11094,14 +11094,14 @@ public final class Classes {
     private void setKdfParams(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       kdfParams_ = value;
     }
     /**
      * <code>string kdf_params = 4;</code>
      */
     private void clearKdfParams() {
-      
+
       kdfParams_ = getDefaultInstance().getKdfParams();
     }
     /**
@@ -11112,7 +11112,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       kdfParams_ = value.toStringUtf8();
-      
+
     }
 
     public static final int PRIV_NONCE_FIELD_NUMBER = 5;
@@ -11141,14 +11141,14 @@ public final class Classes {
     private void setPrivNonce(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       privNonce_ = value;
     }
     /**
      * <code>string priv_nonce = 5;</code>
      */
     private void clearPrivNonce() {
-      
+
       privNonce_ = getDefaultInstance().getPrivNonce();
     }
     /**
@@ -11159,7 +11159,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       privNonce_ = value.toStringUtf8();
-      
+
     }
 
     public static final int KEY_VERSION_FIELD_NUMBER = 6;
@@ -11177,14 +11177,14 @@ public final class Classes {
      * @param value The keyVersion to set.
      */
     private void setKeyVersion(int value) {
-      
+
       keyVersion_ = value;
     }
     /**
      * <code>int32 key_version = 6;</code>
      */
     private void clearKeyVersion() {
-      
+
       keyVersion_ = 0;
     }
 
@@ -11695,14 +11695,14 @@ public final class Classes {
     private void setUserId(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       userId_ = value;
     }
     /**
      * <code>string user_id = 1;</code>
      */
     private void clearUserId() {
-      
+
       userId_ = getDefaultInstance().getUserId();
     }
     /**
@@ -11713,7 +11713,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       userId_ = value.toStringUtf8();
-      
+
     }
 
     public static final int ONLINE_FIELD_NUMBER = 2;
@@ -11731,14 +11731,14 @@ public final class Classes {
      * @param value The online to set.
      */
     private void setOnline(boolean value) {
-      
+
       online_ = value;
     }
     /**
      * <code>bool online = 2;</code>
      */
     private void clearOnline() {
-      
+
       online_ = false;
     }
 
@@ -12148,7 +12148,7 @@ public final class Classes {
     private void setIdentity(
         java.lang.String value) {
       java.lang.Class<?> valueClass = value.getClass();
-  
+
       identity_ = value;
     }
     /**
@@ -12159,7 +12159,7 @@ public final class Classes {
      * <code>string identity = 1;</code>
      */
     private void clearIdentity() {
-      
+
       identity_ = getDefaultInstance().getIdentity();
     }
     /**
@@ -12174,7 +12174,7 @@ public final class Classes {
         com.google.protobuf.ByteString value) {
       checkByteStringIsUtf8(value);
       identity_ = value.toStringUtf8();
-      
+
     }
 
     public static final int USER_ID_FIELD_NUMBER = 2;

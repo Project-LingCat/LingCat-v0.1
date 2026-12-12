@@ -66,6 +66,60 @@ export default class UserApi {
             }
             /**
              * ===============================
+             *        创建设备会话
+             * ===============================
+             */
+            case Methods.Create_Session_Request: {
+                const data = LingCatProto.methods.Create_Session_Request.decode(mPackage.data)
+                const user_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+                if (!data.sessionId || data.sessionId.trim() === '')
+                    return sendError(sendPackage, mPackage.method_id, 'Session id should be provided', Code.Bad_Request)
+
+                const tokens = await TokenManager.createSession(
+                    user_id,
+                    data.sessionId,
+                    data.deviceId || undefined,
+                    data.deviceName || undefined,
+                )
+
+                sendPackage(Package.encode({
+                    method_id: Methods.Create_Session_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Create_Session_Response.encode({
+                        sessionId: tokens.sessionId,
+                        deviceId: tokens.deviceId ?? undefined,
+                        refreshToken: tokens.refreshToken,
+                        expiresAt: tokens.expiresAt,
+                    }).finish()
+                }))
+                break
+            }
+            /**
+             * ===============================
+             *          刷新访问令牌
+             * ===============================
+             */
+            case Methods.Refresh_Token_Request: {
+                const data = LingCatProto.methods.Refresh_Token_Request.decode(mPackage.data)
+                if (!data.refreshToken)
+                    return sendError(sendPackage, mPackage.method_id, 'Refresh token should be provided', Code.Bad_Request)
+
+                const tokens = await TokenManager.refreshSession(data.refreshToken)
+                sendPackage(Package.encode({
+                    method_id: Methods.Refresh_Token_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Refresh_Token_Response.encode({
+                        accessToken: tokens.accessToken,
+                        refreshToken: tokens.refreshToken,
+                        sessionId: tokens.sessionId,
+                        deviceId: tokens.deviceId ?? undefined,
+                        expiresAt: tokens.expiresAt,
+                    }).finish()
+                }))
+                break
+            }
+            /**
+             * ===============================
              *          请求用户信息
              * ===============================
              */

@@ -61,6 +61,32 @@ message User_Login_Response {
     string access_token = 1;
 }
 
+message Create_Session_Request {
+    string access_token = 1;
+    string session_id = 2;
+    optional string device_id = 3;
+    optional string device_name = 4;
+}
+
+message Create_Session_Response {
+    string session_id = 1;
+    optional string device_id = 2;
+    string refresh_token = 3;
+    uint64 expires_at = 4;
+}
+
+message Refresh_Token_Request {
+    string refresh_token = 1;
+}
+
+message Refresh_Token_Response {
+    string access_token = 1;
+    string refresh_token = 2;
+    string session_id = 3;
+    optional string device_id = 4;
+    uint64 expires_at = 5;
+}
+
 message Request_File_Upload_Request {
     string access_token = 1;
 }

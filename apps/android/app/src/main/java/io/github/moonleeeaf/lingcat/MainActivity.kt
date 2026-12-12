@@ -160,15 +160,20 @@ class MainActivity : ComponentActivity() {
                     // 2. 查用户信息
                     val user = UserApi.queryMyUserInfo(client, token, 15000L)
 
-                    // 3. 存本地
+                    // 3. 创建设备会话并保存 refresh token
+                    val sessionId = "android-" + java.util.UUID.randomUUID()
+                    val created = UserApi.createSession(client, token, sessionId, sessionId, "LingCat Android", 15000L)
                     val acc = AccountInfo(
                         username = user.username.ifEmpty { user.id },
                         token = token,
                         userId = user.id,
-                        serverWsUrl = server.wsUrl
+                        serverWsUrl = server.wsUrl,
+                        refreshToken = created.refreshToken,
+                        sessionId = created.sessionId,
+                        deviceId = created.deviceId
                     )
                     AuthStorage.saveAccount(this@MainActivity, acc)
-                    LingCatClientManager.setAuthSession(token, user.id)
+                    LingCatClientManager.setAuthSession(token, user.id, created.sessionId, created.refreshToken)
 
                     // 4. 授权
                     withContext(Dispatchers.IO) {

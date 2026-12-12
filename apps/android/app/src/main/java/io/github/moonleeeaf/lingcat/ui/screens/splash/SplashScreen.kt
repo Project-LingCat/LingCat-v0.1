@@ -77,7 +77,7 @@ fun SplashScreen(
         }
 
         LingCatClientManager.currentServer = finalServerToUse
-        LingCatClientManager.setAuthSession(lastAccount.token, lastAccount.userId)
+        LingCatClientManager.setAuthSession(lastAccount.token, lastAccount.userId, lastAccount.sessionId, lastAccount.refreshToken)
         LingCatClientManager.startKeepAliveService()
 
         onLoggedIn()
@@ -131,7 +131,7 @@ fun SplashScreen(
                             val acc =
                                 AuthStorage.getLastAccount(LingCatClientManager.appContext)
                             if (acc != null) {
-                                LingCatClientManager.setAuthSession(acc.token, acc.userId)
+                                LingCatClientManager.setAuthSession(acc.token, acc.userId, acc.sessionId, acc.refreshToken)
                             }
                             LingCatClientManager.startKeepAliveService()
                             onLoggedIn()

@@ -8,13 +8,19 @@ data class AccountInfo(
     val username: String,
     val token: String,
     val userId: String,
-    val serverWsUrl: String
+    val serverWsUrl: String,
+    val refreshToken: String? = null,
+    val sessionId: String? = null,
+    val deviceId: String? = null
 ) {
     fun toJson(): String = JSONObject().apply {
         put("username", username)
         put("token", token)
         put("userId", userId)
         put("serverWsUrl", serverWsUrl)
+        if (refreshToken != null) put("refreshToken", refreshToken)
+        if (sessionId != null) put("sessionId", sessionId)
+        if (deviceId != null) put("deviceId", deviceId)
     }.toString()
 
     companion object {
@@ -24,7 +30,10 @@ data class AccountInfo(
                 obj.getString("username"),
                 obj.getString("token"),
                 obj.getString("userId"),
-                obj.getString("serverWsUrl")
+                obj.getString("serverWsUrl"),
+                obj.optString("refreshToken", "").ifEmpty { null },
+                obj.optString("sessionId", "").ifEmpty { null },
+                obj.optString("deviceId", "").ifEmpty { null }
             )
         } catch (e: Exception) { null }
     }

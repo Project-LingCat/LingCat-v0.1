@@ -16,6 +16,10 @@ public static class Methods
     public const uint User_Registration_Response = 0x6;
     public const uint User_Login_Request = 0x7;
     public const uint User_Login_Response = 0x8;
+    public const uint Create_Session_Request = 0xb1;
+    public const uint Create_Session_Response = 0xb2;
+    public const uint Refresh_Token_Request = 0xb3;
+    public const uint Refresh_Token_Response = 0xb4;
     public const uint Request_File_Upload_Request = 0x9;
     public const uint Request_File_Upload_Response = 0x10;
     public const uint Authorize_Request = 0x11;

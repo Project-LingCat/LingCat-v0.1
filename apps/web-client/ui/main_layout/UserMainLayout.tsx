@@ -105,10 +105,26 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
             await new Promise<void>((resolve, reject) => {
                 c.onInit = async () => {
                     try {
-                        await UserApi.authorize(c, {
-                            access_token: session!.token,
-                            session_id: ClientManager.getConnectionSessionId()!,
-                        })
+                        const sessionId = session!.sessionId ?? ClientManager.getConnectionSessionId()!
+                        try {
+                            await UserApi.authorize(c, {
+                                access_token: session!.token,
+                                session_id: sessionId,
+                            })
+                        } catch (e) {
+                            if (!session!.refreshToken || !isTokenError(e)) throw e
+                            const refreshed = await UserApi.refreshToken(c, {
+                                refresh_token: session!.refreshToken,
+                            })
+                            session!.token = refreshed.accessToken
+                            session!.refreshToken = refreshed.refreshToken
+                            session!.sessionId = refreshed.sessionId
+                            ClientManager.updateSessionTokens(session!.key, refreshed.accessToken, refreshed.refreshToken, refreshed.expiresAt)
+                            await UserApi.authorize(c, {
+                                access_token: refreshed.accessToken,
+                                session_id: refreshed.sessionId,
+                            })
+                        }
                         resolve()
                     } catch (e) { reject(e) }
                 }

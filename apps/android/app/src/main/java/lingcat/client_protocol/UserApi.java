@@ -6,6 +6,10 @@ import lingcat.methods.Methods.Authorize_Request;
 import lingcat.methods.Methods.Authorize_Response;
 import lingcat.methods.Methods.Change_Password_Request;
 import lingcat.methods.Methods.Change_Password_Response;
+import lingcat.methods.Methods.Create_Session_Request;
+import lingcat.methods.Methods.Create_Session_Response;
+import lingcat.methods.Methods.Refresh_Token_Request;
+import lingcat.methods.Methods.Refresh_Token_Response;
 import lingcat.methods.Methods.Get_User_Id_By_Username_Request;
 import lingcat.methods.Methods.Get_User_Id_By_Username_Response;
 import lingcat.methods.Methods.Query_My_User_Info_Request;
@@ -101,6 +105,86 @@ public final class UserApi {
     public static String login(LingCatClient client, String account, String password)
             throws InterruptedException, ExecutionException, TimeoutException {
         return login(client, account, password, DEFAULT_TIMEOUT_MS);
+    }
+
+    public static final class CreatedSession {
+        public final String sessionId;
+        public final String deviceId;
+        public final String refreshToken;
+        public final long expiresAt;
+
+        public CreatedSession(String sessionId, String deviceId, String refreshToken, long expiresAt) {
+            this.sessionId = sessionId;
+            this.deviceId = deviceId;
+            this.refreshToken = refreshToken;
+            this.expiresAt = expiresAt;
+        }
+    }
+
+    /** 登录后创建设备会话并获取 refresh token */
+    public static CreatedSession createSession(LingCatClient client,
+                                               String accessToken,
+                                               String sessionId,
+                                               String deviceId,
+                                               String deviceName,
+                                               long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        Create_Session_Request.Builder b = Create_Session_Request.newBuilder()
+                .setAccessToken(accessToken)
+                .setSessionId(sessionId);
+        if (deviceId != null && !deviceId.isEmpty()) b.setDeviceId(deviceId);
+        if (deviceName != null && !deviceName.isEmpty()) b.setDeviceName(deviceName);
+
+        byte[] data = invokeData(client, Methods.Create_Session_Request,
+                b.build().toByteArray(), timeoutMs);
+        Create_Session_Response response = DecodeOrThrow.decode(Create_Session_Response.parser(), data);
+        return new CreatedSession(response.getSessionId(),
+                response.hasDeviceId() ? response.getDeviceId() : null,
+                response.getRefreshToken(), response.getExpiresAt());
+    }
+
+    public static CreatedSession createSession(LingCatClient client, String accessToken,
+                                               String sessionId, String deviceId, String deviceName)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return createSession(client, accessToken, sessionId, deviceId, deviceName, DEFAULT_TIMEOUT_MS);
+    }
+
+    public static final class RefreshedSession {
+        public final String accessToken;
+        public final String refreshToken;
+        public final String sessionId;
+        public final String deviceId;
+        public final long expiresAt;
+
+        public RefreshedSession(String accessToken, String refreshToken, String sessionId,
+                                String deviceId, long expiresAt) {
+            this.accessToken = accessToken;
+            this.refreshToken = refreshToken;
+            this.sessionId = sessionId;
+            this.deviceId = deviceId;
+            this.expiresAt = expiresAt;
+        }
+    }
+
+    /** 使用 refresh token 换取新的访问令牌 */
+    public static RefreshedSession refreshToken(LingCatClient client,
+                                                String refreshToken,
+                                                long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        Refresh_Token_Request req = Refresh_Token_Request.newBuilder()
+                .setRefreshToken(refreshToken)
+                .build();
+        byte[] data = invokeData(client, Methods.Refresh_Token_Request,
+                req.toByteArray(), timeoutMs);
+        Refresh_Token_Response response = DecodeOrThrow.decode(Refresh_Token_Response.parser(), data);
+        return new RefreshedSession(response.getAccessToken(), response.getRefreshToken(),
+                response.getSessionId(), response.hasDeviceId() ? response.getDeviceId() : null,
+                response.getExpiresAt());
+    }
+
+    public static RefreshedSession refreshToken(LingCatClient client, String refreshToken)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return refreshToken(client, refreshToken, DEFAULT_TIMEOUT_MS);
     }
 
     /**

@@ -11,6 +11,14 @@ export interface LocalSession {
     nickname: string
     /** access_token */
     token: string
+    /** refresh token（可选） */
+    refreshToken?: string
+    /** 设备会话 ID（可选） */
+    sessionId?: string
+    /** 设备 ID（可选） */
+    deviceId?: string
+    /** access token 过期时间（毫秒） */
+    accessExpiresAt?: number
     /** 上次使用时间戳，用于排序 */
     lastUsedAt: number
 }

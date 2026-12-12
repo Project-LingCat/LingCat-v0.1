@@ -3348,6 +3348,534 @@ export namespace lingcat {
         }
 
         /**
+         * Properties of a Create_Session_Request.
+         * @deprecated Use lingcat.methods.Create_Session_Request.$Properties instead.
+         */
+        interface ICreate_Session_Request extends lingcat.methods.Create_Session_Request.$Properties {
+        }
+
+        /** Represents a Create_Session_Request. */
+        class Create_Session_Request {
+
+            /**
+             * Constructs a new Create_Session_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Create_Session_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Create_Session_Request accessToken. */
+            accessToken: string;
+
+            /** Create_Session_Request sessionId. */
+            sessionId: string;
+
+            /** Create_Session_Request deviceId. */
+            deviceId?: (string|null);
+
+            /** Create_Session_Request deviceName. */
+            deviceName?: (string|null);
+
+            /**
+             * Creates a new Create_Session_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Create_Session_Request instance
+             */
+            static create(properties: lingcat.methods.Create_Session_Request.$Shape): lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape;
+            static create(properties?: lingcat.methods.Create_Session_Request.$Properties): lingcat.methods.Create_Session_Request;
+
+            /**
+             * Encodes the specified Create_Session_Request message. Does not implicitly {@link lingcat.methods.Create_Session_Request.verify|verify} messages.
+             * @param message Create_Session_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Create_Session_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Create_Session_Request message, length delimited. Does not implicitly {@link lingcat.methods.Create_Session_Request.verify|verify} messages.
+             * @param message Create_Session_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Create_Session_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Create_Session_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape} Create_Session_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape;
+
+            /**
+             * Decodes a Create_Session_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape} Create_Session_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Create_Session_Request & lingcat.methods.Create_Session_Request.$Shape;
+
+            /**
+             * Verifies a Create_Session_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Create_Session_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Create_Session_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Create_Session_Request;
+
+            /**
+             * Creates a plain object from a Create_Session_Request message. Also converts values to other types if specified.
+             * @param message Create_Session_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Create_Session_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Create_Session_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Create_Session_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Create_Session_Request {
+
+            /** Properties of a Create_Session_Request. */
+            interface $Properties {
+
+                /** Create_Session_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Create_Session_Request sessionId */
+                sessionId?: (string|null);
+
+                /** Create_Session_Request deviceId */
+                deviceId?: (string|null);
+
+                /** Create_Session_Request deviceName */
+                deviceName?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Create_Session_Request. */
+            type $Shape = lingcat.methods.Create_Session_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Create_Session_Response.
+         * @deprecated Use lingcat.methods.Create_Session_Response.$Properties instead.
+         */
+        interface ICreate_Session_Response extends lingcat.methods.Create_Session_Response.$Properties {
+        }
+
+        /** Represents a Create_Session_Response. */
+        class Create_Session_Response {
+
+            /**
+             * Constructs a new Create_Session_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Create_Session_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Create_Session_Response sessionId. */
+            sessionId: string;
+
+            /** Create_Session_Response deviceId. */
+            deviceId?: (string|null);
+
+            /** Create_Session_Response refreshToken. */
+            refreshToken: string;
+
+            /** Create_Session_Response expiresAt. */
+            expiresAt: (number|Long);
+
+            /**
+             * Creates a new Create_Session_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Create_Session_Response instance
+             */
+            static create(properties: lingcat.methods.Create_Session_Response.$Shape): lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape;
+            static create(properties?: lingcat.methods.Create_Session_Response.$Properties): lingcat.methods.Create_Session_Response;
+
+            /**
+             * Encodes the specified Create_Session_Response message. Does not implicitly {@link lingcat.methods.Create_Session_Response.verify|verify} messages.
+             * @param message Create_Session_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Create_Session_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Create_Session_Response message, length delimited. Does not implicitly {@link lingcat.methods.Create_Session_Response.verify|verify} messages.
+             * @param message Create_Session_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Create_Session_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Create_Session_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape} Create_Session_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape;
+
+            /**
+             * Decodes a Create_Session_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape} Create_Session_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Create_Session_Response & lingcat.methods.Create_Session_Response.$Shape;
+
+            /**
+             * Verifies a Create_Session_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Create_Session_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Create_Session_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Create_Session_Response;
+
+            /**
+             * Creates a plain object from a Create_Session_Response message. Also converts values to other types if specified.
+             * @param message Create_Session_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Create_Session_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Create_Session_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Create_Session_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Create_Session_Response {
+
+            /** Properties of a Create_Session_Response. */
+            interface $Properties {
+
+                /** Create_Session_Response sessionId */
+                sessionId?: (string|null);
+
+                /** Create_Session_Response deviceId */
+                deviceId?: (string|null);
+
+                /** Create_Session_Response refreshToken */
+                refreshToken?: (string|null);
+
+                /** Create_Session_Response expiresAt */
+                expiresAt?: (number|Long|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Create_Session_Response. */
+            type $Shape = lingcat.methods.Create_Session_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Refresh_Token_Request.
+         * @deprecated Use lingcat.methods.Refresh_Token_Request.$Properties instead.
+         */
+        interface IRefresh_Token_Request extends lingcat.methods.Refresh_Token_Request.$Properties {
+        }
+
+        /** Represents a Refresh_Token_Request. */
+        class Refresh_Token_Request {
+
+            /**
+             * Constructs a new Refresh_Token_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Refresh_Token_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Refresh_Token_Request refreshToken. */
+            refreshToken: string;
+
+            /**
+             * Creates a new Refresh_Token_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Refresh_Token_Request instance
+             */
+            static create(properties: lingcat.methods.Refresh_Token_Request.$Shape): lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape;
+            static create(properties?: lingcat.methods.Refresh_Token_Request.$Properties): lingcat.methods.Refresh_Token_Request;
+
+            /**
+             * Encodes the specified Refresh_Token_Request message. Does not implicitly {@link lingcat.methods.Refresh_Token_Request.verify|verify} messages.
+             * @param message Refresh_Token_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Refresh_Token_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Refresh_Token_Request message, length delimited. Does not implicitly {@link lingcat.methods.Refresh_Token_Request.verify|verify} messages.
+             * @param message Refresh_Token_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Refresh_Token_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Refresh_Token_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape} Refresh_Token_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape;
+
+            /**
+             * Decodes a Refresh_Token_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape} Refresh_Token_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Refresh_Token_Request & lingcat.methods.Refresh_Token_Request.$Shape;
+
+            /**
+             * Verifies a Refresh_Token_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Refresh_Token_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Refresh_Token_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Refresh_Token_Request;
+
+            /**
+             * Creates a plain object from a Refresh_Token_Request message. Also converts values to other types if specified.
+             * @param message Refresh_Token_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Refresh_Token_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Refresh_Token_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Refresh_Token_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Refresh_Token_Request {
+
+            /** Properties of a Refresh_Token_Request. */
+            interface $Properties {
+
+                /** Refresh_Token_Request refreshToken */
+                refreshToken?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Refresh_Token_Request. */
+            type $Shape = lingcat.methods.Refresh_Token_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Refresh_Token_Response.
+         * @deprecated Use lingcat.methods.Refresh_Token_Response.$Properties instead.
+         */
+        interface IRefresh_Token_Response extends lingcat.methods.Refresh_Token_Response.$Properties {
+        }
+
+        /** Represents a Refresh_Token_Response. */
+        class Refresh_Token_Response {
+
+            /**
+             * Constructs a new Refresh_Token_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Refresh_Token_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Refresh_Token_Response accessToken. */
+            accessToken: string;
+
+            /** Refresh_Token_Response refreshToken. */
+            refreshToken: string;
+
+            /** Refresh_Token_Response sessionId. */
+            sessionId: string;
+
+            /** Refresh_Token_Response deviceId. */
+            deviceId?: (string|null);
+
+            /** Refresh_Token_Response expiresAt. */
+            expiresAt: (number|Long);
+
+            /**
+             * Creates a new Refresh_Token_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Refresh_Token_Response instance
+             */
+            static create(properties: lingcat.methods.Refresh_Token_Response.$Shape): lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape;
+            static create(properties?: lingcat.methods.Refresh_Token_Response.$Properties): lingcat.methods.Refresh_Token_Response;
+
+            /**
+             * Encodes the specified Refresh_Token_Response message. Does not implicitly {@link lingcat.methods.Refresh_Token_Response.verify|verify} messages.
+             * @param message Refresh_Token_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Refresh_Token_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Refresh_Token_Response message, length delimited. Does not implicitly {@link lingcat.methods.Refresh_Token_Response.verify|verify} messages.
+             * @param message Refresh_Token_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Refresh_Token_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Refresh_Token_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape} Refresh_Token_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape;
+
+            /**
+             * Decodes a Refresh_Token_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape} Refresh_Token_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Refresh_Token_Response & lingcat.methods.Refresh_Token_Response.$Shape;
+
+            /**
+             * Verifies a Refresh_Token_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Refresh_Token_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Refresh_Token_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Refresh_Token_Response;
+
+            /**
+             * Creates a plain object from a Refresh_Token_Response message. Also converts values to other types if specified.
+             * @param message Refresh_Token_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Refresh_Token_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Refresh_Token_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Refresh_Token_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Refresh_Token_Response {
+
+            /** Properties of a Refresh_Token_Response. */
+            interface $Properties {
+
+                /** Refresh_Token_Response accessToken */
+                accessToken?: (string|null);
+
+                /** Refresh_Token_Response refreshToken */
+                refreshToken?: (string|null);
+
+                /** Refresh_Token_Response sessionId */
+                sessionId?: (string|null);
+
+                /** Refresh_Token_Response deviceId */
+                deviceId?: (string|null);
+
+                /** Refresh_Token_Response expiresAt */
+                expiresAt?: (number|Long|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Refresh_Token_Response. */
+            type $Shape = lingcat.methods.Refresh_Token_Response.$Properties;
+        }
+
+        /**
          * Properties of a Request_File_Upload_Request.
          * @deprecated Use lingcat.methods.Request_File_Upload_Request.$Properties instead.
          */

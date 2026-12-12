@@ -99,14 +99,31 @@ internal static class AuthService
         var client = await ConnectTrustedAsync(stored.Server, confirmTrust, cancellationToken, preferPinned: true).ConfigureAwait(false);
         try
         {
-            var connectionSessionId = NewConnectionSessionId();
+            var connectionSessionId = stored.SessionId ?? NewConnectionSessionId();
             var authorizedGeneration = client.ReconnectCount;
-            await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
-                stored.Token,
-                connectionSessionId)).ConfigureAwait(false);
+            User me;
+            try
+            {
+                await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
+                    stored.Token,
+                    connectionSessionId)).ConfigureAwait(false);
 
-            var me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
-                stored.Token)).ConfigureAwait(false);
+                me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
+                    stored.Token)).ConfigureAwait(false);
+            }
+            catch when (stored.RefreshToken is not null)
+            {
+                var refreshed = await UserApi.RefreshTokenAsync(client, new UserApi.RefreshTokenOptions(
+                    stored.RefreshToken)).ConfigureAwait(false);
+                stored.Token = refreshed.AccessToken;
+                stored.RefreshToken = refreshed.RefreshToken;
+                stored.SessionId = refreshed.SessionId;
+                await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
+                    refreshed.AccessToken,
+                    refreshed.SessionId)).ConfigureAwait(false);
+                me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
+                    refreshed.AccessToken)).ConfigureAwait(false);
+            }
 
             stored.Account = me.Username ?? stored.Account;
             stored.Nickname = me.Nickname;
@@ -137,9 +154,11 @@ internal static class AuthService
     {
         var connectionSessionId = NewConnectionSessionId();
         var authorizedGeneration = client.ReconnectCount;
+        var created = await UserApi.CreateSessionAsync(client, new UserApi.CreateSessionOptions(
+            token, connectionSessionId, DeviceId: connectionSessionId, DeviceName: "LingCat Desktop")).ConfigureAwait(false);
         await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
             token,
-            connectionSessionId)).ConfigureAwait(false);
+            created.SessionId)).ConfigureAwait(false);
 
         var me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
             token)).ConfigureAwait(false);
@@ -152,6 +171,8 @@ internal static class AuthService
             Account = me.Username ?? fallbackAccount,
             Nickname = me.Nickname,
             Token = token,
+            RefreshToken = created.RefreshToken,
+            SessionId = created.SessionId,
             LastUsedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         };
 

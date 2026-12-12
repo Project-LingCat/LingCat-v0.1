@@ -10,6 +10,10 @@ public class Methods {
     public static final int User_Registration_Response = 0x6;
     public static final int User_Login_Request = 0x7;
     public static final int User_Login_Response = 0x8;
+    public static final int Create_Session_Request = 0xb1;
+    public static final int Create_Session_Response = 0xb2;
+    public static final int Refresh_Token_Request = 0xb3;
+    public static final int Refresh_Token_Response = 0xb4;
     public static final int Request_File_Upload_Request = 0x9;
     public static final int Request_File_Upload_Response = 0x10;
     public static final int Authorize_Request = 0x11;

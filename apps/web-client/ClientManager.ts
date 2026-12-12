@@ -185,6 +185,10 @@ class ClientManagerImpl {
         account: string
         nickname: string
         token: string
+        refreshToken?: string
+        sessionId?: string
+        deviceId?: string
+        accessExpiresAt?: number
     }): LocalSession {
         const server = normalizeServerAddress(params.server)
         const session: LocalSession = {
@@ -194,6 +198,10 @@ class ClientManagerImpl {
             account: params.account,
             nickname: params.nickname,
             token: params.token,
+            refreshToken: params.refreshToken,
+            sessionId: params.sessionId,
+            deviceId: params.deviceId,
+            accessExpiresAt: params.accessExpiresAt,
             lastUsedAt: Date.now(),
         }
         this.commit(upsertSession(this.data, session))
@@ -214,6 +222,12 @@ class ClientManagerImpl {
     removeUserSession(key: string): void {
         this.commit(removeSession(this.data, key))
         if (getActiveSessionKey() === key) setActiveSessionKey(null)
+    }
+
+    updateSessionTokens(key: string, token: string, refreshToken?: string, accessExpiresAt?: number): void {
+        const s = getSession(this.data, key)
+        if (!s) return
+        this.commit(upsertSession(this.data, { ...s, token, refreshToken: refreshToken ?? s.refreshToken, accessExpiresAt }))
     }
 
     updateSessionDisplayInfo(key: string, account: string, nickname: string): void {

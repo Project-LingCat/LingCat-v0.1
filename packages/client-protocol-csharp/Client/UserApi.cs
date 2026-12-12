@@ -51,6 +51,67 @@ public static class UserApi
         return response.AccessToken;
     }
 
+    public sealed record CreateSessionOptions(
+        string AccessToken,
+        string SessionId,
+        string? DeviceId = null,
+        string? DeviceName = null,
+        int TimeoutMs = 20000);
+
+    public sealed record CreatedSession(string SessionId, string? DeviceId, string RefreshToken, ulong ExpiresAt);
+
+    /// <summary>登录后创建设备会话并获取 refresh token。</summary>
+    public static async Task<CreatedSession> CreateSessionAsync(
+        LingCatClient client,
+        CreateSessionOptions options)
+    {
+        var request = new ProtoMethods.Create_Session_Request
+        {
+            AccessToken = options.AccessToken,
+            SessionId = options.SessionId,
+        };
+        if (!string.IsNullOrWhiteSpace(options.DeviceId)) request.DeviceId = options.DeviceId;
+        if (!string.IsNullOrWhiteSpace(options.DeviceName)) request.DeviceName = options.DeviceName;
+
+        var response = await client.InvokeAndDecodeAsync(
+            Methods.Create_Session_Request,
+            request,
+            ProtoMethods.Create_Session_Response.Parser,
+            options.TimeoutMs).ConfigureAwait(false);
+
+        return new CreatedSession(response.SessionId, response.HasDeviceId ? response.DeviceId : null,
+            response.RefreshToken, response.ExpiresAt);
+    }
+
+    public sealed record RefreshTokenOptions(string RefreshToken, int TimeoutMs = 20000);
+
+    public sealed record RefreshedSession(
+        string AccessToken,
+        string RefreshToken,
+        string SessionId,
+        string? DeviceId,
+        ulong ExpiresAt);
+
+    /// <summary>使用 refresh token 换取新的访问令牌。</summary>
+    public static async Task<RefreshedSession> RefreshTokenAsync(
+        LingCatClient client,
+        RefreshTokenOptions options)
+    {
+        var request = new ProtoMethods.Refresh_Token_Request
+        {
+            RefreshToken = options.RefreshToken,
+        };
+
+        var response = await client.InvokeAndDecodeAsync(
+            Methods.Refresh_Token_Request,
+            request,
+            ProtoMethods.Refresh_Token_Response.Parser,
+            options.TimeoutMs).ConfigureAwait(false);
+
+        return new RefreshedSession(response.AccessToken, response.RefreshToken, response.SessionId,
+            response.HasDeviceId ? response.DeviceId : null, response.ExpiresAt);
+    }
+
     public sealed record AuthorizeOptions(string AccessToken, string SessionId, int TimeoutMs = 20000);
 
     /// <summary>验证访问令牌以接受客户端事件。</summary>

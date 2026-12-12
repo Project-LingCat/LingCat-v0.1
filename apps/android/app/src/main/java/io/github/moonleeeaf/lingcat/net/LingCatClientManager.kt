@@ -54,6 +54,8 @@ object LingCatClientManager {
         private set
     var currentUserId: String? = null
         private set
+    private var currentSessionId: String? = null
+    private var currentRefreshToken: String? = null
 
     private val _fileAccessToken = MutableStateFlow<String?>(null)
     val fileAccessToken: StateFlow<String?> = _fileAccessToken.asStateFlow()
@@ -111,22 +113,34 @@ object LingCatClientManager {
             // 只判断 isAuthorized 会让「旧 token 抢先授权」后新 token 被跳过。
             if (isAuthorized && authorizedToken == token) return@withLock true
 
+            var effectiveToken = token
             try {
-                // 1. 主 WS 授权
-                UserApi.authorize(client, token, UUID.randomUUID().toString())
+                // 1. 主 WS 授权；失败时尝试 refresh token
+                try {
+                    UserApi.authorize(client, effectiveToken, currentSessionId ?: UUID.randomUUID().toString())
+                } catch (e: Exception) {
+                    val refresh = currentRefreshToken ?: throw e
+                    val refreshed = UserApi.refreshToken(client, refresh)
+                    effectiveToken = refreshed.accessToken
+                    currentToken = effectiveToken
+                    currentRefreshToken = refreshed.refreshToken
+                    currentSessionId = refreshed.sessionId
+                    persistCurrentAccountTokens()
+                    UserApi.authorize(client, effectiveToken, currentSessionId!!)
+                }
 
                 // 授权期间可能已经切到别的连接，不要把这个结果写到新连接上
                 if (client !== _currentClient) return@withLock false
                 isAuthorized = true
-                authorizedToken = token
+                authorizedToken = effectiveToken
                 Log.d(TAG, "authorize success, userId=$currentUserId")
 
                 // 2. 同步等待首次获取 fileAccessToken
                 try {
-                    val newToken = FileApi.requestAccessUploadFileToken(client, token, null, 30_000L)
+                    val newToken = FileApi.requestAccessUploadFileToken(client, effectiveToken, null, 30_000L)
                     if (client === _currentClient) _fileAccessToken.value = newToken
                 } catch (e: Exception) {
-                    if (client === _currentClient) _fileAccessToken.value = token
+                    if (client === _currentClient) _fileAccessToken.value = effectiveToken
                 }
 
                 // 3. 拉取备注
@@ -134,7 +148,7 @@ object LingCatClientManager {
                 RemarksCache.fetchFromServer()
 
                 // 4. 开启后台定时任务
-                startFileTokenRefresh(client, token)
+                startFileTokenRefresh(client, effectiveToken)
 
                 // 5. 提前拉取 E2E 密钥状态：进入聊天页前就能判断锁图标 / 通知回复提示，
                 //    不必等到打开某个私聊。这里不阻塞授权流程。
@@ -151,6 +165,19 @@ object LingCatClientManager {
                 false
             }
         }
+    }
+
+    private fun persistCurrentAccountTokens() {
+        val server = currentServer ?: return
+        val token = currentToken ?: return
+        val account = AuthStorage.getAllAccounts(appContext).find {
+            it.userId == currentUserId && it.serverWsUrl == server.wsUrl
+        } ?: return
+        AuthStorage.saveAccount(appContext, account.copy(
+            token = token,
+            refreshToken = currentRefreshToken,
+            sessionId = currentSessionId,
+        ))
     }
 
     private fun startFileTokenRefresh(client: LingCatClient, token: String) {
@@ -197,7 +224,7 @@ object LingCatClientManager {
             // connect() 握手成功后的自动授权会读取 currentToken；
             // 如果这里还留着上一个账号的 token，新连接就会被授权成旧账号，
             // 表现为「切到叶叶后仍然收到月月的消息和通知」。
-            setAuthSession(account.token, account.userId)
+            setAuthSession(account.token, account.userId, account.sessionId, account.refreshToken)
             // 切换账号后再清空 E2E 内存状态：此前发出的旧账号请求会在写入前
             // 比对 currentUserId，从而被丢弃，不会把旧私钥 / 公钥带到新账号。
             E2EStateManager.reset()
@@ -264,9 +291,11 @@ object LingCatClientManager {
         if (currentServer?.wsUrl == server.wsUrl) disconnect()
     }
 
-    fun setAuthSession(token: String, userId: String?) {
+    fun setAuthSession(token: String, userId: String?, sessionId: String? = null, refreshToken: String? = null) {
         this.currentToken = token
         this.currentUserId = userId
+        this.currentSessionId = sessionId
+        this.currentRefreshToken = refreshToken
     }
 
     private var connectingDeferred: kotlinx.coroutines.Deferred<Result<Unit>>? = null
