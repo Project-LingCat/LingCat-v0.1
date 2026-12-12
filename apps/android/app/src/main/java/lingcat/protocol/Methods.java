@@ -29,6 +29,12 @@ public class Methods {
     public static final int Recall_Chat_Message_Request = 0xc1;
     public static final int Recall_Chat_Message_Response = 0xc2;
     public static final int Message_Recalled_Event = 0xc3;
+    public static final int List_Join_Requests_Request = 0xc4;
+    public static final int List_Join_Requests_Response = 0xc5;
+    public static final int Review_Join_Request_Request = 0xc6;
+    public static final int Review_Join_Request_Response = 0xc7;
+    public static final int Join_Requests_Changed_Event = 0xc8;
+    public static final int Join_Request_Reviewed_Event = 0xc9;
     public static final int Request_File_Upload_Request = 0x9;
     public static final int Request_File_Upload_Response = 0x10;
     public static final int Authorize_Request = 0x11;

@@ -3,6 +3,7 @@ using Aprillz.MewUI.Controls;
 using LingCat.ClientProtocol.Client;
 using LingCat_Desktop.Services;
 using MewUI.Material.Controls;
+using ProtoMethods = Lingcat.Methods;
 
 namespace LingCat_Desktop.Ui.Components;
 
@@ -28,6 +29,21 @@ internal static class JoinRequestsDialog
             });
 
         dialog.Action("刷新", "ic_arrow_downward.svg", Load);
+        Action<Package> listener = package =>
+        {
+            if (package.MethodId != Methods.Join_Requests_Changed_Event) return;
+            try
+            {
+                var changed = ProtoMethods.Join_Requests_Changed_Event.Parser.ParseFrom(package.Data);
+                if (changed.ChatId == chatId) UiThread.Post(Load);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"[入群申请] 事件解析失败：{ex.Message}");
+            }
+        };
+        auth.Client.AddOnReceiveListener(listener);
+        dialog.Window.Closed += () => auth.Client.RemoveOnReceiveListener(listener);
         dialog.Show(owner, Load);
     }
 

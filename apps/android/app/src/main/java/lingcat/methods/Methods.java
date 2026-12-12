@@ -30280,6 +30280,762 @@ public final class Methods {
     }
   }
 
+  public interface Join_Requests_Changed_EventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Join_Requests_Changed_Event)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string chat_id = 1;</code>
+     * @return The chatId.
+     */
+    java.lang.String getChatId();
+    /**
+     * <code>string chat_id = 1;</code>
+     * @return The bytes for chatId.
+     */
+    com.google.protobuf.ByteString
+        getChatIdBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Join_Requests_Changed_Event}
+   */
+  public  static final class Join_Requests_Changed_Event extends
+      com.google.protobuf.GeneratedMessageLite<
+          Join_Requests_Changed_Event, Join_Requests_Changed_Event.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Join_Requests_Changed_Event)
+      Join_Requests_Changed_EventOrBuilder {
+    private Join_Requests_Changed_Event() {
+      chatId_ = "";
+    }
+    public static final int CHAT_ID_FIELD_NUMBER = 1;
+    private java.lang.String chatId_;
+    /**
+     * <code>string chat_id = 1;</code>
+     * @return The chatId.
+     */
+    @java.lang.Override
+    public java.lang.String getChatId() {
+      return chatId_;
+    }
+    /**
+     * <code>string chat_id = 1;</code>
+     * @return The bytes for chatId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getChatIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(chatId_);
+    }
+    /**
+     * <code>string chat_id = 1;</code>
+     * @param value The chatId to set.
+     */
+    private void setChatId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      chatId_ = value;
+    }
+    /**
+     * <code>string chat_id = 1;</code>
+     */
+    private void clearChatId() {
+
+      chatId_ = getDefaultInstance().getChatId();
+    }
+    /**
+     * <code>string chat_id = 1;</code>
+     * @param value The bytes for chatId to set.
+     */
+    private void setChatIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      chatId_ = value.toStringUtf8();
+
+    }
+
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Join_Requests_Changed_Event prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Join_Requests_Changed_Event}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Join_Requests_Changed_Event, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Join_Requests_Changed_Event)
+        lingcat.methods.Methods.Join_Requests_Changed_EventOrBuilder {
+      // Construct using lingcat.methods.Methods.Join_Requests_Changed_Event.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string chat_id = 1;</code>
+       * @return The chatId.
+       */
+      @java.lang.Override
+      public java.lang.String getChatId() {
+        return instance.getChatId();
+      }
+      /**
+       * <code>string chat_id = 1;</code>
+       * @return The bytes for chatId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getChatIdBytes() {
+        return instance.getChatIdBytes();
+      }
+      /**
+       * <code>string chat_id = 1;</code>
+       * @param value The chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setChatId(value);
+        return this;
+      }
+      /**
+       * <code>string chat_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChatId() {
+        copyOnWrite();
+        instance.clearChatId();
+        return this;
+      }
+      /**
+       * <code>string chat_id = 1;</code>
+       * @param value The bytes for chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setChatIdBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Join_Requests_Changed_Event)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Join_Requests_Changed_Event();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "chatId_",
+            };
+            java.lang.String info =
+                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0000\u0000\u0001\u0208";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Join_Requests_Changed_Event> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Join_Requests_Changed_Event.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Join_Requests_Changed_Event>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Join_Requests_Changed_Event)
+    private static final lingcat.methods.Methods.Join_Requests_Changed_Event DEFAULT_INSTANCE;
+    static {
+      Join_Requests_Changed_Event defaultInstance = new Join_Requests_Changed_Event();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Join_Requests_Changed_Event.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Join_Requests_Changed_Event getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Join_Requests_Changed_Event> PARSER;
+
+    public static com.google.protobuf.Parser<Join_Requests_Changed_Event> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Join_Request_Reviewed_EventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Join_Request_Reviewed_Event)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string request_id = 1;</code>
+     * @return The requestId.
+     */
+    java.lang.String getRequestId();
+    /**
+     * <code>string request_id = 1;</code>
+     * @return The bytes for requestId.
+     */
+    com.google.protobuf.ByteString
+        getRequestIdBytes();
+
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The chatId.
+     */
+    java.lang.String getChatId();
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The bytes for chatId.
+     */
+    com.google.protobuf.ByteString
+        getChatIdBytes();
+
+    /**
+     * <code>bool approved = 3;</code>
+     * @return The approved.
+     */
+    boolean getApproved();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Join_Request_Reviewed_Event}
+   */
+  public  static final class Join_Request_Reviewed_Event extends
+      com.google.protobuf.GeneratedMessageLite<
+          Join_Request_Reviewed_Event, Join_Request_Reviewed_Event.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Join_Request_Reviewed_Event)
+      Join_Request_Reviewed_EventOrBuilder {
+    private Join_Request_Reviewed_Event() {
+      requestId_ = "";
+      chatId_ = "";
+    }
+    public static final int REQUEST_ID_FIELD_NUMBER = 1;
+    private java.lang.String requestId_;
+    /**
+     * <code>string request_id = 1;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public java.lang.String getRequestId() {
+      return requestId_;
+    }
+    /**
+     * <code>string request_id = 1;</code>
+     * @return The bytes for requestId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRequestIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(requestId_);
+    }
+    /**
+     * <code>string request_id = 1;</code>
+     * @param value The requestId to set.
+     */
+    private void setRequestId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      requestId_ = value;
+    }
+    /**
+     * <code>string request_id = 1;</code>
+     */
+    private void clearRequestId() {
+
+      requestId_ = getDefaultInstance().getRequestId();
+    }
+    /**
+     * <code>string request_id = 1;</code>
+     * @param value The bytes for requestId to set.
+     */
+    private void setRequestIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      requestId_ = value.toStringUtf8();
+
+    }
+
+    public static final int CHAT_ID_FIELD_NUMBER = 2;
+    private java.lang.String chatId_;
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The chatId.
+     */
+    @java.lang.Override
+    public java.lang.String getChatId() {
+      return chatId_;
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The bytes for chatId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getChatIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(chatId_);
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     * @param value The chatId to set.
+     */
+    private void setChatId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      chatId_ = value;
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     */
+    private void clearChatId() {
+
+      chatId_ = getDefaultInstance().getChatId();
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     * @param value The bytes for chatId to set.
+     */
+    private void setChatIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      chatId_ = value.toStringUtf8();
+
+    }
+
+    public static final int APPROVED_FIELD_NUMBER = 3;
+    private boolean approved_;
+    /**
+     * <code>bool approved = 3;</code>
+     * @return The approved.
+     */
+    @java.lang.Override
+    public boolean getApproved() {
+      return approved_;
+    }
+    /**
+     * <code>bool approved = 3;</code>
+     * @param value The approved to set.
+     */
+    private void setApproved(boolean value) {
+
+      approved_ = value;
+    }
+    /**
+     * <code>bool approved = 3;</code>
+     */
+    private void clearApproved() {
+
+      approved_ = false;
+    }
+
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Join_Request_Reviewed_Event prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Join_Request_Reviewed_Event}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Join_Request_Reviewed_Event, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Join_Request_Reviewed_Event)
+        lingcat.methods.Methods.Join_Request_Reviewed_EventOrBuilder {
+      // Construct using lingcat.methods.Methods.Join_Request_Reviewed_Event.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string request_id = 1;</code>
+       * @return The requestId.
+       */
+      @java.lang.Override
+      public java.lang.String getRequestId() {
+        return instance.getRequestId();
+      }
+      /**
+       * <code>string request_id = 1;</code>
+       * @return The bytes for requestId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getRequestIdBytes() {
+        return instance.getRequestIdBytes();
+      }
+      /**
+       * <code>string request_id = 1;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setRequestId(value);
+        return this;
+      }
+      /**
+       * <code>string request_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        copyOnWrite();
+        instance.clearRequestId();
+        return this;
+      }
+      /**
+       * <code>string request_id = 1;</code>
+       * @param value The bytes for requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setRequestIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string chat_id = 2;</code>
+       * @return The chatId.
+       */
+      @java.lang.Override
+      public java.lang.String getChatId() {
+        return instance.getChatId();
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @return The bytes for chatId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getChatIdBytes() {
+        return instance.getChatIdBytes();
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @param value The chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setChatId(value);
+        return this;
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChatId() {
+        copyOnWrite();
+        instance.clearChatId();
+        return this;
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @param value The bytes for chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setChatIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>bool approved = 3;</code>
+       * @return The approved.
+       */
+      @java.lang.Override
+      public boolean getApproved() {
+        return instance.getApproved();
+      }
+      /**
+       * <code>bool approved = 3;</code>
+       * @param value The approved to set.
+       * @return This builder for chaining.
+       */
+      public Builder setApproved(boolean value) {
+        copyOnWrite();
+        instance.setApproved(value);
+        return this;
+      }
+      /**
+       * <code>bool approved = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearApproved() {
+        copyOnWrite();
+        instance.clearApproved();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Join_Request_Reviewed_Event)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Join_Request_Reviewed_Event();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "requestId_",
+              "chatId_",
+              "approved_",
+            };
+            java.lang.String info =
+                "\u0000\u0003\u0000\u0000\u0001\u0003\u0003\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "\u0003\u0007";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Join_Request_Reviewed_Event> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Join_Request_Reviewed_Event.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Join_Request_Reviewed_Event>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Join_Request_Reviewed_Event)
+    private static final lingcat.methods.Methods.Join_Request_Reviewed_Event DEFAULT_INSTANCE;
+    static {
+      Join_Request_Reviewed_Event defaultInstance = new Join_Request_Reviewed_Event();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Join_Request_Reviewed_Event.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Join_Request_Reviewed_Event getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Join_Request_Reviewed_Event> PARSER;
+
+    public static com.google.protobuf.Parser<Join_Request_Reviewed_Event> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
   public interface Remove_Chat_Member_RequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:lingcat.methods.Remove_Chat_Member_Request)
       com.google.protobuf.MessageLiteOrBuilder {

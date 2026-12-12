@@ -2,12 +2,13 @@ using Aprillz.MewUI;
 using Aprillz.MewUI.Controls;
 using LingCat.ClientProtocol.Client;
 using LingCat_Desktop.Services;
+using MewUI.Material.Controls;
 
 namespace LingCat_Desktop.Ui.Components;
 
 internal static class NotificationDialog
 {
-    public static void Open(Window owner, AuthSession auth, Action<uint> onUnreadChanged)
+    public static void Open(Window owner, AuthSession auth, Action<uint> onUnreadChanged, Action<string>? openChat = null)
     {
         var dialog = new ProfileDialog("通知");
         var unread = 0u;
@@ -28,7 +29,16 @@ internal static class NotificationDialog
                 }
                 foreach (var item in page.Notifications)
                 {
-                    dialog.Add(BuildRow(item));
+                    dialog.Add(BuildRow(item, () =>
+                    {
+                        if (item.ChatId is not { } chatId) return;
+                        dialog.Window.Close();
+                        Application.Current?.Dispatcher?.BeginInvoke(() =>
+                        {
+                            if (item.Type == "join_request") JoinRequestsDialog.Open(owner, auth, chatId);
+                            else if (item.Type == "join_result") openChat?.Invoke(chatId);
+                        });
+                    }));
                     dialog.Add(UiFactory.DividerLine(false).Margin(0, 2, 0, 2));
                 }
                 dialog.SetStatus(unread > 0 ? $"{unread} 条未读" : "全部已读");
@@ -49,7 +59,7 @@ internal static class NotificationDialog
         dialog.Show(owner, Load);
     }
 
-    private static UIElement BuildRow(NotificationApi.NotificationItem item)
+    private static UIElement BuildRow(NotificationApi.NotificationItem item, Action onClick)
     {
         var title = new StackPanel { Orientation = Orientation.Horizontal }.Spacing(6);
         if (item.IsUnread)
@@ -71,6 +81,8 @@ internal static class NotificationDialog
             .FontSize(10)
             .Foreground(UiTheme.TextMuted);
 
-        return new StackPanel().Spacing(3).Padding(8, 6).Children(title, body, time);
+        var content = new StackPanel().Spacing(3).Padding(8, 6).Children(title, body, time);
+        if (item.ChatId is null) return content;
+        return new TextButton { Content = content }.Padding(0).OnClick(onClick);
     }
 }

@@ -15,6 +15,36 @@ import { IChatAdminToProtoAdmin, IUserToProtoUser } from "../chat/protoMapping.t
 import { NotificationService } from "../notifications/index.ts"
 
 
+async function approversOf(chat_id: string) {
+    const admins = await ChatAdminLinker.queryAdminsOfChat(chat_id)
+    return admins.filter(admin => {
+        if (admin.role === 'owner') return true
+        try { return JSON.parse(admin.permissions || '{}').approve === true } catch { return false }
+    })
+}
+
+function broadcastChanged(connections: ConnectionRegistry, chat_id: string, users: { id: string }[]) {
+    for (const user of users) {
+        broadcastToUserClients(connections, user.id, func => func(Package.encode({
+            method_id: Methods.Join_Requests_Changed_Event,
+            flags: 0,
+            data: LingCatProto.methods.Join_Requests_Changed_Event.encode({ chatId: chat_id }).finish()
+        })))
+    }
+}
+
+function broadcastReviewed(connections: ConnectionRegistry, user_id: string, request_id: string, chat_id: string, approved: boolean) {
+    broadcastToUserClients(connections, user_id, func => func(Package.encode({
+        method_id: Methods.Join_Request_Reviewed_Event,
+        flags: 0,
+        data: LingCatProto.methods.Join_Request_Reviewed_Event.encode({
+            requestId: request_id,
+            chatId: chat_id,
+            approved,
+        }).finish()
+    })))
+}
+
 function joinMessage(nickname: string, user_id: string) {
     return {
         text: `@${nickname} 加入了对话`,
@@ -104,16 +134,15 @@ case Methods.Create_Group_Request: {
                     const request = await JoinRequestDataBase.submit(chat.id, user_id, data.answer?.trim() || null)
                     const nickname = (await UserDataBase.queryUserById(user_id))?.nickname ?? user_id
                     const title = chat.title || chat.chat_unique || chat.id
-                    const admins = await ChatAdminLinker.queryAdminsOfChat(chat.id)
-                    await Promise.all(admins
-                        .filter(admin => admin.role === 'owner' || JSON.parse(admin.permissions || '{}').approve === true)
-                        .map(admin => NotificationService.create(
-                            admin.id,
-                            'join_request',
-                            '入群申请',
-                            `${nickname} 申请加入「${title}」`,
-                            chat.id,
-                        )))
+                    const approvers = await approversOf(chat.id)
+                    await Promise.all(approvers.map(admin => NotificationService.create(
+                        admin.id,
+                        'join_request',
+                        '入群申请',
+                        `${nickname} 申请加入「${title}」`,
+                        chat.id,
+                    )))
+                    broadcastChanged(connections, chat.id, approvers)
                     sendPackage(Package.encode({
                         method_id: Methods.Join_Chat_Response,
                         flags: 0,
@@ -209,6 +238,7 @@ case Methods.Create_Group_Request: {
                 }
 
                 const title = chat.title || chat.chat_unique || chat.id
+                const approvers = await approversOf(chat.id)
                 if (data.approve) {
                     if (!await UserChatLinker.isUserChatLinked(request.user_id, chat.id)) {
                         await UserChatLinker.linkUserAndChat(request.user_id, chat.id)
@@ -250,6 +280,7 @@ case Methods.Create_Group_Request: {
                         `你已加入「${title}」`,
                         chat.id,
                     )
+                    broadcastReviewed(connections, request.user_id, request.id, chat.id, true)
                 } else {
                     await JoinRequestDataBase.review(request.id, 'rejected', operator_id)
                     await NotificationService.create(
@@ -259,7 +290,9 @@ case Methods.Create_Group_Request: {
                         `「${title}」的管理员拒绝了你的加入申请`,
                         chat.id,
                     )
+                    broadcastReviewed(connections, request.user_id, request.id, chat.id, false)
                 }
+                broadcastChanged(connections, chat.id, approvers)
 
                 sendPackage(Package.encode({
                     method_id: Methods.Review_Join_Request_Response,

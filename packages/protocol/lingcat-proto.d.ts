@@ -11778,6 +11778,252 @@ export namespace lingcat {
         }
 
         /**
+         * Properties of a Join_Requests_Changed_Event.
+         * @deprecated Use lingcat.methods.Join_Requests_Changed_Event.$Properties instead.
+         */
+        interface IJoin_Requests_Changed_Event extends lingcat.methods.Join_Requests_Changed_Event.$Properties {
+        }
+
+        /** Represents a Join_Requests_Changed_Event. */
+        class Join_Requests_Changed_Event {
+
+            /**
+             * Constructs a new Join_Requests_Changed_Event.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Join_Requests_Changed_Event.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Join_Requests_Changed_Event chatId. */
+            chatId: string;
+
+            /**
+             * Creates a new Join_Requests_Changed_Event instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Join_Requests_Changed_Event instance
+             */
+            static create(properties: lingcat.methods.Join_Requests_Changed_Event.$Shape): lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape;
+            static create(properties?: lingcat.methods.Join_Requests_Changed_Event.$Properties): lingcat.methods.Join_Requests_Changed_Event;
+
+            /**
+             * Encodes the specified Join_Requests_Changed_Event message. Does not implicitly {@link lingcat.methods.Join_Requests_Changed_Event.verify|verify} messages.
+             * @param message Join_Requests_Changed_Event message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Join_Requests_Changed_Event.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Join_Requests_Changed_Event message, length delimited. Does not implicitly {@link lingcat.methods.Join_Requests_Changed_Event.verify|verify} messages.
+             * @param message Join_Requests_Changed_Event message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Join_Requests_Changed_Event.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Join_Requests_Changed_Event message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape} Join_Requests_Changed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape;
+
+            /**
+             * Decodes a Join_Requests_Changed_Event message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape} Join_Requests_Changed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape;
+
+            /**
+             * Verifies a Join_Requests_Changed_Event message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Join_Requests_Changed_Event message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Join_Requests_Changed_Event
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Join_Requests_Changed_Event;
+
+            /**
+             * Creates a plain object from a Join_Requests_Changed_Event message. Also converts values to other types if specified.
+             * @param message Join_Requests_Changed_Event
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Join_Requests_Changed_Event, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Join_Requests_Changed_Event to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Join_Requests_Changed_Event
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Join_Requests_Changed_Event {
+
+            /** Properties of a Join_Requests_Changed_Event. */
+            interface $Properties {
+
+                /** Join_Requests_Changed_Event chatId */
+                chatId?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Join_Requests_Changed_Event. */
+            type $Shape = lingcat.methods.Join_Requests_Changed_Event.$Properties;
+        }
+
+        /**
+         * Properties of a Join_Request_Reviewed_Event.
+         * @deprecated Use lingcat.methods.Join_Request_Reviewed_Event.$Properties instead.
+         */
+        interface IJoin_Request_Reviewed_Event extends lingcat.methods.Join_Request_Reviewed_Event.$Properties {
+        }
+
+        /** Represents a Join_Request_Reviewed_Event. */
+        class Join_Request_Reviewed_Event {
+
+            /**
+             * Constructs a new Join_Request_Reviewed_Event.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Join_Request_Reviewed_Event.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Join_Request_Reviewed_Event requestId. */
+            requestId: string;
+
+            /** Join_Request_Reviewed_Event chatId. */
+            chatId: string;
+
+            /** Join_Request_Reviewed_Event approved. */
+            approved: boolean;
+
+            /**
+             * Creates a new Join_Request_Reviewed_Event instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Join_Request_Reviewed_Event instance
+             */
+            static create(properties: lingcat.methods.Join_Request_Reviewed_Event.$Shape): lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape;
+            static create(properties?: lingcat.methods.Join_Request_Reviewed_Event.$Properties): lingcat.methods.Join_Request_Reviewed_Event;
+
+            /**
+             * Encodes the specified Join_Request_Reviewed_Event message. Does not implicitly {@link lingcat.methods.Join_Request_Reviewed_Event.verify|verify} messages.
+             * @param message Join_Request_Reviewed_Event message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Join_Request_Reviewed_Event.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Join_Request_Reviewed_Event message, length delimited. Does not implicitly {@link lingcat.methods.Join_Request_Reviewed_Event.verify|verify} messages.
+             * @param message Join_Request_Reviewed_Event message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Join_Request_Reviewed_Event.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Join_Request_Reviewed_Event message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape} Join_Request_Reviewed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape;
+
+            /**
+             * Decodes a Join_Request_Reviewed_Event message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape} Join_Request_Reviewed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape;
+
+            /**
+             * Verifies a Join_Request_Reviewed_Event message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Join_Request_Reviewed_Event message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Join_Request_Reviewed_Event
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Join_Request_Reviewed_Event;
+
+            /**
+             * Creates a plain object from a Join_Request_Reviewed_Event message. Also converts values to other types if specified.
+             * @param message Join_Request_Reviewed_Event
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Join_Request_Reviewed_Event, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Join_Request_Reviewed_Event to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Join_Request_Reviewed_Event
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Join_Request_Reviewed_Event {
+
+            /** Properties of a Join_Request_Reviewed_Event. */
+            interface $Properties {
+
+                /** Join_Request_Reviewed_Event requestId */
+                requestId?: (string|null);
+
+                /** Join_Request_Reviewed_Event chatId */
+                chatId?: (string|null);
+
+                /** Join_Request_Reviewed_Event approved */
+                approved?: (boolean|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Join_Request_Reviewed_Event. */
+            type $Shape = lingcat.methods.Join_Request_Reviewed_Event.$Properties;
+        }
+
+        /**
          * Properties of a Remove_Chat_Member_Request.
          * @deprecated Use lingcat.methods.Remove_Chat_Member_Request.$Properties instead.
          */

@@ -3,7 +3,7 @@ import { ChatApi } from 'lingcat-client-protocol'
 import ClientManager from '../../ClientManager.ts'
 import tipError from '../tipError.ts'
 import showSnackbar from '../showSnackbar.ts'
-import type { IChat } from 'lingcat-protocol'
+import { LingCatProto, Methods, type IChat, type Package } from 'lingcat-protocol'
 
 export interface JoinChatPromptProps {
     chat: IChat
@@ -24,6 +24,25 @@ export function JoinChatPrompt({ chat, onJoined }: JoinChatPromptProps) {
     }, [chat.settings])
     const canJoin = settings.allow_join === true
     const needsApproval = settings.join_approval === true
+
+    React.useEffect(() => {
+        const client = ClientManager.getActiveClient()
+        if (!client) return
+        const listener = (pkg: Package) => {
+            if (pkg.method_id !== Methods.Join_Request_Reviewed_Event) return
+            const raw = LingCatProto.methods.Join_Request_Reviewed_Event.decode(pkg.data)
+            if (raw.chatId !== chat.id) return
+            setPending(false)
+            if (raw.approved) {
+                showSnackbar({ message: '入群申请已通过' })
+                onJoined?.()
+            } else {
+                showSnackbar({ message: '入群申请被拒绝' })
+            }
+        }
+        client.addOnReceiveListener(listener)
+        return () => client.removeOnReceiveListener(listener)
+    }, [chat.id, onJoined])
 
     const handleJoin = async () => {
         if (submitting || pending) return

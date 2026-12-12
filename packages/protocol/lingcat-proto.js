@@ -31189,6 +31189,615 @@ export const lingcat = $root.lingcat = (() => {
             return Review_Join_Request_Response;
         })();
 
+        methods.Join_Requests_Changed_Event = (function() {
+
+            /**
+             * Properties of a Join_Requests_Changed_Event.
+             * @typedef {Object} lingcat.methods.Join_Requests_Changed_Event.$Properties
+             * @property {string|null} [chatId] Join_Requests_Changed_Event chatId
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Join_Requests_Changed_Event.
+             * @memberof lingcat.methods
+             * @interface IJoin_Requests_Changed_Event
+             * @augments lingcat.methods.Join_Requests_Changed_Event.$Properties
+             * @deprecated Use lingcat.methods.Join_Requests_Changed_Event.$Properties instead.
+             */
+
+            /**
+             * Shape of a Join_Requests_Changed_Event.
+             * @typedef {lingcat.methods.Join_Requests_Changed_Event.$Properties} lingcat.methods.Join_Requests_Changed_Event.$Shape
+             */
+
+            /**
+             * Constructs a new Join_Requests_Changed_Event.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Join_Requests_Changed_Event.
+             * @constructor
+             * @param {lingcat.methods.Join_Requests_Changed_Event.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Join_Requests_Changed_Event = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Join_Requests_Changed_Event chatId.
+             * @member {string} chatId
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @instance
+             */
+            Join_Requests_Changed_Event.prototype.chatId = "";
+
+            /**
+             * Creates a new Join_Requests_Changed_Event instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {lingcat.methods.Join_Requests_Changed_Event.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Join_Requests_Changed_Event} Join_Requests_Changed_Event instance
+             * @type {{
+             *   (properties: lingcat.methods.Join_Requests_Changed_Event.$Shape): lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape;
+             *   (properties?: lingcat.methods.Join_Requests_Changed_Event.$Properties): lingcat.methods.Join_Requests_Changed_Event;
+             * }}
+             */
+            Join_Requests_Changed_Event.create = function(properties) {
+                return new Join_Requests_Changed_Event(properties);
+            };
+
+            /**
+             * Encodes the specified Join_Requests_Changed_Event message. Does not implicitly {@link lingcat.methods.Join_Requests_Changed_Event.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {lingcat.methods.Join_Requests_Changed_Event.$Properties} message Join_Requests_Changed_Event message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Join_Requests_Changed_Event.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId") && message.chatId !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.chatId);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Join_Requests_Changed_Event message, length delimited. Does not implicitly {@link lingcat.methods.Join_Requests_Changed_Event.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {lingcat.methods.Join_Requests_Changed_Event.$Properties} message Join_Requests_Changed_Event message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Join_Requests_Changed_Event.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Join_Requests_Changed_Event message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape} Join_Requests_Changed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Join_Requests_Changed_Event.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Join_Requests_Changed_Event();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.chatId = value;
+                            else
+                                delete message.chatId;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Join_Requests_Changed_Event message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Join_Requests_Changed_Event & lingcat.methods.Join_Requests_Changed_Event.$Shape} Join_Requests_Changed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Join_Requests_Changed_Event.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Join_Requests_Changed_Event message.
+             * @function verify
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Join_Requests_Changed_Event.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                return null;
+            };
+
+            /**
+             * Creates a Join_Requests_Changed_Event message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Join_Requests_Changed_Event} Join_Requests_Changed_Event
+             */
+            Join_Requests_Changed_Event.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Join_Requests_Changed_Event)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Join_Requests_Changed_Event: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Join_Requests_Changed_Event();
+                if (object.chatId != null)
+                    if (typeof object.chatId !== "string" || object.chatId.length)
+                        message.chatId = $String(object.chatId);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Join_Requests_Changed_Event message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {lingcat.methods.Join_Requests_Changed_Event} message Join_Requests_Changed_Event
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Join_Requests_Changed_Event.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.chatId = "";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                return object;
+            };
+
+            /**
+             * Converts this Join_Requests_Changed_Event to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Join_Requests_Changed_Event.prototype.toJSON = function() {
+                return Join_Requests_Changed_Event.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Join_Requests_Changed_Event
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Join_Requests_Changed_Event
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Join_Requests_Changed_Event.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Join_Requests_Changed_Event";
+            };
+
+            return Join_Requests_Changed_Event;
+        })();
+
+        methods.Join_Request_Reviewed_Event = (function() {
+
+            /**
+             * Properties of a Join_Request_Reviewed_Event.
+             * @typedef {Object} lingcat.methods.Join_Request_Reviewed_Event.$Properties
+             * @property {string|null} [requestId] Join_Request_Reviewed_Event requestId
+             * @property {string|null} [chatId] Join_Request_Reviewed_Event chatId
+             * @property {boolean|null} [approved] Join_Request_Reviewed_Event approved
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Join_Request_Reviewed_Event.
+             * @memberof lingcat.methods
+             * @interface IJoin_Request_Reviewed_Event
+             * @augments lingcat.methods.Join_Request_Reviewed_Event.$Properties
+             * @deprecated Use lingcat.methods.Join_Request_Reviewed_Event.$Properties instead.
+             */
+
+            /**
+             * Shape of a Join_Request_Reviewed_Event.
+             * @typedef {lingcat.methods.Join_Request_Reviewed_Event.$Properties} lingcat.methods.Join_Request_Reviewed_Event.$Shape
+             */
+
+            /**
+             * Constructs a new Join_Request_Reviewed_Event.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Join_Request_Reviewed_Event.
+             * @constructor
+             * @param {lingcat.methods.Join_Request_Reviewed_Event.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Join_Request_Reviewed_Event = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Join_Request_Reviewed_Event requestId.
+             * @member {string} requestId
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @instance
+             */
+            Join_Request_Reviewed_Event.prototype.requestId = "";
+
+            /**
+             * Join_Request_Reviewed_Event chatId.
+             * @member {string} chatId
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @instance
+             */
+            Join_Request_Reviewed_Event.prototype.chatId = "";
+
+            /**
+             * Join_Request_Reviewed_Event approved.
+             * @member {boolean} approved
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @instance
+             */
+            Join_Request_Reviewed_Event.prototype.approved = false;
+
+            /**
+             * Creates a new Join_Request_Reviewed_Event instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {lingcat.methods.Join_Request_Reviewed_Event.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Join_Request_Reviewed_Event} Join_Request_Reviewed_Event instance
+             * @type {{
+             *   (properties: lingcat.methods.Join_Request_Reviewed_Event.$Shape): lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape;
+             *   (properties?: lingcat.methods.Join_Request_Reviewed_Event.$Properties): lingcat.methods.Join_Request_Reviewed_Event;
+             * }}
+             */
+            Join_Request_Reviewed_Event.create = function(properties) {
+                return new Join_Request_Reviewed_Event(properties);
+            };
+
+            /**
+             * Encodes the specified Join_Request_Reviewed_Event message. Does not implicitly {@link lingcat.methods.Join_Request_Reviewed_Event.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {lingcat.methods.Join_Request_Reviewed_Event.$Properties} message Join_Request_Reviewed_Event message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Join_Request_Reviewed_Event.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.requestId != null && $Object.hasOwnProperty.call(message, "requestId") && message.requestId !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.requestId);
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId") && message.chatId !== "")
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.chatId);
+                if (message.approved != null && $Object.hasOwnProperty.call(message, "approved") && message.approved !== false)
+                    writer.uint32(/* id 3, wireType 0 =*/24).bool(message.approved);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Join_Request_Reviewed_Event message, length delimited. Does not implicitly {@link lingcat.methods.Join_Request_Reviewed_Event.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {lingcat.methods.Join_Request_Reviewed_Event.$Properties} message Join_Request_Reviewed_Event message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Join_Request_Reviewed_Event.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Join_Request_Reviewed_Event message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape} Join_Request_Reviewed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Join_Request_Reviewed_Event.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Join_Request_Reviewed_Event();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.requestId = value;
+                            else
+                                delete message.requestId;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.chatId = value;
+                            else
+                                delete message.chatId;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.bool())
+                                message.approved = value;
+                            else
+                                delete message.approved;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Join_Request_Reviewed_Event message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Join_Request_Reviewed_Event & lingcat.methods.Join_Request_Reviewed_Event.$Shape} Join_Request_Reviewed_Event
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Join_Request_Reviewed_Event.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Join_Request_Reviewed_Event message.
+             * @function verify
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Join_Request_Reviewed_Event.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.requestId != null && $Object.hasOwnProperty.call(message, "requestId"))
+                    if (!$util.isString(message.requestId))
+                        return "requestId: string expected";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                if (message.approved != null && $Object.hasOwnProperty.call(message, "approved"))
+                    if (typeof message.approved !== "boolean")
+                        return "approved: boolean expected";
+                return null;
+            };
+
+            /**
+             * Creates a Join_Request_Reviewed_Event message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Join_Request_Reviewed_Event} Join_Request_Reviewed_Event
+             */
+            Join_Request_Reviewed_Event.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Join_Request_Reviewed_Event)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Join_Request_Reviewed_Event: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Join_Request_Reviewed_Event();
+                if (object.requestId != null)
+                    if (typeof object.requestId !== "string" || object.requestId.length)
+                        message.requestId = $String(object.requestId);
+                if (object.chatId != null)
+                    if (typeof object.chatId !== "string" || object.chatId.length)
+                        message.chatId = $String(object.chatId);
+                if (object.approved != null)
+                    if (object.approved)
+                        message.approved = $Boolean(object.approved);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Join_Request_Reviewed_Event message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {lingcat.methods.Join_Request_Reviewed_Event} message Join_Request_Reviewed_Event
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Join_Request_Reviewed_Event.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.requestId = "";
+                    object.chatId = "";
+                    object.approved = false;
+                }
+                if (message.requestId != null && $Object.hasOwnProperty.call(message, "requestId"))
+                    object.requestId = message.requestId;
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                if (message.approved != null && $Object.hasOwnProperty.call(message, "approved"))
+                    object.approved = message.approved;
+                return object;
+            };
+
+            /**
+             * Converts this Join_Request_Reviewed_Event to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Join_Request_Reviewed_Event.prototype.toJSON = function() {
+                return Join_Request_Reviewed_Event.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Join_Request_Reviewed_Event
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Join_Request_Reviewed_Event
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Join_Request_Reviewed_Event.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Join_Request_Reviewed_Event";
+            };
+
+            return Join_Request_Reviewed_Event;
+        })();
+
         methods.Remove_Chat_Member_Request = (function() {
 
             /**

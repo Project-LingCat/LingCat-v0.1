@@ -387,6 +387,16 @@ message Review_Join_Request_Response {
     bool approved = 1;
 }
 
+message Join_Requests_Changed_Event {
+    string chat_id = 1;
+}
+
+message Join_Request_Reviewed_Event {
+    string request_id = 1;
+    string chat_id = 2;
+    bool approved = 3;
+}
+
 message Remove_Chat_Member_Request {
     string access_token = 1;
     string chat_id = 2;

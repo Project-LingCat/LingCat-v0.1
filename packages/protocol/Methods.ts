@@ -123,6 +123,8 @@ export default class Methods {
     static List_Join_Requests_Response = 0xc5
     static Review_Join_Request_Request = 0xc6
     static Review_Join_Request_Response = 0xc7
+    static Join_Requests_Changed_Event = 0xc8
+    static Join_Request_Reviewed_Event = 0xc9
 
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f

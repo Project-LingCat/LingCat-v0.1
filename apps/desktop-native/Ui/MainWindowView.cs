@@ -660,6 +660,16 @@ internal sealed partial class MainWindowView : Grid
         }
     }
 
+    private void OpenChatById(string chatId)
+    {
+        if (_chats.Find(chat => chat.Id == chatId) is not { } chat) return;
+        _selectedChatId = chat.Id;
+        _chatList?.SelectChat(chat.Id);
+        _chatPage?.SetChat(chat);
+        if (!chat.HistoryInitialized || (!chat.InHistoryWindow && chat.LastMessageId > (chat.Messages.LastOrDefault()?.Id ?? 0)))
+            _ = LoadHistoryAsync(chat);
+    }
+
     private async Task RefreshNotificationUnreadAsync()
     {
         try
@@ -715,7 +725,7 @@ internal sealed partial class MainWindowView : Grid
                 {
                     _notificationUnread = (int)count;
                     sidebar.SetNotificationUnread(_notificationUnread);
-                });
+                }, OpenChatById);
         };
         sidebar.OpenChatRequested += () =>
         {

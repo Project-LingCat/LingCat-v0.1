@@ -148,6 +148,33 @@ class ChatViewModel : ViewModel() {
                             Log.e(TAG, "parse recall event failed", e)
                         }
                     }
+                    Methods.Join_Request_Reviewed_Event -> {
+                        try {
+                            val ev = lingcat.methods.Methods.Join_Request_Reviewed_Event.parseFrom(pkg.data)
+                            if (ev.chatId == currentChatId) {
+                                if (ev.approved) {
+                                    _uiState.value = _uiState.value.copy(
+                                        joinPending = false,
+                                        isJoining = false,
+                                        isMember = true,
+                                        messages = emptyList(),
+                                        isLoading = true,
+                                    )
+                                    historyRequestedFor = null
+                                    ensureHistoryLoaded(ev.chatId)
+                                    fetchChatInfo(ev.chatId)
+                                } else {
+                                    _uiState.value = _uiState.value.copy(
+                                        joinPending = false,
+                                        isJoining = false,
+                                        errorMsg = uiText(R.string.join_requests_rejected),
+                                    )
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Log.e(TAG, "parse join review event failed", e)
+                        }
+                    }
                     // ★ 新增：监听消息编辑事件
                     Methods.Message_Edited_Event -> {
                         try {

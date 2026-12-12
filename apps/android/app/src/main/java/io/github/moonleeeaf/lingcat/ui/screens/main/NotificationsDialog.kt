@@ -2,6 +2,7 @@ package io.github.moonleeeaf.lingcat.ui.screens.main
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
@@ -14,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import io.github.moonleeeaf.lingcat.R
 import io.github.moonleeeaf.lingcat.net.LingCatClientManager
 import io.github.moonleeeaf.lingcat.ui.Feedback
+import io.github.moonleeeaf.lingcat.ui.screens.chat.JoinRequestsDialog
 import io.github.moonleeeaf.lingcat.ui.uiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,6 +31,7 @@ fun NotificationsDialog(onDismiss: () -> Unit) {
     var items by remember { mutableStateOf<List<NotificationApi.NotificationItem>>(emptyList()) }
     var unread by remember { mutableStateOf(0L) }
     var loading by remember { mutableStateOf(true) }
+    var joinRequestsChatId by remember { mutableStateOf<String?>(null) }
 
     fun refresh() {
         val client = LingCatClientManager.currentClient
@@ -69,6 +72,9 @@ fun NotificationsDialog(onDismiss: () -> Unit) {
                 LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(items, key = { it.id }) { item ->
                         ListItem(
+                            modifier = Modifier.clickable(enabled = item.type == "join_request" && item.chatId != null) {
+                                if (item.type == "join_request") joinRequestsChatId = item.chatId
+                            },
                             headlineContent = { Text(item.title ?: stringResource(R.string.notifications)) },
                             supportingContent = {
                                 Text((item.body ?: "") + " · " + formatNotificationTime(item.createdAt))
@@ -115,6 +121,10 @@ fun NotificationsDialog(onDismiss: () -> Unit) {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         },
     )
+
+    joinRequestsChatId?.let { chatId ->
+        JoinRequestsDialog(chatId = chatId, onDismiss = { joinRequestsChatId = null })
+    }
 }
 
 private fun NotificationApi.NotificationItem.copyReadAt(at: Long): NotificationApi.NotificationItem {

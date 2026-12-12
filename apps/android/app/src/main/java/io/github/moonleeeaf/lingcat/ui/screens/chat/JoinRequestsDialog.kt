@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import lingcat.classes.Classes.IJoinChatRequest
 import lingcat.client_protocol.GroupApi
+import lingcat.protocol.Methods
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -92,7 +93,17 @@ fun JoinRequestsDialog(chatId: String, onDismiss: () -> Unit) {
         }
     }
 
-    LaunchedEffect(chatId) { load() }
+    LaunchedEffect(chatId) {
+        load()
+        LingCatClientManager.globalEvents.collect { pkg ->
+            if (pkg.method_id != Methods.Join_Requests_Changed_Event) return@collect
+            try {
+                val event = lingcat.methods.Methods.Join_Requests_Changed_Event.parseFrom(pkg.data)
+                if (event.chatId == chatId) load()
+            } catch (_: Exception) {
+            }
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,

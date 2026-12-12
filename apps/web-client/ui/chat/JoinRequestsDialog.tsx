@@ -1,7 +1,7 @@
 import ReactClient from 'react-dom/client'
 import React from 'react'
 import { Dialog } from 'mdui'
-import type { IJoinChatRequest, IUser } from 'lingcat-protocol'
+import { LingCatProto, Methods, type IJoinChatRequest, type IUser, type Package } from 'lingcat-protocol'
 import { ChatApi } from 'lingcat-client-protocol'
 import ClientManager from '../../ClientManager.ts'
 import ProfileCache from '../../ProfileCache.ts'
@@ -56,14 +56,24 @@ export function JoinRequestsDialog({ ref, chatId, onClose }: JoinRequestsDialogP
         const el = ref.current
         if (!el) return
         void load()
+        const client = ClientManager.getActiveClient()
+        const listener = (pkg: Package) => {
+            if (pkg.method_id !== Methods.Join_Requests_Changed_Event) return
+            const raw = LingCatProto.methods.Join_Requests_Changed_Event.decode(pkg.data)
+            if (raw.chatId === chatId) void load()
+        }
+        client?.addOnReceiveListener(listener)
         const handleClosed = (e: Event) => {
             if (e.target !== el) return
             onClose?.()
         }
         el.addEventListener('closed', handleClosed)
         el.updateComplete.then(() => requestAnimationFrame(() => { el.open = true }))
-        return () => el.removeEventListener('closed', handleClosed)
-    }, [load, onClose])
+        return () => {
+            client?.removeOnReceiveListener(listener)
+            el.removeEventListener('closed', handleClosed)
+        }
+    }, [load, onClose, chatId])
 
     const review = async (request: IJoinChatRequest, approve: boolean) => {
         const client = ClientManager.getActiveClient()

@@ -5,6 +5,8 @@ import { NotificationApi } from 'lingcat-client-protocol'
 import ClientManager from '../../ClientManager.ts'
 import tipError from '../tipError.ts'
 import showSnackbar from '../showSnackbar.ts'
+import { Router } from '../routes/Router.ts'
+import JoinRequestsDialog from '../chat/JoinRequestsDialog.tsx'
 
 interface NotificationsDialogProps {
     ref?: React.RefObject<Dialog | undefined>
@@ -52,6 +54,19 @@ export function NotificationsDialog({ ref, onClose, onUnreadChange }: Notificati
         return () => el.removeEventListener('closed', handleClosed)
     }, [load, onClose])
 
+    const openNotification = (item: any) => {
+        if (!item?.chat_id) return
+        if (item.type === 'join_request') {
+            if (ref.current) ref.current.open = false
+            window.setTimeout(() => JoinRequestsDialog.show(item.chat_id), 160)
+            return
+        }
+        if (item.type === 'join_result') {
+            if (ref.current) ref.current.open = false
+            void Router.navigate({ to: '/chat/$chatId', params: { chatId: item.chat_id } })
+        }
+    }
+
     const markAllRead = async () => {
         const client = ClientManager.getActiveClient()
         const session = ClientManager.getActiveSession()
@@ -77,8 +92,8 @@ export function NotificationsDialog({ ref, onClose, onUnreadChange }: Notificati
                     <mdui-list-item
                         key={item.id}
                         rounded
-                        nonclickable
                         icon="notifications"
+                        onClick={() => openNotification(item)}
                         headline-line={1}
                         description-line={2}
                     >
