@@ -82,13 +82,15 @@ test('database migrations create the baseline and backfill legacy chat data', as
             });
 
             const [, applied] = await runMigrations();
-            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts']);
+            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts', '006_chat_summaries.ts']);
             assert.equal(await db.schema.hasTable('ChatMembers'), true);
             assert.equal(await db.schema.hasColumn('Meetings', 'last_active_at'), true);
             assert.equal(await db.schema.hasColumn('Messages', 'request_key'), true);
             assert.equal(await db.schema.hasColumn('Messages', 'client_message_id'), true);
             assert.equal(await db.schema.hasTable('DeviceSessions'), true);
             assert.equal(await db.schema.hasTable('RefreshTokens'), true);
+            assert.equal(await db.schema.hasTable('ChatSummaries'), true);
+            assert.equal(await db.schema.hasTable('OutboxEvents'), true);
 
             const members = await db('ChatMembers').orderBy(['chat_id', 'user_id']);
             assert.equal(members.length, 5);
@@ -122,6 +124,7 @@ test('chat and group repositories dual-write the new tables', async t => {
     const dir = await directory()
     t.after(() => rm(dir, { recursive: true, force: true }))
     const data = new URL('../packages/server-core/data/', import.meta.url)
+    const api = new URL('../packages/server-core/api/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
         const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', data))});
@@ -187,12 +190,16 @@ test('SQLite message append is idempotent and commits the chat summary with the 
     const dir = await directory()
     t.after(() => rm(dir, { recursive: true, force: true }))
     const data = new URL('../packages/server-core/data/', import.meta.url)
+    const api = new URL('../packages/server-core/api/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
         const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', data))});
         const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', data))});
         const { default: Messages } = await import(${JSON.stringify(new URL('MessageDataBase.ts', data))});
         const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', data))});
+        const { default: OutboxDispatcher } = await import(${JSON.stringify(new URL('OutboxDispatcher.ts', api))});
+        const { default: Connections } = await import(${JSON.stringify(new URL('ConnectionRegistry.ts', api))});
+        const { Methods } = await import(${JSON.stringify(new URL('../packages/protocol/main.ts', import.meta.url))});
         const { db } = await import(${JSON.stringify(new URL('db.ts', data))});
         try {
             await runMigrations();
@@ -223,6 +230,17 @@ test('SQLite message append is idempotent and commits the chat summary with the 
             assert.equal(listed.id, chat);
             assert.equal(listed.last_message_id, a.id);
             assert.equal(listed.last_message_text, 'race');
+
+            const readSummary = await db('ChatSummaries').where({ chat_id: chat }).first();
+            assert.equal(readSummary.last_message_id, a.id);
+            assert.equal(readSummary.last_message_text, 'race');
+
+            const connections = new Connections();
+            const received = [];
+            connections.register('u1', 's1', (p) => received.push(p.method_id));
+            await new OutboxDispatcher(connections).tick();
+            assert.ok(received.includes(Methods.Update_My_Chats_Event));
+            assert.equal((await db('OutboxEvents').whereNull('processed_at').count('* as n').first()).n, 0);
         } finally { await Messages.close(); await db.destroy(); }
     `
     await promisify(execFile)(process.execPath, [...process.execArgv, '--input-type=module', '--eval', source], {

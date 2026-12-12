@@ -4,13 +4,23 @@ import { type IUser, type IUserE2EKey, type IUserRemark, type IChat, type ChatTy
 import { lingcat } from './lingcat-proto.js'
 import Code from './Code.ts'
 import SecureKey from './SecureKey.ts'
-import { sha256Hex } from './SecureKey.ts'
+import { randomSha256Salt, sha256Hex } from './SecureKey.ts'
+import { HTTP_CRYPTO_HEADERS, buildHttpAad, fromBase64, openHttpPayload, randomHttpRequestId, sealHttpPayload, toBase64 } from './HttpCrypto.ts'
+import type { HttpEnvelope, HttpAadInput } from './HttpCrypto.ts'
 
 export {
     Package,
     SecureKey,
     
     sha256Hex,
+    randomSha256Salt,
+    HTTP_CRYPTO_HEADERS,
+    buildHttpAad,
+    fromBase64,
+    openHttpPayload,
+    randomHttpRequestId,
+    sealHttpPayload,
+    toBase64,
 
     Methods,
 
@@ -34,4 +44,6 @@ export type {
     IUserE2EKey,
     ISticker,
     IStickerPack,
+    HttpEnvelope,
+    HttpAadInput,
 }

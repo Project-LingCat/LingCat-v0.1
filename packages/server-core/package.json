@@ -6,7 +6,8 @@
         ".": "./server.ts",
         "./config": "./config.ts",
         "./database": "./data/db.ts",
-        "./migrate": "./data/migrate.ts"
+        "./migrate": "./data/migrate.ts",
+        "./messages": "./data/MessageDataBase.ts"
     },
     "dependencies": {
         "busboy": "^1.6.0",

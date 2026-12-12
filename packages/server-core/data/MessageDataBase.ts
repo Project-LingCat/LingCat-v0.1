@@ -6,6 +6,8 @@ import { base_data_path, config } from '../config.ts'
 import { JournalMessageStore } from 'lingcat-storage-engine'
 import { HttpMessageStore, type AppendResult, type MessageStore, type MessageSummary, type NewMessage } from 'lingcat-server-storage-api'
 import SqliteMessageStore from './SqliteMessageStore.ts'
+import ChatSummaryDataBase from './ChatSummaryDataBase.ts'
+import OutboxDataBase from './OutboxDataBase.ts'
 
 const tableName = 'Messages'
 
@@ -37,13 +39,54 @@ export default class MessageDataBase {
 
     static async close() { await store.close() }
 
+    /** 补齐缺失的会话摘要（迁移后或日志存储首次启动时） */
+    static async rebuildChatSummaries() {
+        const missing = await db('Chats')
+            .whereNotExists(function () {
+                this.select('*').from('ChatSummaries').whereRaw('ChatSummaries.chat_id = Chats.id')
+            })
+            .pluck('id')
+        for (let start = 0; start < missing.length; start += 100) {
+            const latest = await this.latest(missing.slice(start, start + 100))
+            for (const message of latest.values()) {
+                await ChatSummaryDataBase.apply({
+                    chat_id: message.chat_id,
+                    id: message.id,
+                    time: message.time,
+                    text: message.text,
+                    entities: message.entities,
+                })
+            }
+        }
+    }
+
     static async addMessage(msg: NewMessage, requestKey?: string) {
         return (await this.addMessageResult(msg, requestKey)).id
     }
 
     static async addMessageResult(msg: NewMessage, requestKey?: string): Promise<AppendResult> {
         if (!msg.chat_id) throw { message: "chat_id must be provided", code: Code.Bad_Request }
-        return await store.appendResult(requestKey ?? `system:${randomUUID()}`, msg)
+        const result = await store.appendResult(requestKey ?? `system:${randomUUID()}`, msg)
+
+        if (result.created) {
+            const summary = {
+                chat_id: msg.chat_id,
+                id: result.id,
+                time: msg.time,
+                text: msg.text,
+                entities: msg.entities,
+                sender_user_id: msg.sender_user_id,
+                client_message_id: msg.client_message_id,
+            }
+            try {
+                await OutboxDataBase.enqueue('chat.message_appended', `message:${msg.chat_id}:${result.id}`, summary)
+            } catch (error) {
+                console.error('[Outbox] failed to enqueue message event', error)
+            }
+            await ChatSummaryDataBase.apply(summary)
+        }
+
+        return result
     }
 
     static async getMessages(

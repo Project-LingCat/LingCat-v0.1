@@ -19,7 +19,7 @@
         "start": "npm run build-client && npm run server",
         "server": "tsx ./apps/main-server/main.ts",
         "storage-server": "tsx ./apps/storage-server/main.ts",
-        "test-storage": "tsx --test ./test/messageStorage.test.ts ./test/registry.test.ts ./test/session.test.ts",
+        "test-storage": "tsx --test ./test/messageStorage.test.ts ./test/registry.test.ts ./test/session.test.ts ./test/httpCrypto.test.ts",
         "test": "node ./test/main.js",
         "build-client": "npm run build --workspace lingcat-client",
         "build-web-for-electron": "npm run build-for-electron --workspace lingcat-client",

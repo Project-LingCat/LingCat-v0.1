@@ -5,6 +5,7 @@ import TokenManager from "./TokenManager.ts"
 import UserChatLinker from "../data/UserChatLinker.ts"
 import sendError from "./sendError.ts"
 import MessageDataBase from "../data/MessageDataBase.ts"
+import ChatSummaryDataBase from "../data/ChatSummaryDataBase.ts"
 import WebSocket from "ws"
 import ChatDataBase from "../data/ChatDataBase.ts"
 import GroupDataBase from "../data/GroupDataBase.ts"
@@ -137,11 +138,6 @@ export default class ChatApi {
                                 }
                             }).finish()
                         }))
-                        setTimeout(() => func(Package.encode({
-                            method_id: Methods.Update_My_Chats_Event,
-                            flags: 0,
-                            data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
-                        })), 50)
                     }))
                 }
 
@@ -185,9 +181,9 @@ export default class ChatApi {
                     chat.last_message_text = undefined
                     chat.last_message_time = 0
                 } else {
-                    const latest = (await MessageDataBase.latest([chat.id])).get(chat.id)
-                    chat.last_message_id = latest?.id ?? 0
-                    chat.last_message_time = latest?.time ?? 0
+                    const [summary] = await ChatSummaryDataBase.get([chat.id])
+                    chat.last_message_id = summary?.last_message_id ?? 0
+                    chat.last_message_time = summary?.last_message_time ?? 0
                 }
 
                 sendPackage(Package.encode({
@@ -540,11 +536,6 @@ export default class ChatApi {
                                 }
                             }).finish()
                         }))
-                        setTimeout(() => func(Package.encode({
-                            method_id: Methods.Update_My_Chats_Event,
-                            flags: 0,
-                            data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
-                        })), 50)
                     }))
 
                 sendPackage(Package.encode({

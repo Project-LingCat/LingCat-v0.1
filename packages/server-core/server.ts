@@ -31,6 +31,8 @@ import MessageDataBase from './data/MessageDataBase.ts'
 import ConnectionRegistry from './api/ConnectionRegistry.ts'
 import MethodRegistry from './api/MethodRegistry.ts'
 import DeviceSessionDataBase from './data/DeviceSessionDataBase.ts'
+import OutboxDispatcher from './api/OutboxDispatcher.ts'
+import HttpCryptoSessionStore, { createHttpCryptoRouter } from './api/HttpCryptoSession.ts'
 
 export default function createLingCatServer(base_data_path: string) {
     if (!fileExists(`${base_data_path}/key/`)) {
@@ -41,7 +43,10 @@ export default function createLingCatServer(base_data_path: string) {
         fs.writeFileSync(`${base_data_path}/key/private`, keyPair.privateKey)
     }
 
-    const publicKeyHex = fs.readFileSync(`${base_data_path}/key/public`).toString('hex')
+    const serverPublicKey = fs.readFileSync(`${base_data_path}/key/public`)
+    const serverPrivateKey = fs.readFileSync(`${base_data_path}/key/private`)
+    const publicKeyHex = serverPublicKey.toString('hex')
+    const httpCryptoStore = new HttpCryptoSessionStore(serverPublicKey, serverPrivateKey)
 
     const app = express()
     const httpServer = http.createServer(app)
@@ -63,6 +68,10 @@ export default function createLingCatServer(base_data_path: string) {
     app.use(express.static(`${base_data_path}/page/`))
 
     app.use(cookieParser())
+    app.use(express.json({ limit: '1mb' }))
+
+    // 纯 HTTP 客户端的加密会话握手
+    app.use('/api/v1/crypto', createHttpCryptoRouter(httpCryptoStore))
 
     // OAuth2 / OIDC 登录路由 (/oauth/:id/login, /oauth/:id/callback)
     registerOAuthRoutes(app)
@@ -365,6 +374,7 @@ export default function createLingCatServer(base_data_path: string) {
     console.log('[Server]', '服务端公钥 Hex:', publicKeyHex)
 
     const connections = new ConnectionRegistry()
+    const outboxDispatcher = new OutboxDispatcher(connections)
     const methods = new MethodRegistry()
         .register(({ sendPackage, mPackage }) => ServerApi.onCall(sendPackage, mPackage))
         .register(({ sendPackage, mPackage, connections }) => UserApi.onCall(sendPackage, mPackage, connections))
@@ -523,10 +533,13 @@ export default function createLingCatServer(base_data_path: string) {
 
     meetingParticipantPoller.start(connections)
     UploadSessionManager.start()
+    outboxDispatcher.start()
 
     async function close() {
         meetingParticipantPoller.stop()
         UploadSessionManager.stop()
+        outboxDispatcher.stop()
+        httpCryptoStore.close()
         // 先断开所有 ws 连接, 否则 wsServer.close() 会一直等待
         wsServer.clients.forEach((c) => {
             try { c.terminate() } catch (e) { }

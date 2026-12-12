@@ -6,6 +6,7 @@ import MeetingApi from './MeetingApi.ts'
 import OAuthApi from './OAuthApi.ts'
 import E2EApi from './E2EApi.ts'
 import StickerApi from './StickerApi.ts'
+import HttpCryptoClient from './HttpCryptoClient.ts'
 
 import MessageParser from './MessageParser.ts'
 
@@ -18,6 +19,7 @@ export {
     OAuthApi,
     E2EApi,
     StickerApi,
+    HttpCryptoClient,
 
     MessageParser,
 }

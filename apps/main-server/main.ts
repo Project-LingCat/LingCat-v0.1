@@ -2,9 +2,11 @@ import createLingCatServer from 'lingcat-server'
 import { base_data_path, config } from 'lingcat-server/config'
 import { db } from 'lingcat-server/database'
 import { runMigrations } from 'lingcat-server/migrate'
+import MessageDataBase from 'lingcat-server/messages'
 
 const [, applied] = await runMigrations()
 if (applied.length) console.log('[Server] applied migrations:', applied.join(', '))
+await MessageDataBase.rebuildChatSummaries()
 
 const server = createLingCatServer(base_data_path)
 
