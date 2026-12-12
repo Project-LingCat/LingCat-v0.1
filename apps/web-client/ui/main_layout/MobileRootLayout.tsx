@@ -1,7 +1,7 @@
 import { NavigationBar } from 'mdui'
 import React from 'react'
 import { motion } from 'motion/react'
-import { NavItem, AppLayoutSharedProps } from './DesktopRootLayout.tsx'
+import { NavItem, AppLayoutSharedProps, NavBadge } from './DesktopRootLayout.tsx'
 
 export interface MobileLayoutProps extends AppLayoutSharedProps {
     /** 顶部栏。桌面端用不到 */
@@ -50,9 +50,10 @@ export function MobileRootLayout({
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.92 }}
                                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                             >
                                 <mdui-icon name={item.icon} />
+                                <NavBadge count={item.badge} />
                             </motion.div>
                             <motion.div
                                 slot="active-icon"
@@ -62,6 +63,7 @@ export function MobileRootLayout({
                                 style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                             >
                                 <mdui-icon name={item.activeIcon} />
+                                <NavBadge count={item.badge} />
                             </motion.div>
                             {item.label ?? ''}
                         </mdui-navigation-bar-item>

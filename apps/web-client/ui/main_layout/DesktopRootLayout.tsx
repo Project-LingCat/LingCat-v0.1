@@ -9,6 +9,30 @@ export interface NavItem {
     activeIcon?: string
     /** 文本标签。桌面 rail 用不上，移动端底部栏需要 */
     label?: string
+    /** 未读数量徽标 */
+    badge?: number
+}
+
+export function NavBadge({ count }: { count?: number }) {
+    if (!count || count <= 0) return null
+    return (
+        <span style={{
+            position: 'absolute',
+            top: -5,
+            right: -10,
+            minWidth: 15,
+            height: 15,
+            padding: '0 4px',
+            borderRadius: 8,
+            background: '#ba1a1a',
+            color: '#fff',
+            fontSize: 9,
+            lineHeight: '15px',
+            fontWeight: 600,
+            textAlign: 'center',
+            pointerEvents: 'none',
+        }}>{count > 99 ? '99+' : count}</span>
+    )
 }
 
 /** 两端布局共享的字段 */
@@ -128,9 +152,10 @@ export function DesktopRootLayout({
                                     whileHover={{ scale: 1.1 }}
                                     whileTap={{ scale: 0.92 }}
                                     transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                    style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                                 >
                                     <mdui-icon name={item.icon} />
+                                    <NavBadge count={item.badge} />
                                 </motion.div>
                                 <motion.div
                                     slot="active-icon"
@@ -140,6 +165,7 @@ export function DesktopRootLayout({
                                     style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                                 >
                                     <mdui-icon name={item.activeIcon} />
+                                    <NavBadge count={item.badge} />
                                 </motion.div>
                             </mdui-navigation-rail-item>
                         )

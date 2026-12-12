@@ -7,7 +7,7 @@ import { MobileRootLayout } from "./MobileRootLayout.tsx"
 import Avatar from "../Avatar.tsx"
 import { useAsyncEffect } from "../../lib/useAsyncEffect.ts"
 import { IUser, LingCatProto, Methods, Package } from "lingcat-protocol"
-import { ChatApi, FileApi, UserApi } from "lingcat-client-protocol"
+import { ChatApi, FileApi, NotificationApi, UserApi } from "lingcat-client-protocol"
 import ClientManager from "../../ClientManager.ts"
 import tipError from "../tipError.ts"
 import default_avatar from '../../default_avatar.png'
@@ -19,6 +19,7 @@ import UserProfileDialog from "../viewer/UserProfileDialog.tsx"
 import { ChatListFragment, ChatListShow } from "../main/ChatListFragment.tsx"
 import SwitchUserDialog from "../main/SwitchUserDialog.tsx"
 import ClientSettingsDialog from "../main/ClientSettingsDialog.tsx"
+import NotificationsDialog from "../main/NotificationsDialog.tsx"
 import { BuildInfoFooter } from "../BuildInfo.tsx"
 import { MobileMeetingDialog } from "../meeting/MobileMeetingDialog.tsx"
 import { DesktopMeetingWindow } from "../meeting/DesktopMeetingWindow.tsx"
@@ -51,6 +52,12 @@ const navItems = [
         icon: "favorite_border",
         activeIcon: 'favorite',
         label: '收藏对话',
+    },
+    {
+        value: "notifications",
+        icon: "notifications_none",
+        activeIcon: 'notifications',
+        label: '通知',
     },
 ]
 
@@ -406,7 +413,31 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
 
     const isMobile = useIsMobile()
 
-    const [navValue, setNavValue] = React.useState<ChatListShow>('all')
+    const [navValue, setNavValue] = React.useState<ChatListShow | 'notifications'>('all')
+    const [notificationUnread, setNotificationUnread] = React.useState(0)
+
+    React.useEffect(() => {
+        if (!client) return
+        const session = ClientManager.getActiveSession()
+        if (!session) return
+        let cancelled = false
+        void NotificationApi.list(client, { access_token: session.token, limit: 1 })
+            .then((result) => { if (!cancelled) setNotificationUnread(result.unreadCount) })
+            .catch(() => {})
+        return () => { cancelled = true }
+    }, [client, reloadKey])
+
+    const openNotifications = React.useCallback(() => {
+        NotificationsDialog.show(
+            (count) => setNotificationUnread(count),
+            () => setNavValue((current) => current === 'notifications' ? 'all' : current),
+        )
+    }, [])
+
+    const changeNavValue = React.useCallback((value: string) => {
+        setNavValue(value as ChatListShow | 'notifications')
+        if (value === 'notifications') openNotifications()
+    }, [openNotifications])
 
     // ============================================================
     //  会议分栏 (桌面端: 会议在左, 聊天在右)
@@ -489,7 +520,7 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
     ) : null
 
     const chatListFragment = <ChatListFragment
-        show={navValue}
+        show={navValue === 'favourites' ? 'favourites' : 'all'}
         activeChatId={activeChatId}
         showBuildInfoFooter={isMobile}
         client={client}
@@ -526,9 +557,9 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
                             <div style={{ width: '3px' }}></div>
                         </mdui-top-app-bar>
                     }
-                    navItems={navItems}
+                    navItems={navItems.map(item => item.value === 'notifications' ? { ...item, badge: notificationUnread } : item)}
                     navValue={navValue}
-                    onNavValueChange={(v) => setNavValue(v as any)}
+                    onNavValueChange={changeNavValue}
                     main={mainContent} />
                 <MobileMeetingDialog />
                 <AnimatePresence>{meetingUIOpen && meetingActive && meetingMinimized && <MeetingBall key="meeting-ball" />}</AnimatePresence>
@@ -545,9 +576,9 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
                     navBottom={
                         <mdui-button-icon icon="settings" slot="bottom" onClick={() => ClientSettingsDialog.show()}></mdui-button-icon>
                     }
-                    navItems={navItems}
+                    navItems={navItems.map(item => item.value === 'notifications' ? { ...item, badge: notificationUnread } : item)}
                     navValue={navValue}
-                    onNavValueChange={(v) => setNavValue(v as any)}
+                    onNavValueChange={changeNavValue}
                     list={chatListFragment}
                     listFooter={<BuildInfoFooter />}
                     main={mainContent}

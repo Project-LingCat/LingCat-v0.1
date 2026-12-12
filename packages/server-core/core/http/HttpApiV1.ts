@@ -5,7 +5,8 @@ import type { HttpUser, HttpSessionResponse, HttpFileTicket } from 'lingcat-prot
 import { config } from '../../config.ts'
 import { checkDatabase } from '../database/db.ts'
 import { MeetingDataBase } from '../../modules/calls/index.ts'
-import { UserDataBase } from '../../modules/users/index.ts'
+import { DeviceSessionDataBase, UserDataBase } from '../../modules/users/index.ts'
+import { NotificationService } from '../../modules/notifications/index.ts'
 import TokenManager from '../auth/TokenManager.ts'
 import type HttpCryptoSessionStore from './HttpCryptoSession.ts'
 import { httpCryptoMiddleware } from './HttpCryptoSession.ts'
@@ -59,7 +60,12 @@ export default function registerHttpApiV1(app: express.Express, crypto: HttpCryp
             return
         }
 
+        const existing = sessionId ? await DeviceSessionDataBase.getSession(sessionId) : undefined
+        const knownDevice = await DeviceSessionDataBase.hasActiveDevice(user.id, deviceId)
         const tokens = await TokenManager.createSession(user.id, sessionId, deviceId, deviceName)
+        if ((!existing || existing.revoked_at || existing.user_id !== user.id) && !knownDevice) {
+            await NotificationService.security(user.id, '新设备登录', deviceName || deviceId || sessionId)
+        }
         const body: HttpSessionResponse = { userId: user.id, ...tokens }
         res.json(body)
     }))

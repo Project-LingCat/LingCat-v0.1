@@ -8,6 +8,7 @@ import sendError from '../../core/realtime/sendError.ts'
 import { ChatDataBase, UserChatLinker } from '../chat/index.ts'
 import UserRemarkDataBase from './data/UserRemarkDataBase.ts'
 import DeviceSessionDataBase from './data/DeviceSessionDataBase.ts'
+import { NotificationService } from '../notifications/index.ts'
 import { broadcastToUserClients } from '../../core/realtime/broadcaster.ts'
 
 export default class UserApi {
@@ -75,12 +76,22 @@ export default class UserApi {
                 if (!data.sessionId || data.sessionId.trim() === '')
                     return sendError(sendPackage, mPackage.method_id, 'Session id should be provided', Code.Bad_Request)
 
+                const existingSession = await DeviceSessionDataBase.getSession(data.sessionId)
+                const knownDevice = await DeviceSessionDataBase.hasActiveDevice(user_id, data.deviceId)
                 const tokens = await TokenManager.createSession(
                     user_id,
                     data.sessionId,
                     data.deviceId || undefined,
                     data.deviceName || undefined,
                 )
+                if ((!existingSession || existingSession.revoked_at || existingSession.user_id !== user_id)
+                    && !knownDevice) {
+                    await NotificationService.security(
+                        user_id,
+                        '新设备登录',
+                        data.deviceName || data.deviceId || data.sessionId,
+                    )
+                }
 
                 sendPackage(Package.encode({
                     method_id: Methods.Create_Session_Response,
@@ -160,7 +171,10 @@ export default class UserApi {
 
                 await TokenManager.revokeSession(data.sessionId)
                 const revokingCurrent = data.sessionId === token.session_id
-                if (!revokingCurrent) connections.disconnectSession(token.user_id, data.sessionId)
+                if (!revokingCurrent) {
+                    connections.disconnectSession(token.user_id, data.sessionId)
+                    await NotificationService.security(token.user_id, '设备已撤销', session.device_id || data.sessionId)
+                }
                 sendPackage(Package.encode({
                     method_id: Methods.Revoke_Session_Response,
                     flags: 0,
@@ -341,6 +355,7 @@ export default class UserApi {
                 for (const sessionId of revoked) {
                     connections.disconnectSession(user_id, sessionId)
                 }
+                await NotificationService.security(user_id, '密码已修改', '其他设备已下线')
 
                 sendPackage(Package.encode({
                     method_id: Methods.Change_Password_Response,

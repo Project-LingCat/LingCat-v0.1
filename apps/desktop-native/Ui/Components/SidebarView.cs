@@ -21,6 +21,9 @@ internal sealed class SidebarView
     private readonly AuthSession _auth;
     private SimpleSvgSource? _settingsIcon;
     private readonly List<SimpleSvgSource> _chatActionIcons = [];
+    private SimpleSvgSource? _notificationIcon;
+    private Border? _notificationBadge;
+    private Label? _notificationBadgeLabel;
     private ChatListScope _scope = ChatListScope.All;
 
     public SidebarView(AuthSession auth)
@@ -52,6 +55,7 @@ internal sealed class SidebarView
     public event Action? AccountRequested;
     public event Action? OpenChatRequested;
     public event Action? SearchChatsRequested;
+    public event Action? NotificationsRequested;
 
     public ChatListScope Scope => _scope;
 
@@ -77,6 +81,7 @@ internal sealed class SidebarView
         UpdateNavVisuals();
         if (_settingsIcon is not null) _settingsIcon.Tint = UiTheme.TextSecondary;
         foreach (var icon in _chatActionIcons) icon.Tint = UiTheme.TextSecondary;
+        if (_notificationIcon is not null) _notificationIcon.Tint = UiTheme.TextSecondary;
     }
 
     private MaterialIconButton BuildUserAvatar(AuthSession auth)
@@ -111,7 +116,42 @@ internal sealed class SidebarView
             .HorizontalAlignment(HorizontalAlignment.Center)
             .Children(
                 CreateNavItem("ic_chats.svg", "全部对话", ChatListScope.All),
-                CreateNavItem("ic_favourited.svg", "收藏对话", ChatListScope.Favourites));
+                CreateNavItem("ic_favourited.svg", "收藏对话", ChatListScope.Favourites),
+                CreateNotificationNavItem());
+    }
+
+    private MaterialIconButton CreateNotificationNavItem()
+    {
+        var icon = _notificationIcon = IconAssets.Load("ic_notifications.svg", UiTheme.TextSecondary);
+        _notificationBadgeLabel = new Label()
+            .Text(string.Empty)
+            .FontSize(9)
+            .Bold()
+            .Foreground(UiTheme.OnAccent);
+        _notificationBadge = new Border()
+            .CornerRadius(8)
+            .Background(UiTheme.Accent)
+            .Padding(4, 0)
+            .HorizontalAlignment(HorizontalAlignment.Right)
+            .VerticalAlignment(VerticalAlignment.Top)
+            .IsVisible(false)
+            .Child(_notificationBadgeLabel);
+        var content = new Grid()
+            .Width(30)
+            .Height(28)
+            .Children(
+                IconAssets.Create(icon, 20),
+                _notificationBadge);
+        var item = CreateRoundButton(content, "通知");
+        item.Click += () => NotificationsRequested?.Invoke();
+        return item;
+    }
+
+    public void SetNotificationUnread(int count)
+    {
+        if (_notificationBadge is null || _notificationBadgeLabel is null) return;
+        _notificationBadge.IsVisible = count > 0;
+        _notificationBadgeLabel.Text = count > 99 ? "99+" : count.ToString();
     }
 
     private MaterialIconButton CreateNavItem(string iconFile, string tooltip, ChatListScope scope)

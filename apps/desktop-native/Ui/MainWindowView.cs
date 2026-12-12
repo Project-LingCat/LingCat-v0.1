@@ -43,6 +43,7 @@ internal sealed partial class MainWindowView : Grid
     private AccountPanelView? _accountPanel;
     private ChatListScope _scope = ChatListScope.All;
     private string? _selectedChatId;
+    private int _notificationUnread;
     private bool _appearanceOpen;
 
     public MainWindowView(
@@ -615,6 +616,22 @@ internal sealed partial class MainWindowView : Grid
         if (_selectedChatId == chat.Id) _chatPage?.SetChat(chat);
     }
 
+    private async Task RefreshNotificationUnreadAsync()
+    {
+        try
+        {
+            var page = await NotificationApi.ListAsync(_auth.Client,
+                new NotificationApi.ListNotificationsOptions(_auth.Stored.Token, 1)).ConfigureAwait(false);
+            if (_lifetime.IsCancellationRequested) return;
+            _notificationUnread = (int)page.UnreadCount;
+            UiThread.Post(() => _sidebar?.SetNotificationUnread(_notificationUnread));
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[通知] 未读数刷新失败：{ex.Message}");
+        }
+    }
+
     public void ApplyTheme()
     {
         _sidebar?.ApplyTheme();
@@ -647,6 +664,15 @@ internal sealed partial class MainWindowView : Grid
         };
         sidebar.AccountRequested += () => ShowAccountDialog();
         sidebar.SettingsRequested += ShowAppearanceSettings;
+        sidebar.NotificationsRequested += () =>
+        {
+            if (FindVisualRoot() is Window owner)
+                NotificationDialog.Open(owner, _auth, count =>
+                {
+                    _notificationUnread = (int)count;
+                    sidebar.SetNotificationUnread(_notificationUnread);
+                });
+        };
         sidebar.OpenChatRequested += () =>
         {
             if (FindVisualRoot() is Window owner && ChatDiscoveryDialog.Open(owner, _auth) is { } chat)
@@ -690,6 +716,8 @@ internal sealed partial class MainWindowView : Grid
         chatList.SetChats(_chats);
         chatList.SetStatus(_chatStatus);
         sidebar.SetScope(_scope);
+        sidebar.SetNotificationUnread(_notificationUnread);
+        _ = RefreshNotificationUnreadAsync();
 
         var target = _chats.FirstOrDefault(chat => chat.Id == selectedChatId)
             ?? _chats.FirstOrDefault(chat => _scope == ChatListScope.All || chat.IsFavourite);

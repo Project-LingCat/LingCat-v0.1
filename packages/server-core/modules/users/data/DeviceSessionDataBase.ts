@@ -75,6 +75,16 @@ export default class DeviceSessionDataBase {
         return await db<IDeviceSession>('DeviceSessions').where({ id: session_id }).first()
     }
 
+    static async hasActiveDevice(user_id: string, device_id?: string | null) {
+        if (!device_id) return false
+        const row = await db<IDeviceSession>('DeviceSessions')
+            .where({ user_id, device_id })
+            .whereNull('revoked_at')
+            .where('expires_at', '>', Date.now())
+            .first()
+        return !!row
+    }
+
     static async listByUser(user_id: string) {
         return await db('DeviceSessions as s')
             .leftJoin('Devices as d', 's.device_id', 'd.id')

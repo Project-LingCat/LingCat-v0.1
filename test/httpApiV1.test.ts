@@ -12,6 +12,7 @@ test('HTTP API v1 supports encrypted auth, session refresh and health checks', a
     const root = new URL('../', import.meta.url)
     const database = new URL('packages/server-core/core/database/', root)
     const users = new URL('packages/server-core/modules/users/data/', root)
+    const notifications = new URL('packages/server-core/modules/notifications/', root)
     const http = new URL('packages/server-core/core/http/', root)
     const clientProtocol = new URL('packages/client-protocol/', root)
     const source = `
@@ -24,6 +25,7 @@ test('HTTP API v1 supports encrypted auth, session refresh and health checks', a
         const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', database))});
         const { db } = await import(${JSON.stringify(new URL('db.ts', database))});
         const { default: Users } = await import(${JSON.stringify(new URL('UserDataBase.ts', users))});
+        const { default: Notifications } = await import(${JSON.stringify(new URL('NotificationDataBase.ts', notifications))});
         const { default: HttpCryptoSessionStore } = await import(${JSON.stringify(new URL('HttpCryptoSession.ts', http))});
         const { createHttpCryptoRouter } = await import(${JSON.stringify(new URL('HttpCryptoSession.ts', http))});
         const { default: registerHttpApiV1 } = await import(${JSON.stringify(new URL('HttpApiV1.ts', http))});
@@ -50,6 +52,14 @@ test('HTTP API v1 supports encrypted auth, session refresh and health checks', a
                 assert.equal(login.body.userId, userId);
                 assert.equal(login.body.sessionId, 's1');
                 assert.ok(login.body.accessToken && login.body.refreshToken);
+
+                await client.post('/api/v1/auth/login', { account, password: 'pw', sessionId: 's1', deviceId: 'd1', deviceName: 'HTTP test' });
+                assert.equal((await Notifications.list(userId)).filter(n => n.type === 'security').length, 1);
+
+                await client.post('/api/v1/auth/login', { account, password: 'pw', sessionId: 's2', deviceId: 'd2', deviceName: 'Second device' });
+                const security = (await Notifications.list(userId)).filter(n => n.type === 'security');
+                assert.equal(security.length, 2);
+                assert.equal(security[0].title, '新设备登录');
 
                 const me = await client.post('/api/v1/auth/me', { accessToken: login.body.accessToken });
                 assert.equal(me.body.id, userId);

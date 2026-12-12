@@ -9,13 +9,14 @@ import showSnackbar from '../showSnackbar.ts'
 interface NotificationsDialogProps {
     ref?: React.RefObject<Dialog | undefined>
     onClose?: () => void
+    onUnreadChange?: (count: number) => void
 }
 
 function formatTime(value: number) {
     return value ? new Date(value).toLocaleString() : ''
 }
 
-export function NotificationsDialog({ ref, onClose }: NotificationsDialogProps) {
+export function NotificationsDialog({ ref, onClose, onUnreadChange }: NotificationsDialogProps) {
     ref = ref || React.useRef<Dialog | undefined>(undefined)
     const [items, setItems] = React.useState<any[]>([])
     const [unread, setUnread] = React.useState(0)
@@ -30,12 +31,13 @@ export function NotificationsDialog({ ref, onClose }: NotificationsDialogProps) 
             const result = await NotificationApi.list(client, { access_token: session.token, limit: 100 })
             setItems(result.notifications)
             setUnread(result.unreadCount)
+            onUnreadChange?.(result.unreadCount)
         } catch (e) {
             tipError(e, '加载通知失败')
         } finally {
             setLoading(false)
         }
-    }, [])
+    }, [onUnreadChange])
 
     React.useEffect(() => {
         const el = ref.current
@@ -57,6 +59,7 @@ export function NotificationsDialog({ ref, onClose }: NotificationsDialogProps) 
         try {
             const count = await NotificationApi.markRead(client, { access_token: session.token, all: true })
             setUnread(count)
+            onUnreadChange?.(count)
             setItems((list) => list.map((item) => ({ ...item, read_at: item.read_at ?? Date.now() })))
             showSnackbar({ message: '已全部标记为已读' })
         } catch (e) {
@@ -93,15 +96,19 @@ export function NotificationsDialog({ ref, onClose }: NotificationsDialogProps) 
     )
 }
 
-NotificationsDialog.show = function () {
+NotificationsDialog.show = function (
+    onUnreadChange?: (count: number) => void,
+    onClosed?: () => void,
+) {
     const container = document.createElement('div')
     document.body.appendChild(container)
     const root = ReactClient.createRoot(container)
     const onClose = () => {
         root.unmount()
         container.remove()
+        onClosed?.()
     }
-    root.render(<NotificationsDialog onClose={onClose} />)
+    root.render(<NotificationsDialog onClose={onClose} onUnreadChange={onUnreadChange} />)
 }
 
 export default NotificationsDialog
