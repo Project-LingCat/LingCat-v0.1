@@ -56,6 +56,7 @@ case Methods.Send_Chat_Message_Request: {
                     time,
                 }, requestKey)
                 const msg_id = result.id
+                await UserChatLinker.setLastRead(user_id, data.chatId, msg_id)
 
                 // 重试同一个请求时只返回原消息，不再广播一次
                 if (result.created) {

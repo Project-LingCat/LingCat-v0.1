@@ -30,6 +30,8 @@ public static class Methods
     public const uint List_Notifications_Response = 0xbc;
     public const uint Mark_Notifications_Read_Request = 0xbd;
     public const uint Mark_Notifications_Read_Response = 0xbe;
+    public const uint Mark_Chat_Read_Request = 0xbf;
+    public const uint Mark_Chat_Read_Response = 0xc0;
     public const uint Request_File_Upload_Request = 0x9;
     public const uint Request_File_Upload_Response = 0x10;
     public const uint Authorize_Request = 0x11;

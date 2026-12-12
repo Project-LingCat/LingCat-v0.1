@@ -84,6 +84,7 @@ message IChat {
     // (客户端状态) 是否为已收藏对话
     // 该字段只存在于客户端, 由服务端在运行时映射
     optional bool favourited = 13;
+    optional uint32 unread_count = 14;
 }
 
 message IFile {

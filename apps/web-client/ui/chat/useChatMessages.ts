@@ -63,6 +63,14 @@ export function useChatMessages({
                 if (cancelled) return
                 hasOlderRef.current = page.hasMore
                 useChatMessageStore.getState().initMessages(page.messages)
+                const latest = page.messages[page.messages.length - 1]
+                if (latest) {
+                    void ChatApi.markChatRead(client, {
+                        access_token: token,
+                        chat_id: chatId,
+                        message_id: latest.id,
+                    }).catch(() => {})
+                }
             } catch (e) {
                 if (!cancelled) tipError(e, '拉取消息失败')
             } finally {
@@ -123,6 +131,12 @@ export function useChatMessages({
                         data: e.data ?? undefined,
                     })),
                 }])
+                const latestId = raw.id!
+                void ChatApi.markChatRead(client, {
+                    access_token: requireClient().token,
+                    chat_id: chatId,
+                    message_id: latestId,
+                }).catch(() => {})
                 onNewMessageRef.current?.()
             }
         }

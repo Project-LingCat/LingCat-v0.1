@@ -38,12 +38,15 @@ function maskSpoilerForPreview(text: string, entitiesJson: string): string {
 function mapSummaryRow(row: any): IChat {
     const text = row.summary_last_message_text ?? row.last_message_text ?? ''
     const entities = row.summary_last_message_entities ?? row.last_message_entities ?? '[]'
+    const lastMessageId = Number(row.summary_last_message_id ?? row.last_message_id ?? 0)
+    const lastReadMessageId = Number(row.last_read_message_id ?? 0)
     return {
         ...row,
-        last_message_id: row.summary_last_message_id ?? row.last_message_id ?? 0,
+        last_message_id: lastMessageId,
         last_message_time: row.summary_last_message_time ?? row.last_message_time ?? 0,
         last_message_text: maskSpoilerForPreview(text, entities),
         favourited: !!row.favourited,
+        unread_count: Math.max(0, lastMessageId - lastReadMessageId),
     } as IChat
 }
 
@@ -70,7 +73,7 @@ export default class UserChatLinker {
             .orderBy('c.id', 'asc')
             .limit(limit)
             .offset(offset)
-            .select(...summarySelect, 'ucl.favorited_by_user as favourited')
+            .select(...summarySelect, 'ucl.favorited_by_user as favourited', 'ucl.last_read_message_id as last_read_message_id')
         return chats.map(mapSummaryRow)
     }
     static async queryFavouriteChatsOfUser(user_id: string, options: {
@@ -87,7 +90,7 @@ export default class UserChatLinker {
             .orderBy('c.id', 'asc')
             .limit(limit)
             .offset(offset)
-            .select(...summarySelect, 'ucl.favorited_by_user as favourited')
+            .select(...summarySelect, 'ucl.favorited_by_user as favourited', 'ucl.last_read_message_id as last_read_message_id')
         return chats.map((row) => ({ ...mapSummaryRow(row), favourited: true }))
     }
     // DeepSeek
@@ -106,7 +109,7 @@ export default class UserChatLinker {
                     .orWhere('c.chat_unique', 'like', kw)
                     .orWhere('c.id', 'like', kw)
             })
-            .select(...summarySelect, 'ucl.favorited_by_user as favourited')
+            .select(...summarySelect, 'ucl.favorited_by_user as favourited', 'ucl.last_read_message_id as last_read_message_id')
 
         // 2. 搜索私聊（通过 UserChatLinker 找到对方，再匹配对方昵称/用户名）
         const privateChats = await db('Chats as c')
@@ -126,7 +129,7 @@ export default class UserChatLinker {
                     .orWhere('u.username', 'like', kw)
                     .orWhere('u.id', 'like', kw)
             })
-            .select(...summarySelect, 'ucl1.favorited_by_user as favourited')
+            .select(...summarySelect, 'ucl1.favorited_by_user as favourited', 'ucl1.last_read_message_id as last_read_message_id')
 
         const currentUser = await UserDataBase.queryUserById(user_id)!
         let selfChat: IChat | undefined
@@ -148,7 +151,8 @@ export default class UserChatLinker {
                 const [summary] = await ChatSummaryDataBase.get([selfChatId])
                 if (summary) selfChat = mapSummaryRow({ ...selfChat, summary_last_message_id: summary.last_message_id,
                     summary_last_message_time: summary.last_message_time, summary_last_message_text: summary.last_message_text,
-                    summary_last_message_entities: summary.last_message_entities, favourited: selfChat!.favourited })
+                    summary_last_message_entities: summary.last_message_entities,
+                    last_read_message_id: summary.last_message_id, favourited: selfChat!.favourited })
             }
         }
 
@@ -204,6 +208,13 @@ export default class UserChatLinker {
         if (chat?.type === 'group') {
             await GroupDataBase.addMember(chat_id, user_id, 'member', '{}', now)
         }
+    }
+
+    static async setLastRead(user_id: string, chat_id: string, message_id: number) {
+        await db(tableName)
+            .where({ user_id, chat_id })
+            .andWhere('last_read_message_id', '<', message_id)
+            .update({ last_read_message_id: message_id })
     }
 
     static async setUserChatFavourited(user_id: string, chat_id: string, favorite: boolean) {

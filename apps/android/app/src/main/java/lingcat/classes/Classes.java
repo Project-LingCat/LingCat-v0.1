@@ -4117,6 +4117,17 @@ public final class Classes {
      * @return The favourited.
      */
     boolean getFavourited();
+
+    /**
+     * <code>optional uint32 unread_count = 14;</code>
+     * @return Whether the unreadCount field is set.
+     */
+    boolean hasUnreadCount();
+    /**
+     * <code>optional uint32 unread_count = 14;</code>
+     * @return The unreadCount.
+     */
+    int getUnreadCount();
   }
   /**
    * Protobuf type {@code lingcat.classes.IChat}
@@ -4763,6 +4774,40 @@ public final class Classes {
     private void clearFavourited() {
       bitField0_ = (bitField0_ & ~0x00000040);
       favourited_ = false;
+    }
+
+    public static final int UNREAD_COUNT_FIELD_NUMBER = 14;
+    private int unreadCount_;
+    /**
+     * <code>optional uint32 unread_count = 14;</code>
+     * @return Whether the unreadCount field is set.
+     */
+    @java.lang.Override
+    public boolean hasUnreadCount() {
+      return ((bitField0_ & 0x00000080) != 0);
+    }
+    /**
+     * <code>optional uint32 unread_count = 14;</code>
+     * @return The unreadCount.
+     */
+    @java.lang.Override
+    public int getUnreadCount() {
+      return unreadCount_;
+    }
+    /**
+     * <code>optional uint32 unread_count = 14;</code>
+     * @param value The unreadCount to set.
+     */
+    private void setUnreadCount(int value) {
+      bitField0_ |= 0x00000080;
+      unreadCount_ = value;
+    }
+    /**
+     * <code>optional uint32 unread_count = 14;</code>
+     */
+    private void clearUnreadCount() {
+      bitField0_ = (bitField0_ & ~0x00000080);
+      unreadCount_ = 0;
     }
 
     public static lingcat.classes.Classes.IChat parseFrom(
@@ -5513,6 +5558,42 @@ public final class Classes {
         return this;
       }
 
+      /**
+       * <code>optional uint32 unread_count = 14;</code>
+       * @return Whether the unreadCount field is set.
+       */
+      @java.lang.Override
+      public boolean hasUnreadCount() {
+        return instance.hasUnreadCount();
+      }
+      /**
+       * <code>optional uint32 unread_count = 14;</code>
+       * @return The unreadCount.
+       */
+      @java.lang.Override
+      public int getUnreadCount() {
+        return instance.getUnreadCount();
+      }
+      /**
+       * <code>optional uint32 unread_count = 14;</code>
+       * @param value The unreadCount to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUnreadCount(int value) {
+        copyOnWrite();
+        instance.setUnreadCount(value);
+        return this;
+      }
+      /**
+       * <code>optional uint32 unread_count = 14;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUnreadCount() {
+        copyOnWrite();
+        instance.clearUnreadCount();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.classes.IChat)
     }
     @java.lang.Override
@@ -5543,11 +5624,13 @@ public final class Classes {
               "isMember_",
               "peerUserId_",
               "favourited_",
+              "unreadCount_",
             };
             java.lang.String info =
-                "\u0000\r\u0000\u0001\u0001\r\r\u0000\u0000\u0000\u0001\u0208\u0002\u1208\u0000\u0003" +
-                "\u1208\u0001\u0004\u0208\u0005\u1208\u0002\u0006\u0208\u0007\u000b\b\u0003\t\u1208" +
-                "\u0003\n\u1208\u0004\u000b\u0007\f\u1208\u0005\r\u1007\u0006";
+                "\u0000\u000e\u0000\u0001\u0001\u000e\u000e\u0000\u0000\u0000\u0001\u0208\u0002\u1208" +
+                "\u0000\u0003\u1208\u0001\u0004\u0208\u0005\u1208\u0002\u0006\u0208\u0007\u000b\b" +
+                "\u0003\t\u1208\u0003\n\u1208\u0004\u000b\u0007\f\u1208\u0005\r\u1007\u0006\u000e" +
+                "\u100b\u0007";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through

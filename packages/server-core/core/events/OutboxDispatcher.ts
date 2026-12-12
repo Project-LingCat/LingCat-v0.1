@@ -3,7 +3,6 @@ import type ConnectionRegistry from '../realtime/ConnectionRegistry.ts'
 import { broadcastToUserClients } from '../realtime/broadcaster.ts'
 import OutboxDataBase from './OutboxDataBase.ts'
 import { ChatSummaryDataBase, UserChatLinker } from '../../modules/chat/index.ts'
-import { NotificationDataBase } from '../../modules/notifications/index.ts'
 
 export default class OutboxDispatcher {
     private timer?: ReturnType<typeof setInterval>
@@ -34,18 +33,6 @@ export default class OutboxDispatcher {
                         const payload = JSON.parse(event.payload)
                         await ChatSummaryDataBase.apply(payload)
                         const members = await UserChatLinker.queryUsersOfChat(payload.chat_id)
-                        for (const user_id of members) {
-                            if (user_id === payload.sender_user_id) continue
-                            if (this.connections.isOnline(user_id)) continue
-                            await NotificationDataBase.create({
-                                user_id,
-                                type: 'message',
-                                title: '新消息',
-                                body: payload.text,
-                                chat_id: payload.chat_id,
-                                message_id: payload.id,
-                            })
-                        }
                         members.forEach((user_id) => broadcastToUserClients(this.connections, user_id, (send) => {
                             send(Package.encode({
                                 method_id: Methods.Update_My_Chats_Event,

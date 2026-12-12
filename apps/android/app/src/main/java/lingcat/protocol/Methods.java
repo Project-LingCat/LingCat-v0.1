@@ -24,6 +24,8 @@ public class Methods {
     public static final int List_Notifications_Response = 0xbc;
     public static final int Mark_Notifications_Read_Request = 0xbd;
     public static final int Mark_Notifications_Read_Response = 0xbe;
+    public static final int Mark_Chat_Read_Request = 0xbf;
+    public static final int Mark_Chat_Read_Response = 0xc0;
     public static final int Request_File_Upload_Request = 0x9;
     public static final int Request_File_Upload_Response = 0x10;
     public static final int Authorize_Request = 0x11;

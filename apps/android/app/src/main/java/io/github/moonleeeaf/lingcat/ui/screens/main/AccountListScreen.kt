@@ -35,6 +35,7 @@ fun AccountListScreen(
 
     var accountToDelete by remember { mutableStateOf<AccountItem?>(null) }
     var showDevices by remember { mutableStateOf(false) }
+    var showNotifications by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.onSwitchSuccess = onSwitchSuccess
@@ -55,6 +56,9 @@ fun AccountListScreen(
                     }
                 },
                 actions = {
+                    TextButton(onClick = { showNotifications = true }) {
+                        Text(stringResource(R.string.notifications))
+                    }
                     TextButton(onClick = { showDevices = true }) {
                         Text(stringResource(R.string.account_devices))
                     }
@@ -118,6 +122,10 @@ fun AccountListScreen(
                 }
             }
         }
+    }
+
+    if (showNotifications) {
+        NotificationsDialog(onDismiss = { showNotifications = false })
     }
 
     if (showDevices) {

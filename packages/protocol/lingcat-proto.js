@@ -2003,6 +2003,7 @@ export const lingcat = $root.lingcat = (() => {
              * @property {boolean|null} [isMember] IChat isMember
              * @property {string|null} [peerUserId] IChat peerUserId
              * @property {boolean|null} [favourited] IChat favourited
+             * @property {number|null} [unreadCount] IChat unreadCount
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -2138,6 +2139,14 @@ export const lingcat = $root.lingcat = (() => {
              */
             IChat.prototype.favourited = null;
 
+            /**
+             * IChat unreadCount.
+             * @member {number|null|undefined} unreadCount
+             * @memberof lingcat.classes.IChat
+             * @instance
+             */
+            IChat.prototype.unreadCount = null;
+
             // OneOf field names bound to virtual getters and setters
             let $oneOfFields;
 
@@ -2180,6 +2189,12 @@ export const lingcat = $root.lingcat = (() => {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(IChat.prototype, "_favourited", {
                 get: $util.oneOfGetter($oneOfFields = ["favourited"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(IChat.prototype, "_unreadCount", {
+                get: $util.oneOfGetter($oneOfFields = ["unreadCount"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -2241,6 +2256,8 @@ export const lingcat = $root.lingcat = (() => {
                     writer.uint32(/* id 12, wireType 2 =*/98).string(message.peerUserId);
                 if (message.favourited != null && $Object.hasOwnProperty.call(message, "favourited"))
                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.favourited);
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount"))
+                    writer.uint32(/* id 14, wireType 0 =*/112).uint32(message.unreadCount);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -2401,6 +2418,13 @@ export const lingcat = $root.lingcat = (() => {
                             message._favourited = "favourited";
                             continue;
                         }
+                    case 14: {
+                            if (wireType !== 0)
+                                break;
+                            message.unreadCount = reader.uint32();
+                            message._unreadCount = "unreadCount";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -2503,6 +2527,11 @@ export const lingcat = $root.lingcat = (() => {
                     if (typeof message.favourited !== "boolean")
                         return "favourited: boolean expected";
                 }
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount")) {
+                    properties._unreadCount = 1;
+                    if (!$util.isInteger(message.unreadCount))
+                        return "unreadCount: integer expected";
+                }
                 return null;
             };
 
@@ -2563,6 +2592,8 @@ export const lingcat = $root.lingcat = (() => {
                     message.peerUserId = $String(object.peerUserId);
                 if (object.favourited != null)
                     message.favourited = $Boolean(object.favourited);
+                if (object.unreadCount != null)
+                    message.unreadCount = object.unreadCount >>> 0;
                 return message;
             };
 
@@ -2626,6 +2657,8 @@ export const lingcat = $root.lingcat = (() => {
                     object.peerUserId = message.peerUserId;
                 if (message.favourited != null && $Object.hasOwnProperty.call(message, "favourited"))
                     object.favourited = message.favourited;
+                if (message.unreadCount != null && $Object.hasOwnProperty.call(message, "unreadCount"))
+                    object.unreadCount = message.unreadCount;
                 return object;
             };
 
@@ -15145,6 +15178,574 @@ export const lingcat = $root.lingcat = (() => {
             };
 
             return Mark_Notifications_Read_Response;
+        })();
+
+        methods.Mark_Chat_Read_Request = (function() {
+
+            /**
+             * Properties of a Mark_Chat_Read_Request.
+             * @typedef {Object} lingcat.methods.Mark_Chat_Read_Request.$Properties
+             * @property {string|null} [accessToken] Mark_Chat_Read_Request accessToken
+             * @property {string|null} [chatId] Mark_Chat_Read_Request chatId
+             * @property {number|null} [messageId] Mark_Chat_Read_Request messageId
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Mark_Chat_Read_Request.
+             * @memberof lingcat.methods
+             * @interface IMark_Chat_Read_Request
+             * @augments lingcat.methods.Mark_Chat_Read_Request.$Properties
+             * @deprecated Use lingcat.methods.Mark_Chat_Read_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a Mark_Chat_Read_Request.
+             * @typedef {lingcat.methods.Mark_Chat_Read_Request.$Properties} lingcat.methods.Mark_Chat_Read_Request.$Shape
+             */
+
+            /**
+             * Constructs a new Mark_Chat_Read_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Mark_Chat_Read_Request.
+             * @constructor
+             * @param {lingcat.methods.Mark_Chat_Read_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Mark_Chat_Read_Request = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Mark_Chat_Read_Request accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @instance
+             */
+            Mark_Chat_Read_Request.prototype.accessToken = "";
+
+            /**
+             * Mark_Chat_Read_Request chatId.
+             * @member {string} chatId
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @instance
+             */
+            Mark_Chat_Read_Request.prototype.chatId = "";
+
+            /**
+             * Mark_Chat_Read_Request messageId.
+             * @member {number} messageId
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @instance
+             */
+            Mark_Chat_Read_Request.prototype.messageId = 0;
+
+            /**
+             * Creates a new Mark_Chat_Read_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Mark_Chat_Read_Request} Mark_Chat_Read_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.Mark_Chat_Read_Request.$Shape): lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape;
+             *   (properties?: lingcat.methods.Mark_Chat_Read_Request.$Properties): lingcat.methods.Mark_Chat_Read_Request;
+             * }}
+             */
+            Mark_Chat_Read_Request.create = function(properties) {
+                return new Mark_Chat_Read_Request(properties);
+            };
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Request message. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Request.$Properties} message Mark_Chat_Read_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Chat_Read_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId") && message.chatId !== "")
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.chatId);
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId") && message.messageId !== 0)
+                    writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.messageId);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Request message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Request.$Properties} message Mark_Chat_Read_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Chat_Read_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Mark_Chat_Read_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape} Mark_Chat_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Chat_Read_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Mark_Chat_Read_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.chatId = value;
+                            else
+                                delete message.chatId;
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.uint32())
+                                message.messageId = value;
+                            else
+                                delete message.messageId;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Mark_Chat_Read_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape} Mark_Chat_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Chat_Read_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Mark_Chat_Read_Request message.
+             * @function verify
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Mark_Chat_Read_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    if (!$util.isInteger(message.messageId))
+                        return "messageId: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates a Mark_Chat_Read_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Mark_Chat_Read_Request} Mark_Chat_Read_Request
+             */
+            Mark_Chat_Read_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Mark_Chat_Read_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Mark_Chat_Read_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Mark_Chat_Read_Request();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.chatId != null)
+                    if (typeof object.chatId !== "string" || object.chatId.length)
+                        message.chatId = $String(object.chatId);
+                if (object.messageId != null)
+                    if ($Number(object.messageId) !== 0)
+                        message.messageId = object.messageId >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Mark_Chat_Read_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Request} message Mark_Chat_Read_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Mark_Chat_Read_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.accessToken = "";
+                    object.chatId = "";
+                    object.messageId = 0;
+                }
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                if (message.messageId != null && $Object.hasOwnProperty.call(message, "messageId"))
+                    object.messageId = message.messageId;
+                return object;
+            };
+
+            /**
+             * Converts this Mark_Chat_Read_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Mark_Chat_Read_Request.prototype.toJSON = function() {
+                return Mark_Chat_Read_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Mark_Chat_Read_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Mark_Chat_Read_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Mark_Chat_Read_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Mark_Chat_Read_Request";
+            };
+
+            return Mark_Chat_Read_Request;
+        })();
+
+        methods.Mark_Chat_Read_Response = (function() {
+
+            /**
+             * Properties of a Mark_Chat_Read_Response.
+             * @typedef {Object} lingcat.methods.Mark_Chat_Read_Response.$Properties
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Mark_Chat_Read_Response.
+             * @memberof lingcat.methods
+             * @interface IMark_Chat_Read_Response
+             * @augments lingcat.methods.Mark_Chat_Read_Response.$Properties
+             * @deprecated Use lingcat.methods.Mark_Chat_Read_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a Mark_Chat_Read_Response.
+             * @typedef {lingcat.methods.Mark_Chat_Read_Response.$Properties} lingcat.methods.Mark_Chat_Read_Response.$Shape
+             */
+
+            /**
+             * Constructs a new Mark_Chat_Read_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Mark_Chat_Read_Response.
+             * @constructor
+             * @param {lingcat.methods.Mark_Chat_Read_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Mark_Chat_Read_Response = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Creates a new Mark_Chat_Read_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Mark_Chat_Read_Response} Mark_Chat_Read_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.Mark_Chat_Read_Response.$Shape): lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape;
+             *   (properties?: lingcat.methods.Mark_Chat_Read_Response.$Properties): lingcat.methods.Mark_Chat_Read_Response;
+             * }}
+             */
+            Mark_Chat_Read_Response.create = function(properties) {
+                return new Mark_Chat_Read_Response(properties);
+            };
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Response message. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Response.$Properties} message Mark_Chat_Read_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Chat_Read_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Response message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Response.$Properties} message Mark_Chat_Read_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Mark_Chat_Read_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Mark_Chat_Read_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape} Mark_Chat_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Chat_Read_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Mark_Chat_Read_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    reader.skipType(tag & 7, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Mark_Chat_Read_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape} Mark_Chat_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Mark_Chat_Read_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Mark_Chat_Read_Response message.
+             * @function verify
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Mark_Chat_Read_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                return null;
+            };
+
+            /**
+             * Creates a Mark_Chat_Read_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Mark_Chat_Read_Response} Mark_Chat_Read_Response
+             */
+            Mark_Chat_Read_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Mark_Chat_Read_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Mark_Chat_Read_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                return new $root.lingcat.methods.Mark_Chat_Read_Response();
+            };
+
+            /**
+             * Creates a plain object from a Mark_Chat_Read_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {lingcat.methods.Mark_Chat_Read_Response} message Mark_Chat_Read_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Mark_Chat_Read_Response.toObject = function () {
+                return {};
+            };
+
+            /**
+             * Converts this Mark_Chat_Read_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Mark_Chat_Read_Response.prototype.toJSON = function() {
+                return Mark_Chat_Read_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Mark_Chat_Read_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Mark_Chat_Read_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Mark_Chat_Read_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Mark_Chat_Read_Response";
+            };
+
+            return Mark_Chat_Read_Response;
         })();
 
         methods.Request_File_Upload_Request = (function() {

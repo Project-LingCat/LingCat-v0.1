@@ -9,6 +9,13 @@
     <string name="account_empty">还没有保存的账号喵</string>
     <string name="account_management">账号管理</string>
     <string name="account_devices">登录设备</string>
+    <string name="notifications">通知</string>
+    <string name="notifications_empty">暂无通知</string>
+    <string name="notifications_unread">%1$d 条未读</string>
+    <string name="notifications_mark_all_read">全部已读</string>
+    <string name="notifications_load_failed">加载通知失败</string>
+    <string name="notifications_mark_read_failed">标记已读失败</string>
+    <string name="notifications_marked_read">已全部标记为已读</string>
     <string name="account_devices_empty">暂无登录设备</string>
     <string name="account_devices_current">当前设备</string>
     <string name="account_devices_last_seen">最近活跃：%1$s</string>

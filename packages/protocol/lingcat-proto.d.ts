@@ -683,6 +683,9 @@ export namespace lingcat {
             /** IChat favourited. */
             favourited?: (boolean|null);
 
+            /** IChat unreadCount. */
+            unreadCount?: (number|null);
+
             /**
              * Creates a new IChat instance using the specified properties.
              * @param [properties] Properties to set
@@ -805,6 +808,9 @@ export namespace lingcat {
 
                 /** IChat favourited */
                 favourited?: (boolean|null);
+
+                /** IChat unreadCount */
+                unreadCount?: (number|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -5385,6 +5391,246 @@ export namespace lingcat {
 
             /** Shape of a Mark_Notifications_Read_Response. */
             type $Shape = lingcat.methods.Mark_Notifications_Read_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Mark_Chat_Read_Request.
+         * @deprecated Use lingcat.methods.Mark_Chat_Read_Request.$Properties instead.
+         */
+        interface IMark_Chat_Read_Request extends lingcat.methods.Mark_Chat_Read_Request.$Properties {
+        }
+
+        /** Represents a Mark_Chat_Read_Request. */
+        class Mark_Chat_Read_Request {
+
+            /**
+             * Constructs a new Mark_Chat_Read_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Mark_Chat_Read_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Mark_Chat_Read_Request accessToken. */
+            accessToken: string;
+
+            /** Mark_Chat_Read_Request chatId. */
+            chatId: string;
+
+            /** Mark_Chat_Read_Request messageId. */
+            messageId: number;
+
+            /**
+             * Creates a new Mark_Chat_Read_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Mark_Chat_Read_Request instance
+             */
+            static create(properties: lingcat.methods.Mark_Chat_Read_Request.$Shape): lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape;
+            static create(properties?: lingcat.methods.Mark_Chat_Read_Request.$Properties): lingcat.methods.Mark_Chat_Read_Request;
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Request message. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Request.verify|verify} messages.
+             * @param message Mark_Chat_Read_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Mark_Chat_Read_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Request message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Request.verify|verify} messages.
+             * @param message Mark_Chat_Read_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Mark_Chat_Read_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Mark_Chat_Read_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape} Mark_Chat_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape;
+
+            /**
+             * Decodes a Mark_Chat_Read_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape} Mark_Chat_Read_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Mark_Chat_Read_Request & lingcat.methods.Mark_Chat_Read_Request.$Shape;
+
+            /**
+             * Verifies a Mark_Chat_Read_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Mark_Chat_Read_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Mark_Chat_Read_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Mark_Chat_Read_Request;
+
+            /**
+             * Creates a plain object from a Mark_Chat_Read_Request message. Also converts values to other types if specified.
+             * @param message Mark_Chat_Read_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Mark_Chat_Read_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Mark_Chat_Read_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Mark_Chat_Read_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Mark_Chat_Read_Request {
+
+            /** Properties of a Mark_Chat_Read_Request. */
+            interface $Properties {
+
+                /** Mark_Chat_Read_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Mark_Chat_Read_Request chatId */
+                chatId?: (string|null);
+
+                /** Mark_Chat_Read_Request messageId */
+                messageId?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Mark_Chat_Read_Request. */
+            type $Shape = lingcat.methods.Mark_Chat_Read_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Mark_Chat_Read_Response.
+         * @deprecated Use lingcat.methods.Mark_Chat_Read_Response.$Properties instead.
+         */
+        interface IMark_Chat_Read_Response extends lingcat.methods.Mark_Chat_Read_Response.$Properties {
+        }
+
+        /** Represents a Mark_Chat_Read_Response. */
+        class Mark_Chat_Read_Response {
+
+            /**
+             * Constructs a new Mark_Chat_Read_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Mark_Chat_Read_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /**
+             * Creates a new Mark_Chat_Read_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Mark_Chat_Read_Response instance
+             */
+            static create(properties: lingcat.methods.Mark_Chat_Read_Response.$Shape): lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape;
+            static create(properties?: lingcat.methods.Mark_Chat_Read_Response.$Properties): lingcat.methods.Mark_Chat_Read_Response;
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Response message. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Response.verify|verify} messages.
+             * @param message Mark_Chat_Read_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Mark_Chat_Read_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Mark_Chat_Read_Response message, length delimited. Does not implicitly {@link lingcat.methods.Mark_Chat_Read_Response.verify|verify} messages.
+             * @param message Mark_Chat_Read_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Mark_Chat_Read_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Mark_Chat_Read_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape} Mark_Chat_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape;
+
+            /**
+             * Decodes a Mark_Chat_Read_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape} Mark_Chat_Read_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Mark_Chat_Read_Response & lingcat.methods.Mark_Chat_Read_Response.$Shape;
+
+            /**
+             * Verifies a Mark_Chat_Read_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Mark_Chat_Read_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Mark_Chat_Read_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Mark_Chat_Read_Response;
+
+            /**
+             * Creates a plain object from a Mark_Chat_Read_Response message. Also converts values to other types if specified.
+             * @param message Mark_Chat_Read_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Mark_Chat_Read_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Mark_Chat_Read_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Mark_Chat_Read_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Mark_Chat_Read_Response {
+
+            /** Properties of a Mark_Chat_Read_Response. */
+            interface $Properties {
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Mark_Chat_Read_Response. */
+            type $Shape = lingcat.methods.Mark_Chat_Read_Response.$Properties;
         }
 
         /**

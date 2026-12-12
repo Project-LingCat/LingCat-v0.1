@@ -113,6 +113,8 @@ export default class Methods {
     static List_Notifications_Response = 0xbc
     static Mark_Notifications_Read_Request = 0xbd
     static Mark_Notifications_Read_Response = 0xbe
+    static Mark_Chat_Read_Request = 0xbf
+    static Mark_Chat_Read_Response = 0xc0
 
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f

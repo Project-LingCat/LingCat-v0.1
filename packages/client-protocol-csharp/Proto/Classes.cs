@@ -42,53 +42,54 @@ namespace Lingcat.Classes {
             "BCABKAlIAYgBARIdChBhdmF0YXJfZmlsZV9oYXNoGAUgASgJSAKIAQESDAoE",
             "cm9sZRgGIAEoCRITCgtwZXJtaXNzaW9ucxgHIAEoCRIZChFiZWxvbmdfdG9f",
             "Y2hhdF9pZBgIIAEoCUILCglfdXNlcm5hbWVCDgoMX2Rlc2NyaXB0aW9uQhMK",
-            "EV9hdmF0YXJfZmlsZV9oYXNoIqoDCgVJQ2hhdBIKCgJpZBgBIAEoCRISCgV0",
+            "EV9hdmF0YXJfZmlsZV9oYXNoItYDCgVJQ2hhdBIKCgJpZBgBIAEoCRISCgV0",
             "aXRsZRgCIAEoCUgAiAEBEhgKC2NoYXRfdW5pcXVlGAMgASgJSAGIAQESDAoE",
             "dHlwZRgEIAEoCRIdChBhdmF0YXJfZmlsZV9oYXNoGAUgASgJSAKIAQESEAoI",
             "c2V0dGluZ3MYBiABKAkSFwoPbGFzdF9tZXNzYWdlX2lkGAcgASgNEhkKEWxh",
             "c3RfbWVzc2FnZV90aW1lGAggASgEEhgKC2Rlc2NyaXB0aW9uGAkgASgJSAOI",
             "AQESHgoRbGFzdF9tZXNzYWdlX3RleHQYCiABKAlIBIgBARIRCglpc19tZW1i",
             "ZXIYCyABKAgSGQoMcGVlcl91c2VyX2lkGAwgASgJSAWIAQESFwoKZmF2b3Vy",
-            "aXRlZBgNIAEoCEgGiAEBQggKBl90aXRsZUIOCgxfY2hhdF91bmlxdWVCEwoR",
-            "X2F2YXRhcl9maWxlX2hhc2hCDgoMX2Rlc2NyaXB0aW9uQhQKEl9sYXN0X21l",
-            "c3NhZ2VfdGV4dEIPCg1fcGVlcl91c2VyX2lkQg0KC19mYXZvdXJpdGVkIq4B",
-            "CgVJRmlsZRIMCgRoYXNoGAEgASgJEiMKFmZpcnN0X3VwbG9hZF9maWxlX25h",
-            "bWUYAiABKAlIAIgBARIeChFiZWxvbmdfdG9fY2hhdF9pZBgDIAEoCUgBiAEB",
-            "EgwKBG1pbWUYBCABKAkSEwoLdXBsb2FkZWRfYXQYBSABKARCGQoXX2ZpcnN0",
-            "X3VwbG9hZF9maWxlX25hbWVCFAoSX2JlbG9uZ190b19jaGF0X2lkImMKCElT",
-            "dGlja2VyEgwKBGhhc2gYASABKAkSDwoHcGFja19pZBgCIAEoCRIMCgRtaW1l",
-            "GAMgASgJEhIKBWVtb2ppGAQgASgJSACIAQESDAoEc29ydBgFIAEoDUIICgZf",
-            "ZW1vamki6QEKDElTdGlja2VyUGFjaxIKCgJpZBgBIAEoCRINCgV0aXRsZRgC",
-            "IAEoCRIWCg5hdXRob3JfdXNlcl9pZBgDIAEoCRIcCg9jb3Zlcl9maWxlX2hh",
-            "c2gYBCABKAlIAIgBARISCgpjcmVhdGVkX2F0GAUgASgEEhIKCnVwZGF0ZWRf",
-            "YXQYBiABKAQSFwoKc3Vic2NyaWJlZBgHIAEoCEgBiAEBEhYKCWlzX2F1dGhv",
-            "chgIIAEoCEgCiAEBQhIKEF9jb3Zlcl9maWxlX2hhc2hCDQoLX3N1YnNjcmli",
-            "ZWRCDAoKX2lzX2F1dGhvciJaCg5JTWVzc2FnZUVudGl0eRIMCgR0eXBlGAEg",
-            "ASgJEg4KBm9mZnNldBgCIAEoDRIOCgZsZW5ndGgYAyABKA0SEQoEZGF0YRgE",
-            "IAEoCUgAiAEBQgcKBV9kYXRhIqICCghJTWVzc2FnZRIKCgJpZBgBIAEoDRIb",
-            "Cg5zZW5kZXJfdXNlcl9pZBgCIAEoCUgAiAEBEhMKBnN5c3RlbRgDIAEoCEgB",
-            "iAEBEg8KB2NoYXRfaWQYBCABKAkSDAoEdGV4dBgFIAEoCRIMCgR0aW1lGAYg",
-            "ASgEEjEKCGVudGl0aWVzGAcgAygLMh8ubGluZ2NhdC5jbGFzc2VzLklNZXNz",
-            "YWdlRW50aXR5EhYKCWVkaXRlZF9hdBgIIAEoBEgCiAEBEh4KEWNsaWVudF9t",
-            "ZXNzYWdlX2lkGAkgASgJSAOIAQFCEQoPX3NlbmRlcl91c2VyX2lkQgkKB19z",
-            "eXN0ZW1CDAoKX2VkaXRlZF9hdEIUChJfY2xpZW50X21lc3NhZ2VfaWQiLgoL",
-            "SVVzZXJSZW1hcmsSDwoHdXNlcl9pZBgBIAEoCRIOCgZyZW1hcmsYAiABKAki",
-            "4wEKDUlOb3RpZmljYXRpb24SCgoCaWQYASABKAkSDAoEdHlwZRgCIAEoCRIS",
-            "CgV0aXRsZRgDIAEoCUgAiAEBEhEKBGJvZHkYBCABKAlIAYgBARIUCgdjaGF0",
-            "X2lkGAUgASgJSAKIAQESFwoKbWVzc2FnZV9pZBgGIAEoDUgDiAEBEhIKCmNy",
-            "ZWF0ZWRfYXQYByABKAQSFAoHcmVhZF9hdBgIIAEoBEgEiAEBQggKBl90aXRs",
-            "ZUIHCgVfYm9keUIKCghfY2hhdF9pZEINCgtfbWVzc2FnZV9pZEIKCghfcmVh",
-            "ZF9hdCI4ChFFMkVfUHVibGljS2V5SXRlbRIPCgd1c2VyX2lkGAEgASgJEhIK",
-            "CnB1YmxpY19rZXkYAiABKAkijwEKC0lVc2VyRTJFS2V5EhIKCnB1YmxpY19r",
-            "ZXkYASABKAkSHQoVZW5jcnlwdGVkX3ByaXZhdGVfa2V5GAIgASgJEhAKCGtk",
-            "Zl9zYWx0GAMgASgJEhIKCmtkZl9wYXJhbXMYBCABKAkSEgoKcHJpdl9ub25j",
-            "ZRgFIAEoCRITCgtrZXlfdmVyc2lvbhgGIAEoBSI0ChFJVXNlck9ubGluZVN0",
-            "YXR1cxIPCgd1c2VyX2lkGAEgASgJEg4KBm9ubGluZRgCIAEoCCLBAQoTSU1l",
-            "ZXRpbmdQYXJ0aWNpcGFudBIQCghpZGVudGl0eRgBIAEoCRIUCgd1c2VyX2lk",
-            "GAIgASgJSACIAQESFQoIbmlja25hbWUYAyABKAlIAYgBARITCgZyZW1hcmsY",
-            "BCABKAlIAogBARIdChBhdmF0YXJfZmlsZV9oYXNoGAUgASgJSAOIAQFCCgoI",
-            "X3VzZXJfaWRCCwoJX25pY2tuYW1lQgkKB19yZW1hcmtCEwoRX2F2YXRhcl9m",
-            "aWxlX2hhc2hiBnByb3RvMw=="));
+            "aXRlZBgNIAEoCEgGiAEBEhkKDHVucmVhZF9jb3VudBgOIAEoDUgHiAEBQggK",
+            "Bl90aXRsZUIOCgxfY2hhdF91bmlxdWVCEwoRX2F2YXRhcl9maWxlX2hhc2hC",
+            "DgoMX2Rlc2NyaXB0aW9uQhQKEl9sYXN0X21lc3NhZ2VfdGV4dEIPCg1fcGVl",
+            "cl91c2VyX2lkQg0KC19mYXZvdXJpdGVkQg8KDV91bnJlYWRfY291bnQirgEK",
+            "BUlGaWxlEgwKBGhhc2gYASABKAkSIwoWZmlyc3RfdXBsb2FkX2ZpbGVfbmFt",
+            "ZRgCIAEoCUgAiAEBEh4KEWJlbG9uZ190b19jaGF0X2lkGAMgASgJSAGIAQES",
+            "DAoEbWltZRgEIAEoCRITCgt1cGxvYWRlZF9hdBgFIAEoBEIZChdfZmlyc3Rf",
+            "dXBsb2FkX2ZpbGVfbmFtZUIUChJfYmVsb25nX3RvX2NoYXRfaWQiYwoISVN0",
+            "aWNrZXISDAoEaGFzaBgBIAEoCRIPCgdwYWNrX2lkGAIgASgJEgwKBG1pbWUY",
+            "AyABKAkSEgoFZW1vamkYBCABKAlIAIgBARIMCgRzb3J0GAUgASgNQggKBl9l",
+            "bW9qaSLpAQoMSVN0aWNrZXJQYWNrEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIg",
+            "ASgJEhYKDmF1dGhvcl91c2VyX2lkGAMgASgJEhwKD2NvdmVyX2ZpbGVfaGFz",
+            "aBgEIAEoCUgAiAEBEhIKCmNyZWF0ZWRfYXQYBSABKAQSEgoKdXBkYXRlZF9h",
+            "dBgGIAEoBBIXCgpzdWJzY3JpYmVkGAcgASgISAGIAQESFgoJaXNfYXV0aG9y",
+            "GAggASgISAKIAQFCEgoQX2NvdmVyX2ZpbGVfaGFzaEINCgtfc3Vic2NyaWJl",
+            "ZEIMCgpfaXNfYXV0aG9yIloKDklNZXNzYWdlRW50aXR5EgwKBHR5cGUYASAB",
+            "KAkSDgoGb2Zmc2V0GAIgASgNEg4KBmxlbmd0aBgDIAEoDRIRCgRkYXRhGAQg",
+            "ASgJSACIAQFCBwoFX2RhdGEiogIKCElNZXNzYWdlEgoKAmlkGAEgASgNEhsK",
+            "DnNlbmRlcl91c2VyX2lkGAIgASgJSACIAQESEwoGc3lzdGVtGAMgASgISAGI",
+            "AQESDwoHY2hhdF9pZBgEIAEoCRIMCgR0ZXh0GAUgASgJEgwKBHRpbWUYBiAB",
+            "KAQSMQoIZW50aXRpZXMYByADKAsyHy5saW5nY2F0LmNsYXNzZXMuSU1lc3Nh",
+            "Z2VFbnRpdHkSFgoJZWRpdGVkX2F0GAggASgESAKIAQESHgoRY2xpZW50X21l",
+            "c3NhZ2VfaWQYCSABKAlIA4gBAUIRCg9fc2VuZGVyX3VzZXJfaWRCCQoHX3N5",
+            "c3RlbUIMCgpfZWRpdGVkX2F0QhQKEl9jbGllbnRfbWVzc2FnZV9pZCIuCgtJ",
+            "VXNlclJlbWFyaxIPCgd1c2VyX2lkGAEgASgJEg4KBnJlbWFyaxgCIAEoCSLj",
+            "AQoNSU5vdGlmaWNhdGlvbhIKCgJpZBgBIAEoCRIMCgR0eXBlGAIgASgJEhIK",
+            "BXRpdGxlGAMgASgJSACIAQESEQoEYm9keRgEIAEoCUgBiAEBEhQKB2NoYXRf",
+            "aWQYBSABKAlIAogBARIXCgptZXNzYWdlX2lkGAYgASgNSAOIAQESEgoKY3Jl",
+            "YXRlZF9hdBgHIAEoBBIUCgdyZWFkX2F0GAggASgESASIAQFCCAoGX3RpdGxl",
+            "QgcKBV9ib2R5QgoKCF9jaGF0X2lkQg0KC19tZXNzYWdlX2lkQgoKCF9yZWFk",
+            "X2F0IjgKEUUyRV9QdWJsaWNLZXlJdGVtEg8KB3VzZXJfaWQYASABKAkSEgoK",
+            "cHVibGljX2tleRgCIAEoCSKPAQoLSVVzZXJFMkVLZXkSEgoKcHVibGljX2tl",
+            "eRgBIAEoCRIdChVlbmNyeXB0ZWRfcHJpdmF0ZV9rZXkYAiABKAkSEAoIa2Rm",
+            "X3NhbHQYAyABKAkSEgoKa2RmX3BhcmFtcxgEIAEoCRISCgpwcml2X25vbmNl",
+            "GAUgASgJEhMKC2tleV92ZXJzaW9uGAYgASgFIjQKEUlVc2VyT25saW5lU3Rh",
+            "dHVzEg8KB3VzZXJfaWQYASABKAkSDgoGb25saW5lGAIgASgIIsEBChNJTWVl",
+            "dGluZ1BhcnRpY2lwYW50EhAKCGlkZW50aXR5GAEgASgJEhQKB3VzZXJfaWQY",
+            "AiABKAlIAIgBARIVCghuaWNrbmFtZRgDIAEoCUgBiAEBEhMKBnJlbWFyaxgE",
+            "IAEoCUgCiAEBEh0KEGF2YXRhcl9maWxlX2hhc2gYBSABKAlIA4gBAUIKCghf",
+            "dXNlcl9pZEILCglfbmlja25hbWVCCQoHX3JlbWFya0ITChFfYXZhdGFyX2Zp",
+            "bGVfaGFzaGIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -96,7 +97,7 @@ namespace Lingcat.Classes {
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.FederationPackage), global::Lingcat.Classes.FederationPackage.Parser, new[]{ "OriginServer", "TargetServer", "Timestamp", "Payload", "Signature" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IUser), global::Lingcat.Classes.IUser.Parser, new[]{ "Id", "Username", "Nickname", "Description", "AvatarFileHash" }, new[]{ "Username", "Description", "AvatarFileHash" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IChatAdmin), global::Lingcat.Classes.IChatAdmin.Parser, new[]{ "Id", "Username", "Nickname", "Description", "AvatarFileHash", "Role", "Permissions", "BelongToChatId" }, new[]{ "Username", "Description", "AvatarFileHash" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IChat), global::Lingcat.Classes.IChat.Parser, new[]{ "Id", "Title", "ChatUnique", "Type", "AvatarFileHash", "Settings", "LastMessageId", "LastMessageTime", "Description", "LastMessageText", "IsMember", "PeerUserId", "Favourited" }, new[]{ "Title", "ChatUnique", "AvatarFileHash", "Description", "LastMessageText", "PeerUserId", "Favourited" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IChat), global::Lingcat.Classes.IChat.Parser, new[]{ "Id", "Title", "ChatUnique", "Type", "AvatarFileHash", "Settings", "LastMessageId", "LastMessageTime", "Description", "LastMessageText", "IsMember", "PeerUserId", "Favourited", "UnreadCount" }, new[]{ "Title", "ChatUnique", "AvatarFileHash", "Description", "LastMessageText", "PeerUserId", "Favourited", "UnreadCount" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IFile), global::Lingcat.Classes.IFile.Parser, new[]{ "Hash", "FirstUploadFileName", "BelongToChatId", "Mime", "UploadedAt" }, new[]{ "FirstUploadFileName", "BelongToChatId" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.ISticker), global::Lingcat.Classes.ISticker.Parser, new[]{ "Hash", "PackId", "Mime", "Emoji", "Sort" }, new[]{ "Emoji" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IStickerPack), global::Lingcat.Classes.IStickerPack.Parser, new[]{ "Id", "Title", "AuthorUserId", "CoverFileHash", "CreatedAt", "UpdatedAt", "Subscribed", "IsAuthor" }, new[]{ "CoverFileHash", "Subscribed", "IsAuthor" }, null, null, null),
@@ -1994,6 +1995,7 @@ namespace Lingcat.Classes {
       isMember_ = other.isMember_;
       peerUserId_ = other.peerUserId_;
       favourited_ = other.favourited_;
+      unreadCount_ = other.unreadCount_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2251,6 +2253,31 @@ namespace Lingcat.Classes {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "unread_count" field.</summary>
+    public const int UnreadCountFieldNumber = 14;
+    private uint unreadCount_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint UnreadCount {
+      get { if ((_hasBits0 & 2) != 0) { return unreadCount_; } else { return 0; } }
+      set {
+        _hasBits0 |= 2;
+        unreadCount_ = value;
+      }
+    }
+    /// <summary>Gets whether the "unread_count" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasUnreadCount {
+      get { return (_hasBits0 & 2) != 0; }
+    }
+    /// <summary>Clears the value of the "unread_count" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearUnreadCount() {
+      _hasBits0 &= ~2;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2279,6 +2306,7 @@ namespace Lingcat.Classes {
       if (IsMember != other.IsMember) return false;
       if (PeerUserId != other.PeerUserId) return false;
       if (Favourited != other.Favourited) return false;
+      if (UnreadCount != other.UnreadCount) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2299,6 +2327,7 @@ namespace Lingcat.Classes {
       if (IsMember != false) hash ^= IsMember.GetHashCode();
       if (HasPeerUserId) hash ^= PeerUserId.GetHashCode();
       if (HasFavourited) hash ^= Favourited.GetHashCode();
+      if (HasUnreadCount) hash ^= UnreadCount.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2369,6 +2398,10 @@ namespace Lingcat.Classes {
         output.WriteRawTag(104);
         output.WriteBool(Favourited);
       }
+      if (HasUnreadCount) {
+        output.WriteRawTag(112);
+        output.WriteUInt32(UnreadCount);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2431,6 +2464,10 @@ namespace Lingcat.Classes {
         output.WriteRawTag(104);
         output.WriteBool(Favourited);
       }
+      if (HasUnreadCount) {
+        output.WriteRawTag(112);
+        output.WriteUInt32(UnreadCount);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2479,6 +2516,9 @@ namespace Lingcat.Classes {
       }
       if (HasFavourited) {
         size += 1 + 1;
+      }
+      if (HasUnreadCount) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(UnreadCount);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2530,6 +2570,9 @@ namespace Lingcat.Classes {
       }
       if (other.HasFavourited) {
         Favourited = other.Favourited;
+      }
+      if (other.HasUnreadCount) {
+        UnreadCount = other.UnreadCount;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2598,6 +2641,10 @@ namespace Lingcat.Classes {
             Favourited = input.ReadBool();
             break;
           }
+          case 112: {
+            UnreadCount = input.ReadUInt32();
+            break;
+          }
         }
       }
     #endif
@@ -2663,6 +2710,10 @@ namespace Lingcat.Classes {
           }
           case 104: {
             Favourited = input.ReadBool();
+            break;
+          }
+          case 112: {
+            UnreadCount = input.ReadUInt32();
             break;
           }
         }

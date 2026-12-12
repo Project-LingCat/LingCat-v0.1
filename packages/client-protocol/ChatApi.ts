@@ -17,6 +17,7 @@ function protoChatToIChat(chat: LingCatProto.classes.IChat.$Properties) {
         is_member: chat.isMember,
         peer_user_id: chat.peerUserId,
         favourited: chat.favourited ?? undefined,
+        unread_count: chat.unreadCount ?? 0,
     } as IChat
 }
 
@@ -51,6 +52,32 @@ function protoEntityToIMessageEntity(
 }
 
 export default class ChatApi {
+    /** 标记会话已读到指定消息 */
+    static async markChatRead(client: LingCatClient, {
+        access_token,
+        chat_id,
+        message_id,
+        timeout,
+    }: {
+        access_token: string
+        chat_id: string
+        message_id: number
+        timeout?: number
+    }) {
+        decodeOrThrow<LingCatProto.methods.Mark_Chat_Read_Response>(
+            LingCatProto.methods.Mark_Chat_Read_Response,
+            (await client.invoke({
+                method_id: Methods.Mark_Chat_Read_Request,
+                data: LingCatProto.methods.Mark_Chat_Read_Request.encode({
+                    accessToken: access_token,
+                    chatId: chat_id,
+                    messageId: message_id,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+    }
+
     /**
      * 添加管理员（仅群主可操作）
      */

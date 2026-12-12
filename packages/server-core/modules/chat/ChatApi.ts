@@ -260,6 +260,25 @@ case Methods.Get_My_Chats_Request: {
              *           创建群组
              * ===============================
              */
+            case Methods.Mark_Chat_Read_Request: {
+                const data = LingCatProto.methods.Mark_Chat_Read_Request.decode(mPackage.data)
+                const user_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+                if (!await UserChatLinker.isUserChatLinked(user_id, data.chatId))
+                    return sendError(sendPackage, mPackage.method_id, 'You are not a member of this chat', Code.Forbidden)
+
+                await UserChatLinker.setLastRead(user_id, data.chatId, data.messageId)
+                broadcastToUserClients(connections, user_id, (send) => send(Package.encode({
+                    method_id: Methods.Update_My_Chats_Event,
+                    flags: 0,
+                    data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish(),
+                })))
+                sendPackage(Package.encode({
+                    method_id: Methods.Mark_Chat_Read_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Mark_Chat_Read_Response.encode({}).finish(),
+                }))
+                break
+            }
             default: {
                 return false
             }

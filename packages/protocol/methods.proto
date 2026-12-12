@@ -140,6 +140,14 @@ message Mark_Notifications_Read_Response {
     uint32 unread_count = 1;
 }
 
+message Mark_Chat_Read_Request {
+    string access_token = 1;
+    string chat_id = 2;
+    uint32 message_id = 3;
+}
+
+message Mark_Chat_Read_Response {}
+
 message Request_File_Upload_Request {
     string access_token = 1;
 }

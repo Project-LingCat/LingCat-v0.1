@@ -82,6 +82,11 @@ function ChatListItem({ chat, active, index, enableLayout }: { chat: IChat; acti
                         />
                     </PresenceAvatar>
                     <span slot="description">{chat.last_message_text}</span>
+                    {!!chat.unread_count && (
+                        <mdui-badge slot="end-icon" variant="large">
+                            {chat.unread_count > 99 ? '99+' : chat.unread_count}
+                        </mdui-badge>
+                    )}
                 </mdui-list-item>
 
                 <mdui-menu>

@@ -16,6 +16,7 @@ export async function IChatToProtoChat(c: IChat, user_id?: string, isMember?: bo
         lastMessageText: c.last_message_text,
         isMember: isMember == undefined ? c.is_member : isMember,
         favourited: c.favourited,
+        unreadCount: c.unread_count,
     }
     if (c.type == 'private' && user_id) {
         const anotherUserId = await UserChatLinker.getAnotherUserInPrivateChat(c.id, user_id)

@@ -221,6 +221,9 @@ test('SQLite message append is idempotent and commits the chat summary with the 
             assert.equal(listed.id, chat);
             assert.equal(listed.last_message_id, a.id);
             assert.equal(listed.last_message_text, 'race');
+            assert.equal(listed.unread_count, 3);
+            await Links.setLastRead('u1', chat, a.id);
+            assert.equal((await Links.queryChatsOfUser('u1', { limit: 10 }))[0].unread_count, 0);
 
             const readSummary = await db('ChatSummaries').where({ chat_id: chat }).first();
             assert.equal(readSummary.last_message_id, a.id);

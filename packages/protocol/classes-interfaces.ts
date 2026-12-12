@@ -71,6 +71,8 @@ export interface IChat {
      * 该字段只存在于客户端, 由服务端在运行时映射
      */
     favourited?: boolean
+    /** 当前用户在该会话中的未读数（服务端运行时映射） */
+    unread_count?: number
 }
 
 export interface IFile {
