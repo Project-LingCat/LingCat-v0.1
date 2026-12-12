@@ -1,5 +1,5 @@
 import { Code, type IMessage, type IMessageEntity } from 'lingcat-protocol'
-import type { AppendResult, MessagePage, MessageStore, MessageSummary, NewMessage } from 'lingcat-server-storage-api'
+import type { AppendResult, MessagePage, MessageStore, MessageSummary, NewMessage } from './MessageStore.ts'
 import { db } from '../../../core/database/db.ts'
 import ChatDataBase from '../../chat/data/ChatDataBase.ts'
 

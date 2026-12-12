@@ -1,30 +1,14 @@
 import { Code, type IMessageEntity } from 'lingcat-protocol'
 import { db } from "../../../core/database/db.ts"
 import { randomUUID } from 'node:crypto'
-import { join } from 'node:path'
-import { base_data_path, config } from '../../../config.ts'
-import { JournalMessageStore } from 'lingcat-storage-engine'
-import { HttpMessageStore, type AppendResult, type MessageStore, type MessageSummary, type NewMessage } from 'lingcat-server-storage-api'
+import { type AppendResult, type MessageSummary, type NewMessage } from './MessageStore.ts'
 import SqliteMessageStore from './SqliteMessageStore.ts'
+import PostgresMessageStore from './PostgresMessageStore.ts'
+import { databaseClient } from '../../../core/database/db.ts'
 import ChatSummaryDataBase from '../../chat/data/ChatSummaryDataBase.ts'
 import OutboxDataBase from '../../../core/events/OutboxDataBase.ts'
 
-const tableName = 'Messages'
-
-async function openStore(): Promise<MessageStore> {
-    const settings = config.message_storage
-    if (settings === undefined) return new SqliteMessageStore()
-    if (settings?.mode !== 'embedded' && settings?.mode !== 'remote') throw new Error('Invalid message_storage mode')
-    if (await db(tableName).select('id').first()) {
-        throw new Error('Existing SQLite message history cannot be switched to the experimental message store')
-    }
-    if (settings.mode === 'embedded') return JournalMessageStore.open(join(base_data_path, 'message_storage'))
-    const remote = new HttpMessageStore(settings.url, process.env.LINGCAT_STORAGE_TOKEN ?? '')
-    await remote.latest([])
-    return remote
-}
-
-const store = await openStore()
+const store = databaseClient === 'postgres' ? new PostgresMessageStore() : new SqliteMessageStore()
 
 export default class MessageDataBase {
     static async latest(chatIds: string[]): Promise<Map<string, MessageSummary>> {

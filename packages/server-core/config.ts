@@ -15,8 +15,13 @@ export interface LingCatServerConfig {
     /** refresh token 有效期（秒） */
     refresh_token_ttl_seconds?: number
     max_file_size?: number
-    /** 远程模式的 url 是独立存储服务的 HTTP(S) 地址；省略此项时使用 SQLite。 */
-    message_storage?: { mode: 'embedded' } | { mode: 'remote'; url: string }
+    /** 数据库连接；省略时使用 lingcat_data/LingCat.db */
+    database?: {
+        client?: 'sqlite3' | 'postgres'
+        filename?: string
+        url?: string
+        pool?: { min?: number, max?: number }
+    }
 
     site_title: string
     /** 部署子路径 (如 '/lingcat'); 用于拼接 OAuth 回调地址, 根路径留空 */
@@ -105,6 +110,7 @@ const default_config: LingCatServerConfig = {
     token_secret: crypto.randomBytes(16).toString('utf-8'),
     session_access_token_ttl_seconds: 3600,
     refresh_token_ttl_seconds: 30 * 24 * 60 * 60,
+    database: { client: 'sqlite3' },
 
     site_title: '灵猫',
     base_path: '',

@@ -3,7 +3,7 @@ import { WebhookReceiver } from 'livekit-server-sdk'
 import { Code } from 'lingcat-protocol'
 import type { HttpUser, HttpSessionResponse, HttpFileTicket } from 'lingcat-protocol'
 import { config } from '../../config.ts'
-import { db } from '../database/db.ts'
+import { checkDatabase } from '../database/db.ts'
 import MeetingDataBase from '../../modules/calls/data/MeetingDataBase.ts'
 import UserDataBase from '../../modules/users/data/UserDataBase.ts'
 import TokenManager from '../auth/TokenManager.ts'
@@ -42,7 +42,7 @@ export default function registerHttpApiV1(app: express.Express, crypto: HttpCryp
         res.json({ ok: true, uptime: process.uptime() })
     })
     app.get('/readyz', route(async (req, res) => {
-        await db.raw('select 1')
+        await checkDatabase()
         res.json({ ok: true })
     }))
 

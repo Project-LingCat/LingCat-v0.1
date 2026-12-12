@@ -11,7 +11,7 @@ const tables: Array<[string, TableBuilder]> = [
         table.string('password').notNullable()
         table.string('description')
         table.string('avatar_file_hash')
-        table.integer('created_at').notNullable()
+        table.bigInteger('created_at').notNullable()
     }],
     ['Chats', (table) => {
         table.increments('key_id').primary()
@@ -22,9 +22,9 @@ const tables: Array<[string, TableBuilder]> = [
         table.string('avatar_file_hash')
         table.string('type').notNullable()
         table.string('settings').defaultTo('{}').notNullable()
-        table.integer('created_at').notNullable()
+        table.bigInteger('created_at').notNullable()
         table.integer('last_message_id').defaultTo(0).notNullable()
-        table.integer('last_message_time').defaultTo(0).notNullable()
+        table.bigInteger('last_message_time').defaultTo(0).notNullable()
         table.index('last_message_time', 'idx_chats_last_msg_time')
     }],
     ['UserChatLinker', (table) => {
@@ -53,8 +53,8 @@ const tables: Array<[string, TableBuilder]> = [
         table.boolean('system')
         table.string('text').notNullable()
         table.text('entities').notNullable().defaultTo('[]')
-        table.integer('time').notNullable()
-        table.integer('edited_at')
+        table.bigInteger('time').notNullable()
+        table.bigInteger('edited_at')
         table.unique(['chat_id', 'id'], 'idx_chat_id')
     }],
     ['FilesMap', (table) => {
@@ -62,9 +62,9 @@ const tables: Array<[string, TableBuilder]> = [
         table.string('hash').unique().notNullable()
         table.string('first_upload_file_name')
         table.string('belong_to_chat_id')
-        table.integer('uploaded_at').notNullable()
+        table.bigInteger('uploaded_at').notNullable()
         table.string('mime').notNullable()
-        table.integer('last_used_time')
+        table.bigInteger('last_used_time')
     }],
     ['Meetings', (table) => {
         table.string('id').primary()
@@ -72,15 +72,15 @@ const tables: Array<[string, TableBuilder]> = [
         table.string('room').notNullable()
         table.string('starter_user_id').notNullable()
         table.string('title')
-        table.integer('created_at').notNullable()
-        table.integer('last_active_at')
+        table.bigInteger('created_at').notNullable()
+        table.bigInteger('last_active_at')
     }],
     ['OAuthIdentities', (table) => {
         table.increments('key_id').primary()
         table.string('provider').notNullable()
         table.string('subject').notNullable()
         table.string('user_id').notNullable()
-        table.integer('created_at').notNullable()
+        table.bigInteger('created_at').notNullable()
         table.unique(['provider', 'subject'], 'idx_unique_provider_subject')
         table.index('user_id', 'idx_oauth_user_id')
     }],
@@ -100,8 +100,8 @@ const tables: Array<[string, TableBuilder]> = [
         table.string('title').notNullable()
         table.string('author_user_id').notNullable()
         table.string('cover_file_hash')
-        table.integer('created_at').notNullable()
-        table.integer('updated_at').notNullable()
+        table.bigInteger('created_at').notNullable()
+        table.bigInteger('updated_at').notNullable()
         table.index('author_user_id', 'idx_sticker_pack_author')
     }],
     ['Stickers', (table) => {
@@ -116,7 +116,7 @@ const tables: Array<[string, TableBuilder]> = [
     ['UserStickerPacks', (table) => {
         table.string('user_id').notNullable()
         table.string('pack_id').notNullable()
-        table.integer('created_at').notNullable()
+        table.bigInteger('created_at').notNullable()
         table.primary(['user_id', 'pack_id'])
         table.index('user_id', 'idx_user_sticker_pack')
     }],
@@ -152,7 +152,7 @@ export async function up(knex: Knex) {
     // 兼容旧版本数据库: Meetings 早期没有 last_active_at
     if (await knex.schema.hasTable('Meetings') && !await knex.schema.hasColumn('Meetings', 'last_active_at')) {
         await knex.schema.alterTable('Meetings', (table) => {
-            table.integer('last_active_at')
+            table.bigInteger('last_active_at')
         })
     }
 }

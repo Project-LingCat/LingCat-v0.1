@@ -1,11 +1,12 @@
 import createLingCatServer from 'lingcat-server'
 import { base_data_path, config } from 'lingcat-server/config'
-import { db } from 'lingcat-server/database'
+import { checkDatabase, closeDatabase } from 'lingcat-server/database'
 import { runMigrations } from 'lingcat-server/migrate'
 import MessageDataBase from 'lingcat-server/messages'
 
 const [, applied] = await runMigrations()
 if (applied.length) console.log('[Server] applied migrations:', applied.join(', '))
+await checkDatabase()
 await MessageDataBase.rebuildChatSummaries()
 
 const server = createLingCatServer(base_data_path)
@@ -34,7 +35,7 @@ async function shutdown(signal: string) {
     force.unref?.()
 
     try { await server.close() } catch (e) { console.error('[Server] close error', e) }
-    try { await db.destroy() } catch (e) { console.error('[Server] db destroy error', e) }
+    try { await closeDatabase() } catch (e) { console.error('[Server] db destroy error', e) }
 
     clearTimeout(force)
     console.log('[Server] bye')

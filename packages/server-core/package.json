@@ -17,11 +17,10 @@
         "jsonwebtoken": "^9.0.3",
         "knex": "^3.2.10",
         "lingcat-protocol": "*",
-        "lingcat-server-storage-api": "*",
         "lingcat-shared": "*",
-        "lingcat-storage-engine": "*",
         "livekit-server-sdk": "^2.19.1",
         "openid-client": "^6.8.8",
+        "pg": "^8.23.1",
         "sqlite3": "^6.0.1",
         "ws": "^8.19.0"
     },

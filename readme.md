@@ -43,37 +43,20 @@ npm run server
 
 > 所有数据（数据库、密钥、上传文件）存放在 `./lingcat_data/`
 
-### 实验性消息存储
+### 数据库配置
 
-默认仍使用 SQLite。自研消息引擎支持嵌入式和独立 HTTP RPC 两种运行方式，负责消息历史、编辑和会话最新消息；用户、会话成员和文件元数据仍在 SQLite。请在**新的测试实例**中启用：已有 SQLite 消息的实例会拒绝切换，目前没有历史迁移工具。
-
-- **嵌入式**：在 `lingcat_data/config.json` 中添加 `"message_storage": { "mode": "embedded" }`，然后正常启动服务端。日志写入 `lingcat_data/message_storage/`。
-- **独立 RPC**：为两个进程配置同一个随机 `LINGCAT_STORAGE_TOKEN`（至少 32 个可见 ASCII 字符）。在仓库根目录运行 `npm run storage-server`，或进入 `apps/storage-server/` 运行 `npm start`。再在灵猫的 `lingcat_data/config.json` 中添加 `"message_storage": { "mode": "remote", "url": "http://127.0.0.1:3602" }` 并运行 `npm run server`。
-
-存储服务端由 [`apps/storage-server/config.ts`](apps/storage-server/config.ts) 读取 `lingcat_storage/config.json`，可配置自己的监听地址和数据目录：
+默认使用本地 SQLite：`lingcat_data/LingCat.db`。如需切换到 PostgreSQL，在 `lingcat_data/config.json` 中配置：
 
 ```json
 {
-    "hostname": "127.0.0.1",
-    "port": 3602,
-    "data_dir": "./lingcat_storage"
+    "database": {
+        "client": "postgres",
+        "url": "postgres://user:password@localhost:5432/lingcat"
+    }
 }
 ```
 
-以上也是默认值。配置文件和数据目录的相对路径都以存储进程的工作目录为准。可通过 `LINGCAT_STORAGE_CONFIG` 指定配置文件，或用 `LINGCAT_STORAGE_HOST`、`LINGCAT_STORAGE_PORT`、`LINGCAT_STORAGE_DIR` 覆盖对应字段。存储服务也可从配置文件的 `token` 字段读取令牌，环境变量优先；灵猫主进程仍从 `LINGCAT_STORAGE_TOKEN` 读取。跨机器使用时将 RPC 放在私网内，并通过 HTTPS 代理访问；`/internal/storage/v1/messages` 不应挂到公开的客户端入口。
-
-引擎在追加日志刷盘后才确认写入，远程追加重试会复用同一个请求 ID。每份日志只允许一个写入进程；异常退出后如果留下 `messages-v1.lock`，确认原进程已停止后再手动删除锁文件并重启。当前在内存中维护消息索引和去重记录，重启时重放全部日志，适合验证单节点行为。
-
-运行 `npm run test-storage` 可验证嵌入式、RPC、日志重放和丢失响应后的重试。
-
-只部署存储服务时，可以在一份干净的检出中只安装其运行依赖：
-
-```bash
-npm ci --workspace lingcat-storage --omit=dev
-npm run storage-server
-```
-
-根目录的 `npm install` 用于全仓开发；`--omit=dev` 单独使用不会限制工作区范围。现代 Yarn 的对应命令是 `yarn workspaces focus lingcat-storage --production`，需要项目先采用 Yarn 并生成 `yarn.lock`。
+也可以用环境变量 `LINGCAT_DATABASE_URL` 和 `LINGCAT_DATABASE_CLIENT` 覆盖。服务启动时会自动执行所有模块的数据库迁移；迁移文件位于 `packages/server-core/modules/*/migrations/`，核心基线在 `core/database/migrations/`。PostgreSQL 支持目前是实验性的，本地未安装 PostgreSQL 时相关测试会自动跳过。
 
 ## LiveKit 功能部署
 
@@ -213,15 +196,12 @@ http {
 LingCat/
 ├── apps/
 │   ├── main-server/             主服务入口：监听和进程生命周期
-│   ├── storage-server/          独立存储服务入口、配置和 HTTP RPC 接入
 │   ├── web-client/              Web 端 (React + Vite)
 │   ├── android/                 Android 客户端
 │   ├── desktop-electron/        Electron 桌面端
 │   └── desktop-native/          .NET 原生桌面端
 ├── packages/
 │   ├── server-core/             主服务实现：HTTP、WS 和现有业务代码
-│   ├── storage-engine/          可嵌入的消息日志引擎
-│   ├── storage-api/             存储接口、数据类型和 HTTP RPC 客户端
 │   ├── protocol/                协议定义 (Protobuf + TypeScript)
 │   ├── client-protocol/         客户端协议实现
 │   ├── client-protocol-csharp/  C# 客户端协议
