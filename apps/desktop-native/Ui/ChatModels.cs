@@ -22,6 +22,7 @@ internal sealed class ChatSummary
     public string Snippet { get; set; } = string.Empty;
     public string Time { get; set; } = string.Empty;
     public uint LastMessageId { get; set; }
+    public uint UnreadCount { get; set; }
     public bool LastMessageEdited { get; set; }
     public bool IsFavourite { get; set; }
     public bool IsGroup { get; init; }

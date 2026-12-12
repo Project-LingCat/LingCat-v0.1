@@ -740,6 +740,7 @@ class ChatViewModel : ViewModel() {
                 } else {
                     _uiState.value = _uiState.value.copy(isLoading = false)
                 }
+                _uiState.value.messages.firstOrNull()?.let { markChatRead(chatId, it.id) }
 
             } catch (e: Exception) {
                 Log.e(TAG, "load remote history failed", e)
@@ -749,6 +750,18 @@ class ChatViewModel : ViewModel() {
                 } else {
                     _uiState.value = _uiState.value.copy(isLoading = false)
                 }
+            }
+        }
+    }
+
+    private fun markChatRead(chatId: String, messageId: Int) {
+        val client = LingCatClientManager.currentClient ?: return
+        val token = LingCatClientManager.currentToken ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                ChatApi.markChatRead(client, token, chatId, messageId)
+            } catch (e: Exception) {
+                Log.w(TAG, "mark chat read failed", e)
             }
         }
     }
@@ -769,6 +782,9 @@ class ChatViewModel : ViewModel() {
                 .sortedWith(compareByDescending<IMessage> { it.time }.thenByDescending { it.id })
 
             _uiState.value = state.copy(messages = newList)
+            if (msg.chatId == currentChatId && msg.senderUserId != LingCatClientManager.currentUserId) {
+                markChatRead(msg.chatId, msg.id)
+            }
         }
     }
 

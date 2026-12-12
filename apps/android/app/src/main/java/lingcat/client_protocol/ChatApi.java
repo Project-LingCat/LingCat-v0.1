@@ -412,6 +412,25 @@ public final class ChatApi {
     //                      消息
     // ============================================================
 
+    public static void markChatRead(LingCatClient client, String accessToken,
+                                    String chatId, int messageId, long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        Mark_Chat_Read_Request req = Mark_Chat_Read_Request.newBuilder()
+                .setAccessToken(accessToken)
+                .setChatId(chatId)
+                .setMessageId(messageId)
+                .build();
+        byte[] data = await(client, Methods.Mark_Chat_Read_Request,
+                req.toByteArray(), timeoutMs).data;
+        decode(Mark_Chat_Read_Response.parser(), data);
+    }
+
+    public static void markChatRead(LingCatClient client, String accessToken,
+                                    String chatId, int messageId)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        markChatRead(client, accessToken, chatId, messageId, DEFAULT_TIMEOUT_MS);
+    }
+
     /** 拉取对话消息（before / after / limit 均可选，null 表示不填） */
     public static List<IMessage> getChatMessages(LingCatClient client,
                                                  String accessToken,

@@ -321,6 +321,24 @@ public static class ChatApi
         return ProtoMapping.ToChat(response.Info);
     }
 
+    public sealed record MarkChatReadOptions(string AccessToken, string ChatId, uint MessageId, int TimeoutMs = 20000);
+
+    /// <summary>标记会话已读到指定消息。</summary>
+    public static Task MarkChatReadAsync(LingCatClient client, MarkChatReadOptions options)
+    {
+        var request = new ProtoMethods.Mark_Chat_Read_Request
+        {
+            AccessToken = options.AccessToken,
+            ChatId = options.ChatId,
+            MessageId = options.MessageId,
+        };
+        return client.InvokeAndDecodeAsync(
+            Methods.Mark_Chat_Read_Request,
+            request,
+            ProtoMethods.Mark_Chat_Read_Response.Parser,
+            options.TimeoutMs);
+    }
+
     public sealed record GetChatMessagesOptions(
         string AccessToken,
         string ChatId,

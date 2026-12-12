@@ -32,6 +32,7 @@ public record Chat
 
     public uint LastMessageId { get; init; }
     public ulong LastMessageTime { get; init; }
+    public uint UnreadCount { get; init; }
     public string? LastMessageText { get; init; }
     public string? Description { get; init; }
 
@@ -221,6 +222,7 @@ internal static class ProtoMapping
         AvatarFileHash = proto.HasAvatarFileHash ? proto.AvatarFileHash : null,
         Settings = proto.Settings,
         LastMessageId = proto.LastMessageId,
+        UnreadCount = proto.UnreadCount,
         LastMessageTime = proto.LastMessageTime,
         LastMessageText = proto.HasLastMessageText ? proto.LastMessageText : null,
         Description = proto.HasDescription ? proto.Description : null,

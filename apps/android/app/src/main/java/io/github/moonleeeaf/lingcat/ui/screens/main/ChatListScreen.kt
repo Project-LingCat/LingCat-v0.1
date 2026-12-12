@@ -492,6 +492,16 @@ fun ChatListItem(
                 )
             }
         },
+        trailingContent = chat.unreadCount.takeIf { it > 0 }?.let { unread ->
+            {
+                Badge(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ) {
+                    Text(if (unread > 99) "99+" else unread.toString())
+                }
+            }
+        },
         colors = ListItemDefaults.colors(containerColor = containerColor),
         modifier = Modifier.clickable { onClick() }
     )

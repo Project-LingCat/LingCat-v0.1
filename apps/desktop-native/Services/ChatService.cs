@@ -39,6 +39,7 @@ internal sealed class ChatService(AuthSession session)
             Snippet = chat.LastMessageText ?? string.Empty,
             Time = FormatTime(chat.LastMessageTime),
             LastMessageId = chat.LastMessageId,
+            UnreadCount = chat.UnreadCount,
             IsFavourite = chat.Favourited == true,
             IsGroup = chat.Type == "group",
         };
@@ -49,7 +50,21 @@ internal sealed class ChatService(AuthSession session)
     {
         var page = await ChatApi.GetChatMessagesPageAsync(session.Client,
             new(session.Stored.Token, chatId, Before: before, After: after, Limit: limit)).ConfigureAwait(false);
-        return page.Messages.OrderBy(message => message.Id).Select(message => ToMessage(
+        var messages = page.Messages;
+        if (before is null && after is null && messages.Count > 0)
+        {
+            var latestId = messages.Max(message => message.Id);
+            try
+            {
+                await ChatApi.MarkChatReadAsync(session.Client,
+                    new(session.Stored.Token, chatId, latestId)).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"[聊天] 标记已读失败：{ex.Message}");
+            }
+        }
+        return messages.OrderBy(message => message.Id).Select(message => ToMessage(
             message.Id, message.Text, message.Time, message.SenderUserId, message.System == true, message.Entities)).ToArray();
     }
 

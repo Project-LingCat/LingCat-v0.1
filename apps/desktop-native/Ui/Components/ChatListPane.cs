@@ -203,6 +203,22 @@ internal sealed class ChatListPane
                     .GridPosition(1, 1)
                     .Margin(5, 2, 0, 0));
 
+        if (chat.UnreadCount > 0)
+        {
+            grid.Add(new Border()
+                .CornerRadius(9)
+                .Background(UiTheme.Accent)
+                .Padding(6, 1)
+                .HorizontalAlignment(HorizontalAlignment.Right)
+                .VerticalAlignment(VerticalAlignment.Center)
+                .GridPosition(1, 2)
+                .Child(new Label()
+                    .Text(chat.UnreadCount > 99 ? "99+" : chat.UnreadCount.ToString())
+                    .FontSize(10)
+                    .Bold()
+                    .Foreground(UiTheme.OnAccent)));
+        }
+
         var item = new MaterialButton
         {
             Variant = active ? MaterialButtonVariant.FilledTonal : MaterialButtonVariant.Text,
