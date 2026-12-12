@@ -61,6 +61,8 @@ function formatTimeDivider(time: number): { short: string, full: string } {
 export interface MessageListProps {
     chatId: string
     isMember: boolean
+    /** 首次进入时从这条未读消息附近开始定位 */
+    initialFirstUnreadId?: number
     /** 点"编辑"时通知父组件（父组件把 editingMessage 传给 MessageInput） */
     onStartEdit?: (msg: IMessage) => void
     /** 点"回复"时把 [reply:xxx] 插进输入框 */
@@ -72,25 +74,28 @@ export interface MessageListProps {
 export function MessageList({
     chatId,
     isMember,
+    initialFirstUnreadId,
     onStartEdit,
     onInsertText,
     onRecall,
 }: MessageListProps) {
     const virtuosoRef = React.useRef<VirtuosoHandle>(null)
-    const atBottomRef = React.useRef(true)
+    const startAtBottom = initialFirstUnreadId == null
+    const atBottomRef = React.useRef(startAtBottom)
     const newMessageIdsRef = React.useRef<Set<number>>(new Set())
     const jumpVersionRef = React.useRef(0)
-    const [atBottom, setAtBottom] = React.useState(true)
+    const [atBottom, setAtBottom] = React.useState(startAtBottom)
     const [unreadCount, setUnreadCount] = React.useState(0)
 
-    // 切对话时重置滚动状态。
+    // 切对话时重置滚动状态。有未读时不要先按“已在底部”发已读回执。
     React.useEffect(() => {
-        atBottomRef.current = true
+        const bottom = initialFirstUnreadId == null
+        atBottomRef.current = bottom
         newMessageIdsRef.current = new Set()
-        setAtBottom(true)
+        setAtBottom(bottom)
         setUnreadCount(0)
         return () => { jumpVersionRef.current++ }
-    }, [chatId])
+    }, [chatId, initialFirstUnreadId])
 
     // 新消息到达时记录 id 用于入场动画；不在底部时只增加悬浮未读数。
     // 贴底交给 Virtuoso 的 followOutput，避免手动改 scrollTop 与虚拟列表测量互相打架。
@@ -107,11 +112,16 @@ export function MessageList({
     const { sortedIds, firstItemIndex, loadOlder, loadNewer, loading, markRead } = useChatMessages({
         chatId,
         isMember,
+        initialFirstUnreadId,
         onNewMessage: handleNewMessage,
     })
 
     const hasMessages = sortedIds.length > 0
     const latestId = hasMessages ? sortedIds[sortedIds.length - 1] : undefined
+    const firstUnreadIndex = initialFirstUnreadId != null ? sortedIds.indexOf(initialFirstUnreadId) : -1
+    const initialTopMostItemIndex = firstUnreadIndex >= 0
+        ? { index: firstUnreadIndex, align: 'center' as const }
+        : { index: 'LAST' as const, align: 'end' as const }
 
     // 底部才回执已读。首屏、收到新消息、用户回到底部都会走这里。
     React.useEffect(() => {
@@ -235,6 +245,7 @@ export function MessageList({
             && prevMsg.sender_user_id === msg.sender_user_id
 
         const isNew = newMessageIdsRef.current.has(seq)
+        const showUnreadDivider = initialFirstUnreadId != null && seq === initialFirstUnreadId
         if (msg.recalled_at) {
             return (
                 <div key={seq} style={{ textAlign: 'center', opacity: 0.6, fontSize: '87%', padding: '10px' }}>
@@ -251,6 +262,20 @@ export function MessageList({
                 transition={{ duration: 0.22, ease: 'easeOut' }}
                 style={{ position: 'relative' }}
             >
+                {showUnreadDivider && (
+                    <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        margin: '14px 0 10px',
+                        color: 'var(--mdui-color-primary)',
+                        fontSize: '82%',
+                    }}>
+                        <div style={{ flex: 1, height: '1px', background: 'currentColor', opacity: 0.28 }} />
+                        未读消息
+                        <div style={{ flex: 1, height: '1px', background: 'currentColor', opacity: 0.28 }} />
+                    </div>
+                )}
                 {timeInfo && (
                     <div
                         title={timeInfo.full}
@@ -328,7 +353,7 @@ export function MessageList({
                 <MessageHighlight seq={seq} />
             </motion.div>
         )
-    }, [onStartEdit, onInsertText, onRecall])
+    }, [initialFirstUnreadId, onStartEdit, onInsertText, onRecall])
 
     if (!isMember) return null
 
@@ -347,7 +372,7 @@ export function MessageList({
                     style={{ overflowY: 'auto', height: '100%' }}
                     data={sortedIds}
                     firstItemIndex={firstItemIndex}
-                    initialTopMostItemIndex={{ index: 'LAST', align: 'end' }}
+                    initialTopMostItemIndex={initialTopMostItemIndex}
                     followOutput={(bottom) => bottom ? 'auto' : false}
                     atTopThreshold={300}
                     atBottomThreshold={24}

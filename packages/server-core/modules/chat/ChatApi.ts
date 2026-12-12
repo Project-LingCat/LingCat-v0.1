@@ -43,6 +43,7 @@ case Methods.Query_Chat_Info_Request: {
                     const [summary] = await ChatSummaryDataBase.get([chat.id])
                     chat.last_message_id = summary?.last_message_id ?? 0
                     chat.last_message_time = summary?.last_message_time ?? 0
+                    chat.unread_count = Math.max(0, chat.last_message_id - (link?.last_read_message_id ?? 0))
                 }
 
                 sendPackage(Package.encode({

@@ -209,6 +209,11 @@ export function ChatFragment() {
 
     const title = userRemark || chat?.title || '加载中...'
 
+    // 首次进入时从第一条未读消息附近开始加载；已读会话仍直接贴底。
+    const firstUnreadId = chat?.is_member && chat.last_message_id > 0 && (chat.unread_count ?? 0) > 0
+        ? Math.max(1, chat.last_message_id - (chat.unread_count ?? 0) + 1)
+        : undefined
+
     const content = (
         <div style={{
             flex: 1,
@@ -255,6 +260,7 @@ export function ChatFragment() {
                             <MessageList
                                 chatId={chatId}
                                 isMember={true}
+                                initialFirstUnreadId={firstUnreadId}
                                 onStartEdit={setEditingMessage}
                                 onInsertText={insertIntoInput}
                                 onRecall={async (msg) => {

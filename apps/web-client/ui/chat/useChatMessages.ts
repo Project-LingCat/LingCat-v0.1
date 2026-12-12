@@ -11,6 +11,8 @@ export interface UseChatMessagesOptions {
     chatId: string
     /** 非成员不加载 */
     isMember: boolean
+    /** 首次进入时从这条未读消息附近加载；为空则加载最新一页 */
+    initialFirstUnreadId?: number
     /** 新消息追加到 store 后触发（用于"在底部时自动滚到底"） */
     onNewMessage?: () => void
 }
@@ -26,6 +28,7 @@ function requireClient() {
 export function useChatMessages({
     chatId,
     isMember,
+    initialFirstUnreadId,
     onNewMessage,
 }: UseChatMessagesOptions) {
     const sortedIds = useChatMessageStore(s => s.sortedIds)
@@ -35,6 +38,7 @@ export function useChatMessages({
     const loadingOlderRef = React.useRef(false)
     const loadingNewerRef = React.useRef(false)
     const hasOlderRef = React.useRef(true)
+    const hasNewerRef = React.useRef(true)
     const lastMarkedReadRef = React.useRef(0)
 
     React.useEffect(() => {
@@ -65,7 +69,7 @@ export function useChatMessages({
     React.useEffect(() => { onNewMessageRef.current = onNewMessage })
 
     // ============================================================
-    //  初始化：切换对话时清空 + 拉最新一页
+    //  初始化：切换对话时清空 + 从未读位置或最新一页加载
     // ============================================================
     React.useEffect(() => {
         if (!isMember) return
@@ -73,22 +77,59 @@ export function useChatMessages({
 
         useChatMessageStore.getState().clear()
         hasOlderRef.current = true
+        hasNewerRef.current = true
         setLoading(true)
 
         ;(async () => {
             loadingOlderRef.current = true
             try {
                 const { client, token } = requireClient()
-                const page = await ChatApi.getChatMessagesPage(client, {
-                    access_token: token,
-                    limit: PAGE_SIZE,
-                    chat_id: chatId,
-                })
-                if (cancelled) return
-                hasOlderRef.current = page.hasMore
-                useChatMessageStore.getState().initMessages(page.messages)
-                const latest = page.messages[page.messages.length - 1]
-                if (latest) markRead(latest.id)
+                if (initialFirstUnreadId != null) {
+                    const contextSize = Math.floor(PAGE_SIZE / 2)
+                    const [older, newer] = await Promise.all([
+                        ChatApi.getChatMessagesPage(client, {
+                            access_token: token,
+                            chat_id: chatId,
+                            before: initialFirstUnreadId,
+                            limit: contextSize,
+                        }),
+                        ChatApi.getChatMessagesPage(client, {
+                            access_token: token,
+                            chat_id: chatId,
+                            after: initialFirstUnreadId - 1,
+                            limit: PAGE_SIZE - contextSize,
+                        }),
+                    ])
+                    if (cancelled) return
+                    const merged = [...older.messages, ...newer.messages]
+                    if (merged.length === 0) {
+                        const page = await ChatApi.getChatMessagesPage(client, {
+                            access_token: token,
+                            limit: PAGE_SIZE,
+                            chat_id: chatId,
+                        })
+                        if (cancelled) return
+                        hasOlderRef.current = page.hasMore
+                        hasNewerRef.current = false
+                        useChatMessageStore.getState().initMessages(page.messages)
+                    } else {
+                        hasOlderRef.current = older.hasMore
+                        hasNewerRef.current = newer.hasMore
+                        useChatMessageStore.getState().initMessages(merged)
+                    }
+                } else {
+                    const page = await ChatApi.getChatMessagesPage(client, {
+                        access_token: token,
+                        limit: PAGE_SIZE,
+                        chat_id: chatId,
+                    })
+                    if (cancelled) return
+                    hasOlderRef.current = page.hasMore
+                    hasNewerRef.current = false
+                    useChatMessageStore.getState().initMessages(page.messages)
+                    const latest = page.messages[page.messages.length - 1]
+                    if (latest) markRead(latest.id)
+                }
             } catch (e) {
                 if (!cancelled) tipError(e, '拉取消息失败')
             } finally {
@@ -100,7 +141,7 @@ export function useChatMessages({
         return () => {
             cancelled = true
         }
-    }, [chatId, isMember, markRead])
+    }, [chatId, isMember, initialFirstUnreadId, markRead])
 
     // ============================================================
     //  WebSocket：编辑事件 + 新消息
@@ -197,7 +238,7 @@ export function useChatMessages({
     }, [chatId, isMember])
 
     const loadNewer = React.useCallback(async () => {
-        if (loadingNewerRef.current || !isMember) return
+        if (loadingNewerRef.current || !isMember || !hasNewerRef.current) return
         loadingNewerRef.current = true
         try {
             const { sortedIds: ids, appendMessages } = useChatMessageStore.getState()
@@ -211,6 +252,7 @@ export function useChatMessages({
                 after: newestId,
                 limit: PAGE_SIZE,
             })
+            hasNewerRef.current = page.hasMore
             if (page.messages.length > 0) appendMessages(page.messages)
         } catch (e) {
             console.error('加载新消息失败:', e)
