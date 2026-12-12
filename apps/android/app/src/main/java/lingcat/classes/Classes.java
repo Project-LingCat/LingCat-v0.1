@@ -8961,6 +8961,23 @@ public final class Classes {
      * @return The editedAt.
      */
     long getEditedAt();
+
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @return Whether the clientMessageId field is set.
+     */
+    boolean hasClientMessageId();
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @return The clientMessageId.
+     */
+    java.lang.String getClientMessageId();
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @return The bytes for clientMessageId.
+     */
+    com.google.protobuf.ByteString
+        getClientMessageIdBytes();
   }
   /**
    * Protobuf type {@code lingcat.classes.IMessage}
@@ -8975,6 +8992,7 @@ public final class Classes {
       chatId_ = "";
       text_ = "";
       entities_ = emptyProtobufList();
+      clientMessageId_ = "";
     }
     private int bitField0_;
     public static final int ID_FIELD_NUMBER = 1;
@@ -9338,6 +9356,61 @@ public final class Classes {
     private void clearEditedAt() {
       bitField0_ = (bitField0_ & ~0x00000004);
       editedAt_ = 0L;
+    }
+
+    public static final int CLIENT_MESSAGE_ID_FIELD_NUMBER = 9;
+    private java.lang.String clientMessageId_;
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @return Whether the clientMessageId field is set.
+     */
+    @java.lang.Override
+    public boolean hasClientMessageId() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @return The clientMessageId.
+     */
+    @java.lang.Override
+    public java.lang.String getClientMessageId() {
+      return clientMessageId_;
+    }
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @return The bytes for clientMessageId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getClientMessageIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(clientMessageId_);
+    }
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @param value The clientMessageId to set.
+     */
+    private void setClientMessageId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000008;
+      clientMessageId_ = value;
+    }
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     */
+    private void clearClientMessageId() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      clientMessageId_ = getDefaultInstance().getClientMessageId();
+    }
+    /**
+     * <code>optional string client_message_id = 9;</code>
+     * @param value The bytes for clientMessageId to set.
+     */
+    private void setClientMessageIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      clientMessageId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000008;
     }
 
     public static lingcat.classes.Classes.IMessage parseFrom(
@@ -9820,6 +9893,63 @@ public final class Classes {
         return this;
       }
 
+      /**
+       * <code>optional string client_message_id = 9;</code>
+       * @return Whether the clientMessageId field is set.
+       */
+      @java.lang.Override
+      public boolean hasClientMessageId() {
+        return instance.hasClientMessageId();
+      }
+      /**
+       * <code>optional string client_message_id = 9;</code>
+       * @return The clientMessageId.
+       */
+      @java.lang.Override
+      public java.lang.String getClientMessageId() {
+        return instance.getClientMessageId();
+      }
+      /**
+       * <code>optional string client_message_id = 9;</code>
+       * @return The bytes for clientMessageId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getClientMessageIdBytes() {
+        return instance.getClientMessageIdBytes();
+      }
+      /**
+       * <code>optional string client_message_id = 9;</code>
+       * @param value The clientMessageId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientMessageId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setClientMessageId(value);
+        return this;
+      }
+      /**
+       * <code>optional string client_message_id = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientMessageId() {
+        copyOnWrite();
+        instance.clearClientMessageId();
+        return this;
+      }
+      /**
+       * <code>optional string client_message_id = 9;</code>
+       * @param value The bytes for clientMessageId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientMessageIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setClientMessageIdBytes(value);
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.classes.IMessage)
     }
     @java.lang.Override
@@ -9846,10 +9976,12 @@ public final class Classes {
               "entities_",
               lingcat.classes.Classes.IMessageEntity.class,
               "editedAt_",
+              "clientMessageId_",
             };
             java.lang.String info =
-                "\u0000\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001\u000b\u0002\u1208\u0000\u0003" +
-                "\u1007\u0001\u0004\u0208\u0005\u0208\u0006\u0003\u0007\u001b\b\u1003\u0002";
+                "\u0000\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001\u000b\u0002\u1208\u0000\u0003" +
+                "\u1007\u0001\u0004\u0208\u0005\u0208\u0006\u0003\u0007\u001b\b\u1003\u0002\t\u1208" +
+                "\u0003";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through

@@ -476,6 +476,59 @@ public final class Methods {
      * @return The clientPublicKey.
      */
     com.google.protobuf.ByteString getClientPublicKey();
+
+    /**
+     * <code>optional uint32 protocol_version = 2;</code>
+     * @return Whether the protocolVersion field is set.
+     */
+    boolean hasProtocolVersion();
+    /**
+     * <code>optional uint32 protocol_version = 2;</code>
+     * @return The protocolVersion.
+     */
+    int getProtocolVersion();
+
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @return Whether the clientVersion field is set.
+     */
+    boolean hasClientVersion();
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @return The clientVersion.
+     */
+    java.lang.String getClientVersion();
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @return The bytes for clientVersion.
+     */
+    com.google.protobuf.ByteString
+        getClientVersionBytes();
+
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @return A list containing the capabilities.
+     */
+    java.util.List<java.lang.String>
+        getCapabilitiesList();
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @return The count of capabilities.
+     */
+    int getCapabilitiesCount();
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param index The index of the element to return.
+     * @return The capabilities at the given index.
+     */
+    java.lang.String getCapabilities(int index);
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param index The index of the element to return.
+     * @return The capabilities at the given index.
+     */
+    com.google.protobuf.ByteString
+        getCapabilitiesBytes(int index);
   }
   /**
    * Protobuf type {@code lingcat.methods.HandShake_Request}
@@ -487,7 +540,10 @@ public final class Methods {
       HandShake_RequestOrBuilder {
     private HandShake_Request() {
       clientPublicKey_ = com.google.protobuf.ByteString.EMPTY;
+      clientVersion_ = "";
+      capabilities_ = com.google.protobuf.GeneratedMessageLite.emptyProtobufList();
     }
+    private int bitField0_;
     public static final int CLIENT_PUBLIC_KEY_FIELD_NUMBER = 1;
     private com.google.protobuf.ByteString clientPublicKey_;
     /**
@@ -513,6 +569,188 @@ public final class Methods {
     private void clearClientPublicKey() {
       
       clientPublicKey_ = getDefaultInstance().getClientPublicKey();
+    }
+
+    public static final int PROTOCOL_VERSION_FIELD_NUMBER = 2;
+    private int protocolVersion_;
+    /**
+     * <code>optional uint32 protocol_version = 2;</code>
+     * @return Whether the protocolVersion field is set.
+     */
+    @java.lang.Override
+    public boolean hasProtocolVersion() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional uint32 protocol_version = 2;</code>
+     * @return The protocolVersion.
+     */
+    @java.lang.Override
+    public int getProtocolVersion() {
+      return protocolVersion_;
+    }
+    /**
+     * <code>optional uint32 protocol_version = 2;</code>
+     * @param value The protocolVersion to set.
+     */
+    private void setProtocolVersion(int value) {
+      bitField0_ |= 0x00000001;
+      protocolVersion_ = value;
+    }
+    /**
+     * <code>optional uint32 protocol_version = 2;</code>
+     */
+    private void clearProtocolVersion() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      protocolVersion_ = 0;
+    }
+
+    public static final int CLIENT_VERSION_FIELD_NUMBER = 3;
+    private java.lang.String clientVersion_;
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @return Whether the clientVersion field is set.
+     */
+    @java.lang.Override
+    public boolean hasClientVersion() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @return The clientVersion.
+     */
+    @java.lang.Override
+    public java.lang.String getClientVersion() {
+      return clientVersion_;
+    }
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @return The bytes for clientVersion.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getClientVersionBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(clientVersion_);
+    }
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @param value The clientVersion to set.
+     */
+    private void setClientVersion(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000002;
+      clientVersion_ = value;
+    }
+    /**
+     * <code>optional string client_version = 3;</code>
+     */
+    private void clearClientVersion() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      clientVersion_ = getDefaultInstance().getClientVersion();
+    }
+    /**
+     * <code>optional string client_version = 3;</code>
+     * @param value The bytes for clientVersion to set.
+     */
+    private void setClientVersionBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      clientVersion_ = value.toStringUtf8();
+      bitField0_ |= 0x00000002;
+    }
+
+    public static final int CAPABILITIES_FIELD_NUMBER = 4;
+    private com.google.protobuf.Internal.ProtobufList<java.lang.String> capabilities_;
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @return A list containing the capabilities.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.String> getCapabilitiesList() {
+      return capabilities_;
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @return The count of capabilities.
+     */
+    @java.lang.Override
+    public int getCapabilitiesCount() {
+      return capabilities_.size();
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param index The index of the element to return.
+     * @return The capabilities at the given index.
+     */
+    @java.lang.Override
+    public java.lang.String getCapabilities(int index) {
+      return capabilities_.get(index);
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the capabilities at the given index.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCapabilitiesBytes(int index) {
+      return com.google.protobuf.ByteString.copyFromUtf8(
+          capabilities_.get(index));
+    }
+    private void ensureCapabilitiesIsMutable() {
+      com.google.protobuf.Internal.ProtobufList<java.lang.String> tmp =
+          capabilities_;  if (!tmp.isModifiable()) {
+        capabilities_ =
+            com.google.protobuf.GeneratedMessageLite.mutableCopy(tmp);
+       }
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param index The index to set the value at.
+     * @param value The capabilities to set.
+     */
+    private void setCapabilities(
+        int index, java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  ensureCapabilitiesIsMutable();
+      capabilities_.set(index, value);
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param value The capabilities to add.
+     */
+    private void addCapabilities(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  ensureCapabilitiesIsMutable();
+      capabilities_.add(value);
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param values The capabilities to add.
+     */
+    private void addAllCapabilities(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureCapabilitiesIsMutable();
+      com.google.protobuf.AbstractMessageLite.addAll(
+          values, capabilities_);
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     */
+    private void clearCapabilities() {
+      capabilities_ = com.google.protobuf.GeneratedMessageLite.emptyProtobufList();
+    }
+    /**
+     * <code>repeated string capabilities = 4;</code>
+     * @param value The bytes of the capabilities to add.
+     */
+    private void addCapabilitiesBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      ensureCapabilitiesIsMutable();
+      capabilities_.add(value.toStringUtf8());
     }
 
     public static lingcat.methods.Methods.HandShake_Request parseFrom(
@@ -638,6 +876,191 @@ public final class Methods {
         return this;
       }
 
+      /**
+       * <code>optional uint32 protocol_version = 2;</code>
+       * @return Whether the protocolVersion field is set.
+       */
+      @java.lang.Override
+      public boolean hasProtocolVersion() {
+        return instance.hasProtocolVersion();
+      }
+      /**
+       * <code>optional uint32 protocol_version = 2;</code>
+       * @return The protocolVersion.
+       */
+      @java.lang.Override
+      public int getProtocolVersion() {
+        return instance.getProtocolVersion();
+      }
+      /**
+       * <code>optional uint32 protocol_version = 2;</code>
+       * @param value The protocolVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setProtocolVersion(int value) {
+        copyOnWrite();
+        instance.setProtocolVersion(value);
+        return this;
+      }
+      /**
+       * <code>optional uint32 protocol_version = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearProtocolVersion() {
+        copyOnWrite();
+        instance.clearProtocolVersion();
+        return this;
+      }
+
+      /**
+       * <code>optional string client_version = 3;</code>
+       * @return Whether the clientVersion field is set.
+       */
+      @java.lang.Override
+      public boolean hasClientVersion() {
+        return instance.hasClientVersion();
+      }
+      /**
+       * <code>optional string client_version = 3;</code>
+       * @return The clientVersion.
+       */
+      @java.lang.Override
+      public java.lang.String getClientVersion() {
+        return instance.getClientVersion();
+      }
+      /**
+       * <code>optional string client_version = 3;</code>
+       * @return The bytes for clientVersion.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getClientVersionBytes() {
+        return instance.getClientVersionBytes();
+      }
+      /**
+       * <code>optional string client_version = 3;</code>
+       * @param value The clientVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientVersion(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setClientVersion(value);
+        return this;
+      }
+      /**
+       * <code>optional string client_version = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientVersion() {
+        copyOnWrite();
+        instance.clearClientVersion();
+        return this;
+      }
+      /**
+       * <code>optional string client_version = 3;</code>
+       * @param value The bytes for clientVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientVersionBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setClientVersionBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @return A list containing the capabilities.
+       */
+      @java.lang.Override
+      public java.util.List<java.lang.String>
+          getCapabilitiesList() {
+        return java.util.Collections.unmodifiableList(
+            instance.getCapabilitiesList());
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @return The count of capabilities.
+       */
+      @java.lang.Override
+      public int getCapabilitiesCount() {
+        return instance.getCapabilitiesCount();
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @param index The index of the element to return.
+       * @return The capabilities at the given index.
+       */
+      @java.lang.Override
+      public java.lang.String getCapabilities(int index) {
+        return instance.getCapabilities(index);
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the capabilities at the given index.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getCapabilitiesBytes(int index) {
+        return instance.getCapabilitiesBytes(index);
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @param index The index to set the value at.
+       * @param value The capabilities to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCapabilities(
+          int index, java.lang.String value) {
+        copyOnWrite();
+        instance.setCapabilities(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @param value The capabilities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addCapabilities(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.addCapabilities(value);
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @param values The capabilities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllCapabilities(
+          java.lang.Iterable<java.lang.String> values) {
+        copyOnWrite();
+        instance.addAllCapabilities(values);
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCapabilities() {
+        copyOnWrite();
+        instance.clearCapabilities();
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 4;</code>
+       * @param value The bytes of the capabilities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addCapabilitiesBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.addCapabilitiesBytes(value);
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.methods.HandShake_Request)
     }
     @java.lang.Override
@@ -654,10 +1077,15 @@ public final class Methods {
         }
         case BUILD_MESSAGE_INFO: {
             java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
               "clientPublicKey_",
+              "protocolVersion_",
+              "clientVersion_",
+              "capabilities_",
             };
             java.lang.String info =
-                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0000\u0000\u0001\n";
+                "\u0000\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001\n\u0002\u100b" +
+                "\u0000\u0003\u1208\u0001\u0004\u021a";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through
@@ -733,6 +1161,59 @@ public final class Methods {
      * @return The serverPublicKey.
      */
     com.google.protobuf.ByteString getServerPublicKey();
+
+    /**
+     * <code>optional uint32 protocol_version = 4;</code>
+     * @return Whether the protocolVersion field is set.
+     */
+    boolean hasProtocolVersion();
+    /**
+     * <code>optional uint32 protocol_version = 4;</code>
+     * @return The protocolVersion.
+     */
+    int getProtocolVersion();
+
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @return Whether the serverVersion field is set.
+     */
+    boolean hasServerVersion();
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @return The serverVersion.
+     */
+    java.lang.String getServerVersion();
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @return The bytes for serverVersion.
+     */
+    com.google.protobuf.ByteString
+        getServerVersionBytes();
+
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @return A list containing the capabilities.
+     */
+    java.util.List<java.lang.String>
+        getCapabilitiesList();
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @return The count of capabilities.
+     */
+    int getCapabilitiesCount();
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param index The index of the element to return.
+     * @return The capabilities at the given index.
+     */
+    java.lang.String getCapabilities(int index);
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param index The index of the element to return.
+     * @return The capabilities at the given index.
+     */
+    com.google.protobuf.ByteString
+        getCapabilitiesBytes(int index);
   }
   /**
    * Protobuf type {@code lingcat.methods.HandShake_Response}
@@ -746,7 +1227,10 @@ public final class Methods {
       salt_ = com.google.protobuf.ByteString.EMPTY;
       messageToBeVerify_ = com.google.protobuf.ByteString.EMPTY;
       serverPublicKey_ = com.google.protobuf.ByteString.EMPTY;
+      serverVersion_ = "";
+      capabilities_ = com.google.protobuf.GeneratedMessageLite.emptyProtobufList();
     }
+    private int bitField0_;
     public static final int SALT_FIELD_NUMBER = 1;
     private com.google.protobuf.ByteString salt_;
     /**
@@ -826,6 +1310,188 @@ public final class Methods {
     private void clearServerPublicKey() {
       
       serverPublicKey_ = getDefaultInstance().getServerPublicKey();
+    }
+
+    public static final int PROTOCOL_VERSION_FIELD_NUMBER = 4;
+    private int protocolVersion_;
+    /**
+     * <code>optional uint32 protocol_version = 4;</code>
+     * @return Whether the protocolVersion field is set.
+     */
+    @java.lang.Override
+    public boolean hasProtocolVersion() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional uint32 protocol_version = 4;</code>
+     * @return The protocolVersion.
+     */
+    @java.lang.Override
+    public int getProtocolVersion() {
+      return protocolVersion_;
+    }
+    /**
+     * <code>optional uint32 protocol_version = 4;</code>
+     * @param value The protocolVersion to set.
+     */
+    private void setProtocolVersion(int value) {
+      bitField0_ |= 0x00000001;
+      protocolVersion_ = value;
+    }
+    /**
+     * <code>optional uint32 protocol_version = 4;</code>
+     */
+    private void clearProtocolVersion() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      protocolVersion_ = 0;
+    }
+
+    public static final int SERVER_VERSION_FIELD_NUMBER = 5;
+    private java.lang.String serverVersion_;
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @return Whether the serverVersion field is set.
+     */
+    @java.lang.Override
+    public boolean hasServerVersion() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @return The serverVersion.
+     */
+    @java.lang.Override
+    public java.lang.String getServerVersion() {
+      return serverVersion_;
+    }
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @return The bytes for serverVersion.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getServerVersionBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(serverVersion_);
+    }
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @param value The serverVersion to set.
+     */
+    private void setServerVersion(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000002;
+      serverVersion_ = value;
+    }
+    /**
+     * <code>optional string server_version = 5;</code>
+     */
+    private void clearServerVersion() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      serverVersion_ = getDefaultInstance().getServerVersion();
+    }
+    /**
+     * <code>optional string server_version = 5;</code>
+     * @param value The bytes for serverVersion to set.
+     */
+    private void setServerVersionBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      serverVersion_ = value.toStringUtf8();
+      bitField0_ |= 0x00000002;
+    }
+
+    public static final int CAPABILITIES_FIELD_NUMBER = 6;
+    private com.google.protobuf.Internal.ProtobufList<java.lang.String> capabilities_;
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @return A list containing the capabilities.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.String> getCapabilitiesList() {
+      return capabilities_;
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @return The count of capabilities.
+     */
+    @java.lang.Override
+    public int getCapabilitiesCount() {
+      return capabilities_.size();
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param index The index of the element to return.
+     * @return The capabilities at the given index.
+     */
+    @java.lang.Override
+    public java.lang.String getCapabilities(int index) {
+      return capabilities_.get(index);
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param index The index of the value to return.
+     * @return The bytes of the capabilities at the given index.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCapabilitiesBytes(int index) {
+      return com.google.protobuf.ByteString.copyFromUtf8(
+          capabilities_.get(index));
+    }
+    private void ensureCapabilitiesIsMutable() {
+      com.google.protobuf.Internal.ProtobufList<java.lang.String> tmp =
+          capabilities_;  if (!tmp.isModifiable()) {
+        capabilities_ =
+            com.google.protobuf.GeneratedMessageLite.mutableCopy(tmp);
+       }
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param index The index to set the value at.
+     * @param value The capabilities to set.
+     */
+    private void setCapabilities(
+        int index, java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  ensureCapabilitiesIsMutable();
+      capabilities_.set(index, value);
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param value The capabilities to add.
+     */
+    private void addCapabilities(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  ensureCapabilitiesIsMutable();
+      capabilities_.add(value);
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param values The capabilities to add.
+     */
+    private void addAllCapabilities(
+        java.lang.Iterable<java.lang.String> values) {
+      ensureCapabilitiesIsMutable();
+      com.google.protobuf.AbstractMessageLite.addAll(
+          values, capabilities_);
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     */
+    private void clearCapabilities() {
+      capabilities_ = com.google.protobuf.GeneratedMessageLite.emptyProtobufList();
+    }
+    /**
+     * <code>repeated string capabilities = 6;</code>
+     * @param value The bytes of the capabilities to add.
+     */
+    private void addCapabilitiesBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      ensureCapabilitiesIsMutable();
+      capabilities_.add(value.toStringUtf8());
     }
 
     public static lingcat.methods.Methods.HandShake_Response parseFrom(
@@ -1007,6 +1673,191 @@ public final class Methods {
         return this;
       }
 
+      /**
+       * <code>optional uint32 protocol_version = 4;</code>
+       * @return Whether the protocolVersion field is set.
+       */
+      @java.lang.Override
+      public boolean hasProtocolVersion() {
+        return instance.hasProtocolVersion();
+      }
+      /**
+       * <code>optional uint32 protocol_version = 4;</code>
+       * @return The protocolVersion.
+       */
+      @java.lang.Override
+      public int getProtocolVersion() {
+        return instance.getProtocolVersion();
+      }
+      /**
+       * <code>optional uint32 protocol_version = 4;</code>
+       * @param value The protocolVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setProtocolVersion(int value) {
+        copyOnWrite();
+        instance.setProtocolVersion(value);
+        return this;
+      }
+      /**
+       * <code>optional uint32 protocol_version = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearProtocolVersion() {
+        copyOnWrite();
+        instance.clearProtocolVersion();
+        return this;
+      }
+
+      /**
+       * <code>optional string server_version = 5;</code>
+       * @return Whether the serverVersion field is set.
+       */
+      @java.lang.Override
+      public boolean hasServerVersion() {
+        return instance.hasServerVersion();
+      }
+      /**
+       * <code>optional string server_version = 5;</code>
+       * @return The serverVersion.
+       */
+      @java.lang.Override
+      public java.lang.String getServerVersion() {
+        return instance.getServerVersion();
+      }
+      /**
+       * <code>optional string server_version = 5;</code>
+       * @return The bytes for serverVersion.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getServerVersionBytes() {
+        return instance.getServerVersionBytes();
+      }
+      /**
+       * <code>optional string server_version = 5;</code>
+       * @param value The serverVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setServerVersion(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setServerVersion(value);
+        return this;
+      }
+      /**
+       * <code>optional string server_version = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearServerVersion() {
+        copyOnWrite();
+        instance.clearServerVersion();
+        return this;
+      }
+      /**
+       * <code>optional string server_version = 5;</code>
+       * @param value The bytes for serverVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setServerVersionBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setServerVersionBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @return A list containing the capabilities.
+       */
+      @java.lang.Override
+      public java.util.List<java.lang.String>
+          getCapabilitiesList() {
+        return java.util.Collections.unmodifiableList(
+            instance.getCapabilitiesList());
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @return The count of capabilities.
+       */
+      @java.lang.Override
+      public int getCapabilitiesCount() {
+        return instance.getCapabilitiesCount();
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @param index The index of the element to return.
+       * @return The capabilities at the given index.
+       */
+      @java.lang.Override
+      public java.lang.String getCapabilities(int index) {
+        return instance.getCapabilities(index);
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @param index The index of the value to return.
+       * @return The bytes of the capabilities at the given index.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getCapabilitiesBytes(int index) {
+        return instance.getCapabilitiesBytes(index);
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @param index The index to set the value at.
+       * @param value The capabilities to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCapabilities(
+          int index, java.lang.String value) {
+        copyOnWrite();
+        instance.setCapabilities(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @param value The capabilities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addCapabilities(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.addCapabilities(value);
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @param values The capabilities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllCapabilities(
+          java.lang.Iterable<java.lang.String> values) {
+        copyOnWrite();
+        instance.addAllCapabilities(values);
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCapabilities() {
+        copyOnWrite();
+        instance.clearCapabilities();
+        return this;
+      }
+      /**
+       * <code>repeated string capabilities = 6;</code>
+       * @param value The bytes of the capabilities to add.
+       * @return This builder for chaining.
+       */
+      public Builder addCapabilitiesBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.addCapabilitiesBytes(value);
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.methods.HandShake_Response)
     }
     @java.lang.Override
@@ -1023,13 +1874,17 @@ public final class Methods {
         }
         case BUILD_MESSAGE_INFO: {
             java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
               "salt_",
               "messageToBeVerify_",
               "serverPublicKey_",
+              "protocolVersion_",
+              "serverVersion_",
+              "capabilities_",
             };
             java.lang.String info =
-                "\u0000\u0003\u0000\u0000\u0001\u0003\u0003\u0000\u0000\u0000\u0001\n\u0002\n\u0003" +
-                "\n";
+                "\u0000\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\n\u0002\n\u0003" +
+                "\n\u0004\u100b\u0000\u0005\u1208\u0001\u0006\u021a";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through
@@ -8416,6 +9271,23 @@ public final class Methods {
      * <code>repeated .lingcat.classes.IMessageEntity entities = 4;</code>
      */
     int getEntitiesCount();
+
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @return Whether the clientMessageId field is set.
+     */
+    boolean hasClientMessageId();
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @return The clientMessageId.
+     */
+    java.lang.String getClientMessageId();
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @return The bytes for clientMessageId.
+     */
+    com.google.protobuf.ByteString
+        getClientMessageIdBytes();
   }
   /**
    * Protobuf type {@code lingcat.methods.Send_Chat_Message_Request}
@@ -8430,7 +9302,9 @@ public final class Methods {
       chatId_ = "";
       text_ = "";
       entities_ = emptyProtobufList();
+      clientMessageId_ = "";
     }
+    private int bitField0_;
     public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
     private java.lang.String accessToken_;
     /**
@@ -8664,6 +9538,61 @@ public final class Methods {
     private void removeEntities(int index) {
       ensureEntitiesIsMutable();
       entities_.remove(index);
+    }
+
+    public static final int CLIENT_MESSAGE_ID_FIELD_NUMBER = 5;
+    private java.lang.String clientMessageId_;
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @return Whether the clientMessageId field is set.
+     */
+    @java.lang.Override
+    public boolean hasClientMessageId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @return The clientMessageId.
+     */
+    @java.lang.Override
+    public java.lang.String getClientMessageId() {
+      return clientMessageId_;
+    }
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @return The bytes for clientMessageId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getClientMessageIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(clientMessageId_);
+    }
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @param value The clientMessageId to set.
+     */
+    private void setClientMessageId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      clientMessageId_ = value;
+    }
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     */
+    private void clearClientMessageId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      clientMessageId_ = getDefaultInstance().getClientMessageId();
+    }
+    /**
+     * <code>optional string client_message_id = 5;</code>
+     * @param value The bytes for clientMessageId to set.
+     */
+    private void setClientMessageIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      clientMessageId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
     }
 
     public static lingcat.methods.Methods.Send_Chat_Message_Request parseFrom(
@@ -9010,6 +9939,63 @@ public final class Methods {
         return this;
       }
 
+      /**
+       * <code>optional string client_message_id = 5;</code>
+       * @return Whether the clientMessageId field is set.
+       */
+      @java.lang.Override
+      public boolean hasClientMessageId() {
+        return instance.hasClientMessageId();
+      }
+      /**
+       * <code>optional string client_message_id = 5;</code>
+       * @return The clientMessageId.
+       */
+      @java.lang.Override
+      public java.lang.String getClientMessageId() {
+        return instance.getClientMessageId();
+      }
+      /**
+       * <code>optional string client_message_id = 5;</code>
+       * @return The bytes for clientMessageId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getClientMessageIdBytes() {
+        return instance.getClientMessageIdBytes();
+      }
+      /**
+       * <code>optional string client_message_id = 5;</code>
+       * @param value The clientMessageId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientMessageId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setClientMessageId(value);
+        return this;
+      }
+      /**
+       * <code>optional string client_message_id = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientMessageId() {
+        copyOnWrite();
+        instance.clearClientMessageId();
+        return this;
+      }
+      /**
+       * <code>optional string client_message_id = 5;</code>
+       * @param value The bytes for clientMessageId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientMessageIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setClientMessageIdBytes(value);
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.methods.Send_Chat_Message_Request)
     }
     @java.lang.Override
@@ -9026,15 +10012,17 @@ public final class Methods {
         }
         case BUILD_MESSAGE_INFO: {
             java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
               "accessToken_",
               "chatId_",
               "text_",
               "entities_",
               lingcat.classes.Classes.IMessageEntity.class,
+              "clientMessageId_",
             };
             java.lang.String info =
-                "\u0000\u0004\u0000\u0000\u0001\u0004\u0004\u0000\u0001\u0000\u0001\u0208\u0002\u0208" +
-                "\u0003\u0208\u0004\u001b";
+                "\u0000\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0001\u0000\u0001\u0208\u0002\u0208" +
+                "\u0003\u0208\u0004\u001b\u0005\u1208\u0000";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through
@@ -10287,6 +11275,28 @@ public final class Methods {
      * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
      */
     int getMessagesCount();
+
+    /**
+     * <code>optional bool has_more = 2;</code>
+     * @return Whether the hasMore field is set.
+     */
+    boolean hasHasMore();
+    /**
+     * <code>optional bool has_more = 2;</code>
+     * @return The hasMore.
+     */
+    boolean getHasMore();
+
+    /**
+     * <code>optional uint32 next_cursor = 3;</code>
+     * @return Whether the nextCursor field is set.
+     */
+    boolean hasNextCursor();
+    /**
+     * <code>optional uint32 next_cursor = 3;</code>
+     * @return The nextCursor.
+     */
+    int getNextCursor();
   }
   /**
    * Protobuf type {@code lingcat.methods.Get_Chat_Messages_Response}
@@ -10299,6 +11309,7 @@ public final class Methods {
     private Get_Chat_Messages_Response() {
       messages_ = emptyProtobufList();
     }
+    private int bitField0_;
     public static final int MESSAGES_FIELD_NUMBER = 1;
     private com.google.protobuf.Internal.ProtobufList<lingcat.classes.Classes.IMessage> messages_;
     /**
@@ -10391,6 +11402,74 @@ public final class Methods {
     private void removeMessages(int index) {
       ensureMessagesIsMutable();
       messages_.remove(index);
+    }
+
+    public static final int HAS_MORE_FIELD_NUMBER = 2;
+    private boolean hasMore_;
+    /**
+     * <code>optional bool has_more = 2;</code>
+     * @return Whether the hasMore field is set.
+     */
+    @java.lang.Override
+    public boolean hasHasMore() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional bool has_more = 2;</code>
+     * @return The hasMore.
+     */
+    @java.lang.Override
+    public boolean getHasMore() {
+      return hasMore_;
+    }
+    /**
+     * <code>optional bool has_more = 2;</code>
+     * @param value The hasMore to set.
+     */
+    private void setHasMore(boolean value) {
+      bitField0_ |= 0x00000001;
+      hasMore_ = value;
+    }
+    /**
+     * <code>optional bool has_more = 2;</code>
+     */
+    private void clearHasMore() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      hasMore_ = false;
+    }
+
+    public static final int NEXT_CURSOR_FIELD_NUMBER = 3;
+    private int nextCursor_;
+    /**
+     * <code>optional uint32 next_cursor = 3;</code>
+     * @return Whether the nextCursor field is set.
+     */
+    @java.lang.Override
+    public boolean hasNextCursor() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional uint32 next_cursor = 3;</code>
+     * @return The nextCursor.
+     */
+    @java.lang.Override
+    public int getNextCursor() {
+      return nextCursor_;
+    }
+    /**
+     * <code>optional uint32 next_cursor = 3;</code>
+     * @param value The nextCursor to set.
+     */
+    private void setNextCursor(int value) {
+      bitField0_ |= 0x00000002;
+      nextCursor_ = value;
+    }
+    /**
+     * <code>optional uint32 next_cursor = 3;</code>
+     */
+    private void clearNextCursor() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      nextCursor_ = 0;
     }
 
     public static lingcat.methods.Methods.Get_Chat_Messages_Response parseFrom(
@@ -10590,6 +11669,78 @@ public final class Methods {
         return this;
       }
 
+      /**
+       * <code>optional bool has_more = 2;</code>
+       * @return Whether the hasMore field is set.
+       */
+      @java.lang.Override
+      public boolean hasHasMore() {
+        return instance.hasHasMore();
+      }
+      /**
+       * <code>optional bool has_more = 2;</code>
+       * @return The hasMore.
+       */
+      @java.lang.Override
+      public boolean getHasMore() {
+        return instance.getHasMore();
+      }
+      /**
+       * <code>optional bool has_more = 2;</code>
+       * @param value The hasMore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setHasMore(boolean value) {
+        copyOnWrite();
+        instance.setHasMore(value);
+        return this;
+      }
+      /**
+       * <code>optional bool has_more = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearHasMore() {
+        copyOnWrite();
+        instance.clearHasMore();
+        return this;
+      }
+
+      /**
+       * <code>optional uint32 next_cursor = 3;</code>
+       * @return Whether the nextCursor field is set.
+       */
+      @java.lang.Override
+      public boolean hasNextCursor() {
+        return instance.hasNextCursor();
+      }
+      /**
+       * <code>optional uint32 next_cursor = 3;</code>
+       * @return The nextCursor.
+       */
+      @java.lang.Override
+      public int getNextCursor() {
+        return instance.getNextCursor();
+      }
+      /**
+       * <code>optional uint32 next_cursor = 3;</code>
+       * @param value The nextCursor to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNextCursor(int value) {
+        copyOnWrite();
+        instance.setNextCursor(value);
+        return this;
+      }
+      /**
+       * <code>optional uint32 next_cursor = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearNextCursor() {
+        copyOnWrite();
+        instance.clearNextCursor();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.methods.Get_Chat_Messages_Response)
     }
     @java.lang.Override
@@ -10606,11 +11757,15 @@ public final class Methods {
         }
         case BUILD_MESSAGE_INFO: {
             java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
               "messages_",
               lingcat.classes.Classes.IMessage.class,
+              "hasMore_",
+              "nextCursor_",
             };
             java.lang.String info =
-                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b";
+                "\u0000\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002\u1007" +
+                "\u0000\u0003\u100b\u0001";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through

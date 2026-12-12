@@ -5,7 +5,7 @@ import { once } from 'node:events'
 import express from 'express'
 import { test } from 'node:test'
 import { SecureKey } from 'lingcat-protocol'
-import HttpCryptoSessionStore, { createHttpCryptoRouter, httpCryptoMiddleware } from '../packages/server-core/api/HttpCryptoSession.ts'
+import HttpCryptoSessionStore, { createHttpCryptoRouter, httpCryptoMiddleware } from '../packages/server-core/core/http/HttpCryptoSession.ts'
 import HttpCryptoClient from '../packages/client-protocol/HttpCryptoClient.ts'
 
 test('HTTP crypto session encrypts requests and responses and rejects unencrypted access', async t => {

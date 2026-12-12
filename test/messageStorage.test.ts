@@ -12,6 +12,12 @@ import { HttpMessageStore, MESSAGE_RPC_PREFIX as prefix } from 'lingcat-server-s
 import { createMessageRpcApp } from '../apps/storage-server/messageRpc.ts'
 import { loadStorageConfig } from '../apps/storage-server/config.ts'
 
+const database = new URL('../packages/server-core/core/database/', import.meta.url)
+const chat = new URL('../packages/server-core/modules/chat/data/', import.meta.url)
+const groups = new URL('../packages/server-core/modules/groups/data/', import.meta.url)
+const messaging = new URL('../packages/server-core/modules/messaging/data/', import.meta.url)
+const core = new URL('../packages/server-core/core/', import.meta.url)
+
 const token = 'test-only-storage-token-at-least-32-chars'
 const message = { chat_id: 'chat', text: 'hello', time: 1_700_000_000_000 }
 
@@ -22,11 +28,10 @@ async function directory() {
 test('database migrations create the baseline and backfill legacy chat data', async t => {
     const dir = await directory()
     t.after(() => rm(dir, { recursive: true, force: true }))
-    const data = new URL('../packages/server-core/data/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
-        const { db } = await import(${JSON.stringify(new URL('db.ts', data))});
-        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', data))});
+        const { db } = await import(${JSON.stringify(new URL('db.ts', database))});
+        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', database))});
         try {
             await db.schema.createTable('Users', t => {
                 t.increments('key_id').primary();
@@ -123,16 +128,14 @@ test('database migrations create the baseline and backfill legacy chat data', as
 test('chat and group repositories dual-write the new tables', async t => {
     const dir = await directory()
     t.after(() => rm(dir, { recursive: true, force: true }))
-    const data = new URL('../packages/server-core/data/', import.meta.url)
-    const api = new URL('../packages/server-core/api/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
-        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', data))});
-        const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', data))});
-        const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', data))});
-        const { default: Admins } = await import(${JSON.stringify(new URL('ChatAdminLinker.ts', data))});
-        const { default: Groups } = await import(${JSON.stringify(new URL('GroupDataBase.ts', data))});
-        const { db } = await import(${JSON.stringify(new URL('db.ts', data))});
+        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', database))});
+        const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', chat))});
+        const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', chat))});
+        const { default: Admins } = await import(${JSON.stringify(new URL('ChatAdminLinker.ts', groups))});
+        const { default: Groups } = await import(${JSON.stringify(new URL('GroupDataBase.ts', groups))});
+        const { db } = await import(${JSON.stringify(new URL('db.ts', database))});
         try {
             await runMigrations();
             await db('Users').insert([
@@ -189,18 +192,16 @@ test('chat and group repositories dual-write the new tables', async t => {
 test('SQLite message append is idempotent and commits the chat summary with the message', async t => {
     const dir = await directory()
     t.after(() => rm(dir, { recursive: true, force: true }))
-    const data = new URL('../packages/server-core/data/', import.meta.url)
-    const api = new URL('../packages/server-core/api/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
-        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', data))});
-        const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', data))});
-        const { default: Messages } = await import(${JSON.stringify(new URL('MessageDataBase.ts', data))});
-        const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', data))});
-        const { default: OutboxDispatcher } = await import(${JSON.stringify(new URL('OutboxDispatcher.ts', api))});
-        const { default: Connections } = await import(${JSON.stringify(new URL('ConnectionRegistry.ts', api))});
+        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', database))});
+        const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', chat))});
+        const { default: Messages } = await import(${JSON.stringify(new URL('MessageDataBase.ts', messaging))});
+        const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', chat))});
+        const { default: OutboxDispatcher } = await import(${JSON.stringify(new URL('events/OutboxDispatcher.ts', core))});
+        const { default: Connections } = await import(${JSON.stringify(new URL('realtime/ConnectionRegistry.ts', core))});
         const { Methods } = await import(${JSON.stringify(new URL('../packages/protocol/main.ts', import.meta.url))});
-        const { db } = await import(${JSON.stringify(new URL('db.ts', data))});
+        const { db } = await import(${JSON.stringify(new URL('db.ts', database))});
         try {
             await runMigrations();
             const chat = await Chat.createGroup({ title: 'G' });
@@ -347,15 +348,14 @@ for (const mode of ['embedded', 'remote'] as const) test(`${mode}: SQLite chat l
         url = await listen(t, createServer(createMessageRpcApp(engine, token)))
     }
     await writeFile(join(dir, 'lingcat_data', 'config.json'), JSON.stringify({ message_storage: { mode, url } }))
-    const modules = new URL('../packages/server-core/data/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
-        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', modules))});
+        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', database))});
         await runMigrations();
-        const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', modules))});
-        const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', modules))});
-        const { default: Messages } = await import(${JSON.stringify(new URL('MessageDataBase.ts', modules))});
-        const { db } = await import(${JSON.stringify(new URL('db.ts', modules))});
+        const { default: Chat } = await import(${JSON.stringify(new URL('ChatDataBase.ts', chat))});
+        const { default: Links } = await import(${JSON.stringify(new URL('UserChatLinker.ts', chat))});
+        const { default: Messages } = await import(${JSON.stringify(new URL('MessageDataBase.ts', messaging))});
+        const { db } = await import(${JSON.stringify(new URL('db.ts', database))});
         try {
             const first = await Chat.createGroup({ title: 'First' });
             const second = await Chat.createGroup({ title: 'Second' });

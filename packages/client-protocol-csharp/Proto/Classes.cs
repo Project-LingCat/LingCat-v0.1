@@ -65,24 +65,25 @@ namespace Lingcat.Classes {
             "chgIIAEoCEgCiAEBQhIKEF9jb3Zlcl9maWxlX2hhc2hCDQoLX3N1YnNjcmli",
             "ZWRCDAoKX2lzX2F1dGhvciJaCg5JTWVzc2FnZUVudGl0eRIMCgR0eXBlGAEg",
             "ASgJEg4KBm9mZnNldBgCIAEoDRIOCgZsZW5ndGgYAyABKA0SEQoEZGF0YRgE",
-            "IAEoCUgAiAEBQgcKBV9kYXRhIuwBCghJTWVzc2FnZRIKCgJpZBgBIAEoDRIb",
+            "IAEoCUgAiAEBQgcKBV9kYXRhIqICCghJTWVzc2FnZRIKCgJpZBgBIAEoDRIb",
             "Cg5zZW5kZXJfdXNlcl9pZBgCIAEoCUgAiAEBEhMKBnN5c3RlbRgDIAEoCEgB",
             "iAEBEg8KB2NoYXRfaWQYBCABKAkSDAoEdGV4dBgFIAEoCRIMCgR0aW1lGAYg",
             "ASgEEjEKCGVudGl0aWVzGAcgAygLMh8ubGluZ2NhdC5jbGFzc2VzLklNZXNz",
-            "YWdlRW50aXR5EhYKCWVkaXRlZF9hdBgIIAEoBEgCiAEBQhEKD19zZW5kZXJf",
-            "dXNlcl9pZEIJCgdfc3lzdGVtQgwKCl9lZGl0ZWRfYXQiLgoLSVVzZXJSZW1h",
-            "cmsSDwoHdXNlcl9pZBgBIAEoCRIOCgZyZW1hcmsYAiABKAkiOAoRRTJFX1B1",
-            "YmxpY0tleUl0ZW0SDwoHdXNlcl9pZBgBIAEoCRISCgpwdWJsaWNfa2V5GAIg",
-            "ASgJIo8BCgtJVXNlckUyRUtleRISCgpwdWJsaWNfa2V5GAEgASgJEh0KFWVu",
-            "Y3J5cHRlZF9wcml2YXRlX2tleRgCIAEoCRIQCghrZGZfc2FsdBgDIAEoCRIS",
-            "CgprZGZfcGFyYW1zGAQgASgJEhIKCnByaXZfbm9uY2UYBSABKAkSEwoLa2V5",
-            "X3ZlcnNpb24YBiABKAUiNAoRSVVzZXJPbmxpbmVTdGF0dXMSDwoHdXNlcl9p",
-            "ZBgBIAEoCRIOCgZvbmxpbmUYAiABKAgiwQEKE0lNZWV0aW5nUGFydGljaXBh",
-            "bnQSEAoIaWRlbnRpdHkYASABKAkSFAoHdXNlcl9pZBgCIAEoCUgAiAEBEhUK",
-            "CG5pY2tuYW1lGAMgASgJSAGIAQESEwoGcmVtYXJrGAQgASgJSAKIAQESHQoQ",
-            "YXZhdGFyX2ZpbGVfaGFzaBgFIAEoCUgDiAEBQgoKCF91c2VyX2lkQgsKCV9u",
-            "aWNrbmFtZUIJCgdfcmVtYXJrQhMKEV9hdmF0YXJfZmlsZV9oYXNoYgZwcm90",
-            "bzM="));
+            "YWdlRW50aXR5EhYKCWVkaXRlZF9hdBgIIAEoBEgCiAEBEh4KEWNsaWVudF9t",
+            "ZXNzYWdlX2lkGAkgASgJSAOIAQFCEQoPX3NlbmRlcl91c2VyX2lkQgkKB19z",
+            "eXN0ZW1CDAoKX2VkaXRlZF9hdEIUChJfY2xpZW50X21lc3NhZ2VfaWQiLgoL",
+            "SVVzZXJSZW1hcmsSDwoHdXNlcl9pZBgBIAEoCRIOCgZyZW1hcmsYAiABKAki",
+            "OAoRRTJFX1B1YmxpY0tleUl0ZW0SDwoHdXNlcl9pZBgBIAEoCRISCgpwdWJs",
+            "aWNfa2V5GAIgASgJIo8BCgtJVXNlckUyRUtleRISCgpwdWJsaWNfa2V5GAEg",
+            "ASgJEh0KFWVuY3J5cHRlZF9wcml2YXRlX2tleRgCIAEoCRIQCghrZGZfc2Fs",
+            "dBgDIAEoCRISCgprZGZfcGFyYW1zGAQgASgJEhIKCnByaXZfbm9uY2UYBSAB",
+            "KAkSEwoLa2V5X3ZlcnNpb24YBiABKAUiNAoRSVVzZXJPbmxpbmVTdGF0dXMS",
+            "DwoHdXNlcl9pZBgBIAEoCRIOCgZvbmxpbmUYAiABKAgiwQEKE0lNZWV0aW5n",
+            "UGFydGljaXBhbnQSEAoIaWRlbnRpdHkYASABKAkSFAoHdXNlcl9pZBgCIAEo",
+            "CUgAiAEBEhUKCG5pY2tuYW1lGAMgASgJSAGIAQESEwoGcmVtYXJrGAQgASgJ",
+            "SAKIAQESHQoQYXZhdGFyX2ZpbGVfaGFzaBgFIAEoCUgDiAEBQgoKCF91c2Vy",
+            "X2lkQgsKCV9uaWNrbmFtZUIJCgdfcmVtYXJrQhMKEV9hdmF0YXJfZmlsZV9o",
+            "YXNoYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -95,7 +96,7 @@ namespace Lingcat.Classes {
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.ISticker), global::Lingcat.Classes.ISticker.Parser, new[]{ "Hash", "PackId", "Mime", "Emoji", "Sort" }, new[]{ "Emoji" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IStickerPack), global::Lingcat.Classes.IStickerPack.Parser, new[]{ "Id", "Title", "AuthorUserId", "CoverFileHash", "CreatedAt", "UpdatedAt", "Subscribed", "IsAuthor" }, new[]{ "CoverFileHash", "Subscribed", "IsAuthor" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IMessageEntity), global::Lingcat.Classes.IMessageEntity.Parser, new[]{ "Type", "Offset", "Length", "Data" }, new[]{ "Data" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IMessage), global::Lingcat.Classes.IMessage.Parser, new[]{ "Id", "SenderUserId", "System", "ChatId", "Text", "Time", "Entities", "EditedAt" }, new[]{ "SenderUserId", "System", "EditedAt" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IMessage), global::Lingcat.Classes.IMessage.Parser, new[]{ "Id", "SenderUserId", "System", "ChatId", "Text", "Time", "Entities", "EditedAt", "ClientMessageId" }, new[]{ "SenderUserId", "System", "EditedAt", "ClientMessageId" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IUserRemark), global::Lingcat.Classes.IUserRemark.Parser, new[]{ "UserId", "Remark" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.E2E_PublicKeyItem), global::Lingcat.Classes.E2E_PublicKeyItem.Parser, new[]{ "UserId", "PublicKey" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IUserE2EKey), global::Lingcat.Classes.IUserE2EKey.Parser, new[]{ "PublicKey", "EncryptedPrivateKey", "KdfSalt", "KdfParams", "PrivNonce", "KeyVersion" }, null, null, null, null),
@@ -4244,6 +4245,7 @@ namespace Lingcat.Classes {
       time_ = other.time_;
       entities_ = other.entities_.Clone();
       editedAt_ = other.editedAt_;
+      clientMessageId_ = other.clientMessageId_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4386,6 +4388,30 @@ namespace Lingcat.Classes {
       _hasBits0 &= ~2;
     }
 
+    /// <summary>Field number for the "client_message_id" field.</summary>
+    public const int ClientMessageIdFieldNumber = 9;
+    private string clientMessageId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ClientMessageId {
+      get { return clientMessageId_ ?? ""; }
+      set {
+        clientMessageId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "client_message_id" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasClientMessageId {
+      get { return clientMessageId_ != null; }
+    }
+    /// <summary>Clears the value of the "client_message_id" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearClientMessageId() {
+      clientMessageId_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4409,6 +4435,7 @@ namespace Lingcat.Classes {
       if (Time != other.Time) return false;
       if(!entities_.Equals(other.entities_)) return false;
       if (EditedAt != other.EditedAt) return false;
+      if (ClientMessageId != other.ClientMessageId) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4424,6 +4451,7 @@ namespace Lingcat.Classes {
       if (Time != 0UL) hash ^= Time.GetHashCode();
       hash ^= entities_.GetHashCode();
       if (HasEditedAt) hash ^= EditedAt.GetHashCode();
+      if (HasClientMessageId) hash ^= ClientMessageId.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4471,6 +4499,10 @@ namespace Lingcat.Classes {
         output.WriteRawTag(64);
         output.WriteUInt64(EditedAt);
       }
+      if (HasClientMessageId) {
+        output.WriteRawTag(74);
+        output.WriteString(ClientMessageId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4510,6 +4542,10 @@ namespace Lingcat.Classes {
         output.WriteRawTag(64);
         output.WriteUInt64(EditedAt);
       }
+      if (HasClientMessageId) {
+        output.WriteRawTag(74);
+        output.WriteString(ClientMessageId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4541,6 +4577,9 @@ namespace Lingcat.Classes {
       size += entities_.CalculateSize(_repeated_entities_codec);
       if (HasEditedAt) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(EditedAt);
+      }
+      if (HasClientMessageId) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ClientMessageId);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4575,6 +4614,9 @@ namespace Lingcat.Classes {
       entities_.Add(other.entities_);
       if (other.HasEditedAt) {
         EditedAt = other.EditedAt;
+      }
+      if (other.HasClientMessageId) {
+        ClientMessageId = other.ClientMessageId;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4623,6 +4665,10 @@ namespace Lingcat.Classes {
             EditedAt = input.ReadUInt64();
             break;
           }
+          case 74: {
+            ClientMessageId = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -4668,6 +4714,10 @@ namespace Lingcat.Classes {
           }
           case 64: {
             EditedAt = input.ReadUInt64();
+            break;
+          }
+          case 74: {
+            ClientMessageId = input.ReadString();
             break;
           }
         }

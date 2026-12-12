@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Package } from 'lingcat-protocol'
-import ConnectionRegistry from '../packages/server-core/api/ConnectionRegistry.ts'
-import MethodRegistry from '../packages/server-core/api/MethodRegistry.ts'
+import ConnectionRegistry from '../packages/server-core/core/realtime/ConnectionRegistry.ts'
+import MethodRegistry from '../packages/server-core/core/realtime/MethodRegistry.ts'
 
 test('connection registry tracks sessions and removes empty users', () => {
     const registry = new ConnectionRegistry()

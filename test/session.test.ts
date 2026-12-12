@@ -9,14 +9,15 @@ import { test } from 'node:test'
 test('device session tokens rotate and revoke refresh tokens', async t => {
     const dir = await mkdtemp(join(tmpdir(), 'lingcat-session-'))
     t.after(() => rm(dir, { recursive: true, force: true }))
-    const data = new URL('../packages/server-core/data/', import.meta.url)
-    const api = new URL('../packages/server-core/api/', import.meta.url)
+    const database = new URL('../packages/server-core/core/database/', import.meta.url)
+    const users = new URL('../packages/server-core/modules/users/data/', import.meta.url)
+    const auth = new URL('../packages/server-core/core/auth/', import.meta.url)
     const source = `
         import assert from 'node:assert/strict';
-        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', data))});
-        const { db } = await import(${JSON.stringify(new URL('db.ts', data))});
-        const { default: Sessions } = await import(${JSON.stringify(new URL('DeviceSessionDataBase.ts', data))});
-        const { default: TokenManager } = await import(${JSON.stringify(new URL('TokenManager.ts', api))});
+        const { runMigrations } = await import(${JSON.stringify(new URL('migrate.ts', database))});
+        const { db } = await import(${JSON.stringify(new URL('db.ts', database))});
+        const { default: Sessions } = await import(${JSON.stringify(new URL('DeviceSessionDataBase.ts', users))});
+        const { default: TokenManager } = await import(${JSON.stringify(new URL('TokenManager.ts', auth))});
         try {
             await runMigrations();
             await db('Users').insert({ id: 'u1', username: 'u1', nickname: 'U1', password: 'p', created_at: 1 });

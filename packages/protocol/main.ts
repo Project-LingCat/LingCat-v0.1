@@ -7,6 +7,7 @@ import SecureKey from './SecureKey.ts'
 import { randomSha256Salt, sha256Hex } from './SecureKey.ts'
 import { HTTP_CRYPTO_HEADERS, buildHttpAad, fromBase64, openHttpPayload, randomHttpRequestId, sealHttpPayload, toBase64 } from './HttpCrypto.ts'
 import type { HttpEnvelope, HttpAadInput } from './HttpCrypto.ts'
+import type { HttpUser, HttpSessionResponse, HttpFileTicket, HttpError } from './HttpApiTypes.ts'
 
 export {
     Package,
@@ -46,4 +47,8 @@ export type {
     IStickerPack,
     HttpEnvelope,
     HttpAadInput,
+    HttpUser,
+    HttpSessionResponse,
+    HttpFileTicket,
+    HttpError,
 }
