@@ -7,11 +7,25 @@ import { ChatDataBase, UserChatLinker } from "../chat/index.ts"
 import GroupDataBase from "./data/GroupDataBase.ts"
 import { UserDataBase } from "../users/index.ts"
 import ChatAdminLinker from "./data/ChatAdminLinker.ts"
+import JoinRequestDataBase from "./data/JoinRequestDataBase.ts"
 import { FileManager } from "../media/index.ts"
 import { MessageDataBase } from "../messaging/index.ts"
 import { broadcastToUserClients } from "../../core/realtime/broadcaster.ts"
 import { IChatAdminToProtoAdmin, IUserToProtoUser } from "../chat/protoMapping.ts"
+import { NotificationService } from "../notifications/index.ts"
 
+
+function joinMessage(nickname: string, user_id: string) {
+    return {
+        text: `@${nickname} 加入了对话`,
+        entities: [{
+            type: 'user_mention' as const,
+            offset: 0,
+            length: 1 + nickname.length,
+            data: user_id,
+        }],
+    }
+}
 
 export default class Api {
     static async onCall(sendPackage: ISendPackageFunction, mPackage: Package, connections: ConnectionRegistry) {
@@ -86,13 +100,40 @@ case Methods.Create_Group_Request: {
                     return sendError(sendPackage, mPackage.method_id, 'Cannot join this group', Code.Forbidden)
                 }
 
-                // 加入对话
+                if (settings.join_approval) {
+                    const request = await JoinRequestDataBase.submit(chat.id, user_id, data.answer?.trim() || null)
+                    const nickname = (await UserDataBase.queryUserById(user_id))?.nickname ?? user_id
+                    const title = chat.title || chat.chat_unique || chat.id
+                    const admins = await ChatAdminLinker.queryAdminsOfChat(chat.id)
+                    await Promise.all(admins
+                        .filter(admin => admin.role === 'owner' || JSON.parse(admin.permissions || '{}').approve === true)
+                        .map(admin => NotificationService.create(
+                            admin.id,
+                            'join_request',
+                            '入群申请',
+                            `${nickname} 申请加入「${title}」`,
+                            chat.id,
+                        )))
+                    sendPackage(Package.encode({
+                        method_id: Methods.Join_Chat_Response,
+                        flags: 0,
+                        data: LingCatProto.methods.Join_Chat_Response.encode({
+                            pendingApproval: true,
+                        }).finish()
+                    }))
+                    break
+                }
+
+                // 加入对话；如果之前遗留过待审批申请，一并结束掉。
                 await UserChatLinker.linkUserAndChat(user_id, chat.id)
+                const pending = await JoinRequestDataBase.get(chat.id, user_id)
+                if (pending?.status === 'pending') await JoinRequestDataBase.review(pending.id, 'approved', user_id)
 
                 const time = Date.now()
-                const msg = (await UserDataBase.queryUserById(user_id))?.nickname + " 加入了对话"
+                const nickname = (await UserDataBase.queryUserById(user_id))?.nickname ?? user_id
+                const msg = joinMessage(nickname, user_id)
                 const msg_id = await MessageDataBase.addMessage({
-                    text: msg,
+                    ...msg,
                     chat_id: data.chatId,
                     system: true,
                     time,
@@ -104,11 +145,12 @@ case Methods.Create_Group_Request: {
                             flags: 0,
                             data: LingCatProto.methods.Receive_Chat_Message_Event.encode({
                                 msg: {
-                                    text: msg,
+                                    text: msg.text,
                                     chatId: data.chatId,
                                     system: true,
                                     time: time,
                                     id: msg_id,
+                                    entities: msg.entities,
                                 }
                             }).finish()
                         }))
@@ -118,6 +160,113 @@ case Methods.Create_Group_Request: {
                     method_id: Methods.Join_Chat_Response,
                     flags: 0,
                     data: LingCatProto.methods.Join_Chat_Response.encode({}).finish()
+                }))
+                break
+            }
+            case Methods.List_Join_Requests_Request: {
+                const data = LingCatProto.methods.List_Join_Requests_Request.decode(mPackage.data)
+                const user_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+                const chat = await ChatDataBase.queryChatById(data.chatId)
+                if (!chat) return sendError(sendPackage, mPackage.method_id, 'Chat not found', Code.Not_Found)
+
+                if (!await ChatAdminLinker.checkAdminPermission(chat.id, user_id, 'approve')) {
+                    return sendError(sendPackage, mPackage.method_id, 'Permission denied', Code.Forbidden)
+                }
+
+                const requests = await JoinRequestDataBase.listPending(chat.id, data.limit || 100)
+                sendPackage(Package.encode({
+                    method_id: Methods.List_Join_Requests_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.List_Join_Requests_Response.encode({
+                        requests: requests.map(request => ({
+                            id: request.id,
+                            chatId: request.chat_id,
+                            userId: request.user_id,
+                            answer: request.answer ?? undefined,
+                            status: request.status,
+                            createdAt: request.created_at,
+                            reviewedAt: request.reviewed_at ?? undefined,
+                            reviewedBy: request.reviewed_by ?? undefined,
+                        })),
+                    }).finish()
+                }))
+                break
+            }
+            case Methods.Review_Join_Request_Request: {
+                const data = LingCatProto.methods.Review_Join_Request_Request.decode(mPackage.data)
+                const operator_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+                const request = await JoinRequestDataBase.getById(data.requestId)
+                if (!request) return sendError(sendPackage, mPackage.method_id, 'Join request not found', Code.Not_Found)
+
+                const chat = await ChatDataBase.queryChatById(request.chat_id)
+                if (!chat) return sendError(sendPackage, mPackage.method_id, 'Chat not found', Code.Not_Found)
+                if (chat.type !== 'group') return sendError(sendPackage, mPackage.method_id, 'Chat type is not group', Code.Bad_Request)
+                if (!await ChatAdminLinker.checkAdminPermission(chat.id, operator_id, 'approve')) {
+                    return sendError(sendPackage, mPackage.method_id, 'Permission denied', Code.Forbidden)
+                }
+                if (request.status !== 'pending') {
+                    return sendError(sendPackage, mPackage.method_id, 'Join request already reviewed', Code.Bad_Request)
+                }
+
+                const title = chat.title || chat.chat_unique || chat.id
+                if (data.approve) {
+                    if (!await UserChatLinker.isUserChatLinked(request.user_id, chat.id)) {
+                        await UserChatLinker.linkUserAndChat(request.user_id, chat.id)
+                        const nickname = (await UserDataBase.queryUserById(request.user_id))?.nickname ?? request.user_id
+                        const msg = joinMessage(nickname, request.user_id)
+                        const time = Date.now()
+                        const msg_id = await MessageDataBase.addMessage({
+                            ...msg,
+                            chat_id: chat.id,
+                            system: true,
+                            time,
+                        })
+                        const members = await UserChatLinker.queryUsersOfChat(chat.id)
+                        members.forEach(member => broadcastToUserClients(connections, member, func => func(Package.encode({
+                            method_id: Methods.Receive_Chat_Message_Event,
+                            flags: 0,
+                            data: LingCatProto.methods.Receive_Chat_Message_Event.encode({
+                                msg: {
+                                    text: msg.text,
+                                    chatId: chat.id,
+                                    system: true,
+                                    time,
+                                    id: msg_id,
+                                    entities: msg.entities,
+                                }
+                            }).finish()
+                        }))))
+                        members.forEach(member => broadcastToUserClients(connections, member, func => func(Package.encode({
+                            method_id: Methods.Update_My_Chats_Event,
+                            flags: 0,
+                            data: LingCatProto.methods.Update_My_Chats_Event.encode({}).finish()
+                        }))))
+                    }
+                    await JoinRequestDataBase.review(request.id, 'approved', operator_id)
+                    await NotificationService.create(
+                        request.user_id,
+                        'join_result',
+                        '入群申请已通过',
+                        `你已加入「${title}」`,
+                        chat.id,
+                    )
+                } else {
+                    await JoinRequestDataBase.review(request.id, 'rejected', operator_id)
+                    await NotificationService.create(
+                        request.user_id,
+                        'join_result',
+                        '入群申请被拒绝',
+                        `「${title}」的管理员拒绝了你的加入申请`,
+                        chat.id,
+                    )
+                }
+
+                sendPackage(Package.encode({
+                    method_id: Methods.Review_Join_Request_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Review_Join_Request_Response.encode({
+                        approved: data.approve,
+                    }).finish()
                 }))
                 break
             }

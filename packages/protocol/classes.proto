@@ -87,6 +87,17 @@ message IChat {
     optional uint32 unread_count = 14;
 }
 
+message IJoinChatRequest {
+    string id = 1;
+    string chat_id = 2;
+    string user_id = 3;
+    optional string answer = 4;
+    string status = 5;
+    uint64 created_at = 6;
+    optional uint64 reviewed_at = 7;
+    optional string reviewed_by = 8;
+}
+
 message IFile {
     string hash = 1;
     optional string first_upload_file_name = 2;

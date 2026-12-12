@@ -10,11 +10,13 @@ export type ChatType = 'private' | 'group'
 
 export const AvailableChatSettings = {
     allow_join: 'boolean',
+    join_approval: 'boolean',
     allow_meeting: 'boolean',
 }
 
 export type IChatSettings = {
     allow_join: boolean
+    join_approval: boolean
     allow_meeting: boolean
 }
 
@@ -73,6 +75,17 @@ export interface IChat {
     favourited?: boolean
     /** 当前用户在该会话中的未读数（服务端运行时映射） */
     unread_count?: number
+}
+
+export interface IJoinChatRequest {
+    id: string
+    chat_id: string
+    user_id: string
+    answer?: string | null
+    status: 'pending' | 'approved' | 'rejected'
+    created_at: number
+    reviewed_at?: number | null
+    reviewed_by?: string | null
 }
 
 export interface IFile {

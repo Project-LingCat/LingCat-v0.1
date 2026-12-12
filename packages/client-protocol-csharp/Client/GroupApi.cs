@@ -1,5 +1,6 @@
 using System.Text.Json;
 using ProtoMethods = Lingcat.Methods;
+using ProtoClasses = Lingcat.Classes;
 
 namespace LingCat.ClientProtocol.Client;
 
@@ -109,6 +110,64 @@ public static class GroupApi
             options.TimeoutMs).ConfigureAwait(false);
 
         return new JoinChatResult { PendingApproval = response.PendingApproval };
+    }
+
+    public sealed record ListJoinRequestsOptions(
+        string AccessToken,
+        string ChatId,
+        uint Limit = 100,
+        int TimeoutMs = 20000);
+
+    /// <summary>列出待审批的入群申请（需要 approve 权限）。</summary>
+    public static async Task<IReadOnlyList<JoinRequest>> ListJoinRequestsAsync(
+        LingCatClient client,
+        ListJoinRequestsOptions options)
+    {
+        var request = new ProtoMethods.List_Join_Requests_Request
+        {
+            AccessToken = options.AccessToken,
+            ChatId = options.ChatId,
+            Limit = options.Limit,
+        };
+        var response = await client.InvokeAndDecodeAsync(
+            Methods.List_Join_Requests_Request,
+            request,
+            ProtoMethods.List_Join_Requests_Response.Parser,
+            options.TimeoutMs).ConfigureAwait(false);
+        return response.Requests.Select(item => new JoinRequest
+        {
+            Id = item.Id,
+            ChatId = item.ChatId,
+            UserId = item.UserId,
+            Answer = item.HasAnswer ? item.Answer : null,
+            Status = item.Status,
+            CreatedAt = item.CreatedAt,
+        }).ToArray();
+    }
+
+    public sealed record ReviewJoinRequestOptions(
+        string AccessToken,
+        string RequestId,
+        bool Approve,
+        int TimeoutMs = 20000);
+
+    /// <summary>批准或拒绝入群申请。</summary>
+    public static async Task<bool> ReviewJoinRequestAsync(
+        LingCatClient client,
+        ReviewJoinRequestOptions options)
+    {
+        var request = new ProtoMethods.Review_Join_Request_Request
+        {
+            AccessToken = options.AccessToken,
+            RequestId = options.RequestId,
+            Approve = options.Approve,
+        };
+        var response = await client.InvokeAndDecodeAsync(
+            Methods.Review_Join_Request_Request,
+            request,
+            ProtoMethods.Review_Join_Request_Response.Parser,
+            options.TimeoutMs).ConfigureAwait(false);
+        return response.Approved;
     }
 
     public sealed record RemoveChatMemberOptions(

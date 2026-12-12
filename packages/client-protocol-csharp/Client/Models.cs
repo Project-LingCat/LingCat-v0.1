@@ -199,6 +199,17 @@ public record JoinChatResult
     public bool PendingApproval { get; init; }
 }
 
+/// <summary>待审批的入群申请。</summary>
+public record JoinRequest
+{
+    public required string Id { get; init; }
+    public required string ChatId { get; init; }
+    public required string UserId { get; init; }
+    public string? Answer { get; init; }
+    public required string Status { get; init; }
+    public ulong CreatedAt { get; init; }
+}
+
 /// <summary>解析轻量语法后的消息。</summary>
 public record ParsedMessage(string Text, IReadOnlyList<MessageEntity> Entities);
 

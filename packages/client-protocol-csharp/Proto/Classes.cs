@@ -52,45 +52,50 @@ namespace Lingcat.Classes {
             "aXRlZBgNIAEoCEgGiAEBEhkKDHVucmVhZF9jb3VudBgOIAEoDUgHiAEBQggK",
             "Bl90aXRsZUIOCgxfY2hhdF91bmlxdWVCEwoRX2F2YXRhcl9maWxlX2hhc2hC",
             "DgoMX2Rlc2NyaXB0aW9uQhQKEl9sYXN0X21lc3NhZ2VfdGV4dEIPCg1fcGVl",
-            "cl91c2VyX2lkQg0KC19mYXZvdXJpdGVkQg8KDV91bnJlYWRfY291bnQirgEK",
-            "BUlGaWxlEgwKBGhhc2gYASABKAkSIwoWZmlyc3RfdXBsb2FkX2ZpbGVfbmFt",
-            "ZRgCIAEoCUgAiAEBEh4KEWJlbG9uZ190b19jaGF0X2lkGAMgASgJSAGIAQES",
-            "DAoEbWltZRgEIAEoCRITCgt1cGxvYWRlZF9hdBgFIAEoBEIZChdfZmlyc3Rf",
-            "dXBsb2FkX2ZpbGVfbmFtZUIUChJfYmVsb25nX3RvX2NoYXRfaWQiYwoISVN0",
-            "aWNrZXISDAoEaGFzaBgBIAEoCRIPCgdwYWNrX2lkGAIgASgJEgwKBG1pbWUY",
-            "AyABKAkSEgoFZW1vamkYBCABKAlIAIgBARIMCgRzb3J0GAUgASgNQggKBl9l",
-            "bW9qaSLpAQoMSVN0aWNrZXJQYWNrEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIg",
-            "ASgJEhYKDmF1dGhvcl91c2VyX2lkGAMgASgJEhwKD2NvdmVyX2ZpbGVfaGFz",
-            "aBgEIAEoCUgAiAEBEhIKCmNyZWF0ZWRfYXQYBSABKAQSEgoKdXBkYXRlZF9h",
-            "dBgGIAEoBBIXCgpzdWJzY3JpYmVkGAcgASgISAGIAQESFgoJaXNfYXV0aG9y",
-            "GAggASgISAKIAQFCEgoQX2NvdmVyX2ZpbGVfaGFzaEINCgtfc3Vic2NyaWJl",
-            "ZEIMCgpfaXNfYXV0aG9yIloKDklNZXNzYWdlRW50aXR5EgwKBHR5cGUYASAB",
-            "KAkSDgoGb2Zmc2V0GAIgASgNEg4KBmxlbmd0aBgDIAEoDRIRCgRkYXRhGAQg",
-            "ASgJSACIAQFCBwoFX2RhdGEizAIKCElNZXNzYWdlEgoKAmlkGAEgASgNEhsK",
-            "DnNlbmRlcl91c2VyX2lkGAIgASgJSACIAQESEwoGc3lzdGVtGAMgASgISAGI",
-            "AQESDwoHY2hhdF9pZBgEIAEoCRIMCgR0ZXh0GAUgASgJEgwKBHRpbWUYBiAB",
-            "KAQSMQoIZW50aXRpZXMYByADKAsyHy5saW5nY2F0LmNsYXNzZXMuSU1lc3Nh",
-            "Z2VFbnRpdHkSFgoJZWRpdGVkX2F0GAggASgESAKIAQESHgoRY2xpZW50X21l",
-            "c3NhZ2VfaWQYCSABKAlIA4gBARIYCgtyZWNhbGxlZF9hdBgKIAEoBEgEiAEB",
-            "QhEKD19zZW5kZXJfdXNlcl9pZEIJCgdfc3lzdGVtQgwKCl9lZGl0ZWRfYXRC",
-            "FAoSX2NsaWVudF9tZXNzYWdlX2lkQg4KDF9yZWNhbGxlZF9hdCIuCgtJVXNl",
-            "clJlbWFyaxIPCgd1c2VyX2lkGAEgASgJEg4KBnJlbWFyaxgCIAEoCSLjAQoN",
-            "SU5vdGlmaWNhdGlvbhIKCgJpZBgBIAEoCRIMCgR0eXBlGAIgASgJEhIKBXRp",
-            "dGxlGAMgASgJSACIAQESEQoEYm9keRgEIAEoCUgBiAEBEhQKB2NoYXRfaWQY",
-            "BSABKAlIAogBARIXCgptZXNzYWdlX2lkGAYgASgNSAOIAQESEgoKY3JlYXRl",
-            "ZF9hdBgHIAEoBBIUCgdyZWFkX2F0GAggASgESASIAQFCCAoGX3RpdGxlQgcK",
-            "BV9ib2R5QgoKCF9jaGF0X2lkQg0KC19tZXNzYWdlX2lkQgoKCF9yZWFkX2F0",
-            "IjgKEUUyRV9QdWJsaWNLZXlJdGVtEg8KB3VzZXJfaWQYASABKAkSEgoKcHVi",
-            "bGljX2tleRgCIAEoCSKPAQoLSVVzZXJFMkVLZXkSEgoKcHVibGljX2tleRgB",
-            "IAEoCRIdChVlbmNyeXB0ZWRfcHJpdmF0ZV9rZXkYAiABKAkSEAoIa2RmX3Nh",
-            "bHQYAyABKAkSEgoKa2RmX3BhcmFtcxgEIAEoCRISCgpwcml2X25vbmNlGAUg",
-            "ASgJEhMKC2tleV92ZXJzaW9uGAYgASgFIjQKEUlVc2VyT25saW5lU3RhdHVz",
-            "Eg8KB3VzZXJfaWQYASABKAkSDgoGb25saW5lGAIgASgIIsEBChNJTWVldGlu",
-            "Z1BhcnRpY2lwYW50EhAKCGlkZW50aXR5GAEgASgJEhQKB3VzZXJfaWQYAiAB",
-            "KAlIAIgBARIVCghuaWNrbmFtZRgDIAEoCUgBiAEBEhMKBnJlbWFyaxgEIAEo",
-            "CUgCiAEBEh0KEGF2YXRhcl9maWxlX2hhc2gYBSABKAlIA4gBAUIKCghfdXNl",
-            "cl9pZEILCglfbmlja25hbWVCCQoHX3JlbWFya0ITChFfYXZhdGFyX2ZpbGVf",
-            "aGFzaGIGcHJvdG8z"));
+            "cl91c2VyX2lkQg0KC19mYXZvdXJpdGVkQg8KDV91bnJlYWRfY291bnQi2AEK",
+            "EElKb2luQ2hhdFJlcXVlc3QSCgoCaWQYASABKAkSDwoHY2hhdF9pZBgCIAEo",
+            "CRIPCgd1c2VyX2lkGAMgASgJEhMKBmFuc3dlchgEIAEoCUgAiAEBEg4KBnN0",
+            "YXR1cxgFIAEoCRISCgpjcmVhdGVkX2F0GAYgASgEEhgKC3Jldmlld2VkX2F0",
+            "GAcgASgESAGIAQESGAoLcmV2aWV3ZWRfYnkYCCABKAlIAogBAUIJCgdfYW5z",
+            "d2VyQg4KDF9yZXZpZXdlZF9hdEIOCgxfcmV2aWV3ZWRfYnkirgEKBUlGaWxl",
+            "EgwKBGhhc2gYASABKAkSIwoWZmlyc3RfdXBsb2FkX2ZpbGVfbmFtZRgCIAEo",
+            "CUgAiAEBEh4KEWJlbG9uZ190b19jaGF0X2lkGAMgASgJSAGIAQESDAoEbWlt",
+            "ZRgEIAEoCRITCgt1cGxvYWRlZF9hdBgFIAEoBEIZChdfZmlyc3RfdXBsb2Fk",
+            "X2ZpbGVfbmFtZUIUChJfYmVsb25nX3RvX2NoYXRfaWQiYwoISVN0aWNrZXIS",
+            "DAoEaGFzaBgBIAEoCRIPCgdwYWNrX2lkGAIgASgJEgwKBG1pbWUYAyABKAkS",
+            "EgoFZW1vamkYBCABKAlIAIgBARIMCgRzb3J0GAUgASgNQggKBl9lbW9qaSLp",
+            "AQoMSVN0aWNrZXJQYWNrEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhYK",
+            "DmF1dGhvcl91c2VyX2lkGAMgASgJEhwKD2NvdmVyX2ZpbGVfaGFzaBgEIAEo",
+            "CUgAiAEBEhIKCmNyZWF0ZWRfYXQYBSABKAQSEgoKdXBkYXRlZF9hdBgGIAEo",
+            "BBIXCgpzdWJzY3JpYmVkGAcgASgISAGIAQESFgoJaXNfYXV0aG9yGAggASgI",
+            "SAKIAQFCEgoQX2NvdmVyX2ZpbGVfaGFzaEINCgtfc3Vic2NyaWJlZEIMCgpf",
+            "aXNfYXV0aG9yIloKDklNZXNzYWdlRW50aXR5EgwKBHR5cGUYASABKAkSDgoG",
+            "b2Zmc2V0GAIgASgNEg4KBmxlbmd0aBgDIAEoDRIRCgRkYXRhGAQgASgJSACI",
+            "AQFCBwoFX2RhdGEizAIKCElNZXNzYWdlEgoKAmlkGAEgASgNEhsKDnNlbmRl",
+            "cl91c2VyX2lkGAIgASgJSACIAQESEwoGc3lzdGVtGAMgASgISAGIAQESDwoH",
+            "Y2hhdF9pZBgEIAEoCRIMCgR0ZXh0GAUgASgJEgwKBHRpbWUYBiABKAQSMQoI",
+            "ZW50aXRpZXMYByADKAsyHy5saW5nY2F0LmNsYXNzZXMuSU1lc3NhZ2VFbnRp",
+            "dHkSFgoJZWRpdGVkX2F0GAggASgESAKIAQESHgoRY2xpZW50X21lc3NhZ2Vf",
+            "aWQYCSABKAlIA4gBARIYCgtyZWNhbGxlZF9hdBgKIAEoBEgEiAEBQhEKD19z",
+            "ZW5kZXJfdXNlcl9pZEIJCgdfc3lzdGVtQgwKCl9lZGl0ZWRfYXRCFAoSX2Ns",
+            "aWVudF9tZXNzYWdlX2lkQg4KDF9yZWNhbGxlZF9hdCIuCgtJVXNlclJlbWFy",
+            "axIPCgd1c2VyX2lkGAEgASgJEg4KBnJlbWFyaxgCIAEoCSLjAQoNSU5vdGlm",
+            "aWNhdGlvbhIKCgJpZBgBIAEoCRIMCgR0eXBlGAIgASgJEhIKBXRpdGxlGAMg",
+            "ASgJSACIAQESEQoEYm9keRgEIAEoCUgBiAEBEhQKB2NoYXRfaWQYBSABKAlI",
+            "AogBARIXCgptZXNzYWdlX2lkGAYgASgNSAOIAQESEgoKY3JlYXRlZF9hdBgH",
+            "IAEoBBIUCgdyZWFkX2F0GAggASgESASIAQFCCAoGX3RpdGxlQgcKBV9ib2R5",
+            "QgoKCF9jaGF0X2lkQg0KC19tZXNzYWdlX2lkQgoKCF9yZWFkX2F0IjgKEUUy",
+            "RV9QdWJsaWNLZXlJdGVtEg8KB3VzZXJfaWQYASABKAkSEgoKcHVibGljX2tl",
+            "eRgCIAEoCSKPAQoLSVVzZXJFMkVLZXkSEgoKcHVibGljX2tleRgBIAEoCRId",
+            "ChVlbmNyeXB0ZWRfcHJpdmF0ZV9rZXkYAiABKAkSEAoIa2RmX3NhbHQYAyAB",
+            "KAkSEgoKa2RmX3BhcmFtcxgEIAEoCRISCgpwcml2X25vbmNlGAUgASgJEhMK",
+            "C2tleV92ZXJzaW9uGAYgASgFIjQKEUlVc2VyT25saW5lU3RhdHVzEg8KB3Vz",
+            "ZXJfaWQYASABKAkSDgoGb25saW5lGAIgASgIIsEBChNJTWVldGluZ1BhcnRp",
+            "Y2lwYW50EhAKCGlkZW50aXR5GAEgASgJEhQKB3VzZXJfaWQYAiABKAlIAIgB",
+            "ARIVCghuaWNrbmFtZRgDIAEoCUgBiAEBEhMKBnJlbWFyaxgEIAEoCUgCiAEB",
+            "Eh0KEGF2YXRhcl9maWxlX2hhc2gYBSABKAlIA4gBAUIKCghfdXNlcl9pZEIL",
+            "Cglfbmlja25hbWVCCQoHX3JlbWFya0ITChFfYXZhdGFyX2ZpbGVfaGFzaGIG",
+            "cHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -99,6 +104,7 @@ namespace Lingcat.Classes {
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IUser), global::Lingcat.Classes.IUser.Parser, new[]{ "Id", "Username", "Nickname", "Description", "AvatarFileHash" }, new[]{ "Username", "Description", "AvatarFileHash" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IChatAdmin), global::Lingcat.Classes.IChatAdmin.Parser, new[]{ "Id", "Username", "Nickname", "Description", "AvatarFileHash", "Role", "Permissions", "BelongToChatId" }, new[]{ "Username", "Description", "AvatarFileHash" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IChat), global::Lingcat.Classes.IChat.Parser, new[]{ "Id", "Title", "ChatUnique", "Type", "AvatarFileHash", "Settings", "LastMessageId", "LastMessageTime", "Description", "LastMessageText", "IsMember", "PeerUserId", "Favourited", "UnreadCount" }, new[]{ "Title", "ChatUnique", "AvatarFileHash", "Description", "LastMessageText", "PeerUserId", "Favourited", "UnreadCount" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IJoinChatRequest), global::Lingcat.Classes.IJoinChatRequest.Parser, new[]{ "Id", "ChatId", "UserId", "Answer", "Status", "CreatedAt", "ReviewedAt", "ReviewedBy" }, new[]{ "Answer", "ReviewedAt", "ReviewedBy" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IFile), global::Lingcat.Classes.IFile.Parser, new[]{ "Hash", "FirstUploadFileName", "BelongToChatId", "Mime", "UploadedAt" }, new[]{ "FirstUploadFileName", "BelongToChatId" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.ISticker), global::Lingcat.Classes.ISticker.Parser, new[]{ "Hash", "PackId", "Mime", "Emoji", "Sort" }, new[]{ "Emoji" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Lingcat.Classes.IStickerPack), global::Lingcat.Classes.IStickerPack.Parser, new[]{ "Id", "Title", "AuthorUserId", "CoverFileHash", "CreatedAt", "UpdatedAt", "Subscribed", "IsAuthor" }, new[]{ "CoverFileHash", "Subscribed", "IsAuthor" }, null, null, null),
@@ -2724,6 +2730,493 @@ namespace Lingcat.Classes {
 
   }
 
+  public sealed partial class IJoinChatRequest : pb::IMessage<IJoinChatRequest>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<IJoinChatRequest> _parser = new pb::MessageParser<IJoinChatRequest>(() => new IJoinChatRequest());
+    private pb::UnknownFieldSet _unknownFields;
+    private int _hasBits0;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<IJoinChatRequest> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[5]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public IJoinChatRequest() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public IJoinChatRequest(IJoinChatRequest other) : this() {
+      _hasBits0 = other._hasBits0;
+      id_ = other.id_;
+      chatId_ = other.chatId_;
+      userId_ = other.userId_;
+      answer_ = other.answer_;
+      status_ = other.status_;
+      createdAt_ = other.createdAt_;
+      reviewedAt_ = other.reviewedAt_;
+      reviewedBy_ = other.reviewedBy_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public IJoinChatRequest Clone() {
+      return new IJoinChatRequest(this);
+    }
+
+    /// <summary>Field number for the "id" field.</summary>
+    public const int IdFieldNumber = 1;
+    private string id_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Id {
+      get { return id_; }
+      set {
+        id_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "chat_id" field.</summary>
+    public const int ChatIdFieldNumber = 2;
+    private string chatId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ChatId {
+      get { return chatId_; }
+      set {
+        chatId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "user_id" field.</summary>
+    public const int UserIdFieldNumber = 3;
+    private string userId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string UserId {
+      get { return userId_; }
+      set {
+        userId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "answer" field.</summary>
+    public const int AnswerFieldNumber = 4;
+    private string answer_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Answer {
+      get { return answer_ ?? ""; }
+      set {
+        answer_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "answer" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasAnswer {
+      get { return answer_ != null; }
+    }
+    /// <summary>Clears the value of the "answer" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearAnswer() {
+      answer_ = null;
+    }
+
+    /// <summary>Field number for the "status" field.</summary>
+    public const int StatusFieldNumber = 5;
+    private string status_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string Status {
+      get { return status_; }
+      set {
+        status_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "created_at" field.</summary>
+    public const int CreatedAtFieldNumber = 6;
+    private ulong createdAt_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong CreatedAt {
+      get { return createdAt_; }
+      set {
+        createdAt_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "reviewed_at" field.</summary>
+    public const int ReviewedAtFieldNumber = 7;
+    private ulong reviewedAt_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ulong ReviewedAt {
+      get { if ((_hasBits0 & 1) != 0) { return reviewedAt_; } else { return 0UL; } }
+      set {
+        _hasBits0 |= 1;
+        reviewedAt_ = value;
+      }
+    }
+    /// <summary>Gets whether the "reviewed_at" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasReviewedAt {
+      get { return (_hasBits0 & 1) != 0; }
+    }
+    /// <summary>Clears the value of the "reviewed_at" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearReviewedAt() {
+      _hasBits0 &= ~1;
+    }
+
+    /// <summary>Field number for the "reviewed_by" field.</summary>
+    public const int ReviewedByFieldNumber = 8;
+    private string reviewedBy_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string ReviewedBy {
+      get { return reviewedBy_ ?? ""; }
+      set {
+        reviewedBy_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "reviewed_by" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasReviewedBy {
+      get { return reviewedBy_ != null; }
+    }
+    /// <summary>Clears the value of the "reviewed_by" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearReviewedBy() {
+      reviewedBy_ = null;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as IJoinChatRequest);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(IJoinChatRequest other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (Id != other.Id) return false;
+      if (ChatId != other.ChatId) return false;
+      if (UserId != other.UserId) return false;
+      if (Answer != other.Answer) return false;
+      if (Status != other.Status) return false;
+      if (CreatedAt != other.CreatedAt) return false;
+      if (ReviewedAt != other.ReviewedAt) return false;
+      if (ReviewedBy != other.ReviewedBy) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (Id.Length != 0) hash ^= Id.GetHashCode();
+      if (ChatId.Length != 0) hash ^= ChatId.GetHashCode();
+      if (UserId.Length != 0) hash ^= UserId.GetHashCode();
+      if (HasAnswer) hash ^= Answer.GetHashCode();
+      if (Status.Length != 0) hash ^= Status.GetHashCode();
+      if (CreatedAt != 0UL) hash ^= CreatedAt.GetHashCode();
+      if (HasReviewedAt) hash ^= ReviewedAt.GetHashCode();
+      if (HasReviewedBy) hash ^= ReviewedBy.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (Id.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Id);
+      }
+      if (ChatId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(ChatId);
+      }
+      if (UserId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(UserId);
+      }
+      if (HasAnswer) {
+        output.WriteRawTag(34);
+        output.WriteString(Answer);
+      }
+      if (Status.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(Status);
+      }
+      if (CreatedAt != 0UL) {
+        output.WriteRawTag(48);
+        output.WriteUInt64(CreatedAt);
+      }
+      if (HasReviewedAt) {
+        output.WriteRawTag(56);
+        output.WriteUInt64(ReviewedAt);
+      }
+      if (HasReviewedBy) {
+        output.WriteRawTag(66);
+        output.WriteString(ReviewedBy);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (Id.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(Id);
+      }
+      if (ChatId.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteString(ChatId);
+      }
+      if (UserId.Length != 0) {
+        output.WriteRawTag(26);
+        output.WriteString(UserId);
+      }
+      if (HasAnswer) {
+        output.WriteRawTag(34);
+        output.WriteString(Answer);
+      }
+      if (Status.Length != 0) {
+        output.WriteRawTag(42);
+        output.WriteString(Status);
+      }
+      if (CreatedAt != 0UL) {
+        output.WriteRawTag(48);
+        output.WriteUInt64(CreatedAt);
+      }
+      if (HasReviewedAt) {
+        output.WriteRawTag(56);
+        output.WriteUInt64(ReviewedAt);
+      }
+      if (HasReviewedBy) {
+        output.WriteRawTag(66);
+        output.WriteString(ReviewedBy);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (Id.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Id);
+      }
+      if (ChatId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ChatId);
+      }
+      if (UserId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(UserId);
+      }
+      if (HasAnswer) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Answer);
+      }
+      if (Status.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(Status);
+      }
+      if (CreatedAt != 0UL) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(CreatedAt);
+      }
+      if (HasReviewedAt) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ReviewedAt);
+      }
+      if (HasReviewedBy) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(ReviewedBy);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(IJoinChatRequest other) {
+      if (other == null) {
+        return;
+      }
+      if (other.Id.Length != 0) {
+        Id = other.Id;
+      }
+      if (other.ChatId.Length != 0) {
+        ChatId = other.ChatId;
+      }
+      if (other.UserId.Length != 0) {
+        UserId = other.UserId;
+      }
+      if (other.HasAnswer) {
+        Answer = other.Answer;
+      }
+      if (other.Status.Length != 0) {
+        Status = other.Status;
+      }
+      if (other.CreatedAt != 0UL) {
+        CreatedAt = other.CreatedAt;
+      }
+      if (other.HasReviewedAt) {
+        ReviewedAt = other.ReviewedAt;
+      }
+      if (other.HasReviewedBy) {
+        ReviewedBy = other.ReviewedBy;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            Id = input.ReadString();
+            break;
+          }
+          case 18: {
+            ChatId = input.ReadString();
+            break;
+          }
+          case 26: {
+            UserId = input.ReadString();
+            break;
+          }
+          case 34: {
+            Answer = input.ReadString();
+            break;
+          }
+          case 42: {
+            Status = input.ReadString();
+            break;
+          }
+          case 48: {
+            CreatedAt = input.ReadUInt64();
+            break;
+          }
+          case 56: {
+            ReviewedAt = input.ReadUInt64();
+            break;
+          }
+          case 66: {
+            ReviewedBy = input.ReadString();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            Id = input.ReadString();
+            break;
+          }
+          case 18: {
+            ChatId = input.ReadString();
+            break;
+          }
+          case 26: {
+            UserId = input.ReadString();
+            break;
+          }
+          case 34: {
+            Answer = input.ReadString();
+            break;
+          }
+          case 42: {
+            Status = input.ReadString();
+            break;
+          }
+          case 48: {
+            CreatedAt = input.ReadUInt64();
+            break;
+          }
+          case 56: {
+            ReviewedAt = input.ReadUInt64();
+            break;
+          }
+          case 66: {
+            ReviewedBy = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
   public sealed partial class IFile : pb::IMessage<IFile>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2738,7 +3231,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[5]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3099,7 +3592,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[6]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3455,7 +3948,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3948,7 +4441,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[8]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4274,7 +4767,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[9]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4849,7 +5342,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[10]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5076,7 +5569,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[11]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5587,7 +6080,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[12]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5813,7 +6306,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[13]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6187,7 +6680,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[14]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[15]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6413,7 +6906,7 @@ namespace Lingcat.Classes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[15]; }
+      get { return global::Lingcat.Classes.ClassesReflection.Descriptor.MessageTypes[16]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

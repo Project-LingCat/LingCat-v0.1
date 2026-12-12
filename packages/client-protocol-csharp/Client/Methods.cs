@@ -35,6 +35,11 @@ public static class Methods
     public const uint Recall_Chat_Message_Request = 0xc1;
     public const uint Recall_Chat_Message_Response = 0xc2;
     public const uint Message_Recalled_Event = 0xc3;
+
+    public const uint List_Join_Requests_Request = 0xc4;
+    public const uint List_Join_Requests_Response = 0xc5;
+    public const uint Review_Join_Request_Request = 0xc6;
+    public const uint Review_Join_Request_Response = 0xc7;
     public const uint Request_File_Upload_Request = 0x9;
     public const uint Request_File_Upload_Response = 0x10;
     public const uint Authorize_Request = 0x11;

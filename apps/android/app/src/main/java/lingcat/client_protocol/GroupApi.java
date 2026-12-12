@@ -1,6 +1,7 @@
 package lingcat.client_protocol;
 
 import lingcat.classes.Classes.IChatAdmin;
+import lingcat.classes.Classes.IJoinChatRequest;
 import lingcat.classes.Classes.IUser;
 import lingcat.protocol.Methods;
 
@@ -137,6 +138,61 @@ public final class GroupApi {
                                           String chatId, String answer)
             throws InterruptedException, ExecutionException, TimeoutException {
         return joinChat(client, accessToken, chatId, answer, ChatApi.DEFAULT_TIMEOUT_MS);
+    }
+
+    /** 列出待审批的入群申请（需要 approve 权限）。 */
+    public static List<IJoinChatRequest> listJoinRequests(LingCatClient client,
+                                                          String accessToken,
+                                                          String chatId,
+                                                          int limit,
+                                                          long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        lingcat.methods.Methods.List_Join_Requests_Request req =
+                lingcat.methods.Methods.List_Join_Requests_Request.newBuilder()
+                        .setAccessToken(accessToken)
+                        .setChatId(chatId)
+                        .setLimit(limit)
+                        .build();
+        byte[] data = ChatApi.await(client, Methods.List_Join_Requests_Request,
+                req.toByteArray(), timeoutMs).data;
+        lingcat.methods.Methods.List_Join_Requests_Response re =
+                ChatApi.decode(lingcat.methods.Methods.List_Join_Requests_Response.parser(), data);
+        return re.getRequestsList();
+    }
+
+    public static List<IJoinChatRequest> listJoinRequests(LingCatClient client,
+                                                          String accessToken,
+                                                          String chatId)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return listJoinRequests(client, accessToken, chatId, 100, ChatApi.DEFAULT_TIMEOUT_MS);
+    }
+
+    /** 批准或拒绝一条入群申请。 */
+    public static boolean reviewJoinRequest(LingCatClient client,
+                                             String accessToken,
+                                             String requestId,
+                                             boolean approve,
+                                             long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        lingcat.methods.Methods.Review_Join_Request_Request req =
+                lingcat.methods.Methods.Review_Join_Request_Request.newBuilder()
+                        .setAccessToken(accessToken)
+                        .setRequestId(requestId)
+                        .setApprove(approve)
+                        .build();
+        byte[] data = ChatApi.await(client, Methods.Review_Join_Request_Request,
+                req.toByteArray(), timeoutMs).data;
+        lingcat.methods.Methods.Review_Join_Request_Response re =
+                ChatApi.decode(lingcat.methods.Methods.Review_Join_Request_Response.parser(), data);
+        return re.getApproved();
+    }
+
+    public static boolean reviewJoinRequest(LingCatClient client,
+                                             String accessToken,
+                                             String requestId,
+                                             boolean approve)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return reviewJoinRequest(client, accessToken, requestId, approve, ChatApi.DEFAULT_TIMEOUT_MS);
     }
 
     /** 移除群成员 */

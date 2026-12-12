@@ -39,8 +39,10 @@ data class ChatSettingsUiState(
     val loadError: UiText? = null,
     val chat: IChat? = null,
 
-    /** 是否允许非成员直接加入。 */
+    /** 是否允许非成员加入。 */
     val allowJoin: Boolean = false,
+    /** 加入是否需要管理员审批。 */
+    val joinApproval: Boolean = false,
     /** 是否允许在该群组发起会议；服务器未设置时默认允许。 */
     val allowMeeting: Boolean = true,
 
@@ -131,6 +133,7 @@ class ChatSettingsViewModel : ViewModel() {
                     loadError = null,
                     chat = chat,
                     allowJoin = settings.optBoolean("allow_join", false),
+                    joinApproval = settings.optBoolean("join_approval", false),
                     allowMeeting = settings.optBoolean("allow_meeting", true),
                     canEditInfo = canEditInfo,
                     canEditSettings = canEditSettings,
@@ -154,22 +157,29 @@ class ChatSettingsViewModel : ViewModel() {
     fun setAllowJoin(enabled: Boolean) {
         val state = _uiState.value
         if (!state.canEditSettings || state.isSavingSettings || state.allowJoin == enabled) return
-        persistSettings(allowJoin = enabled, allowMeeting = state.allowMeeting)
+        persistSettings(allowJoin = enabled, joinApproval = state.joinApproval, allowMeeting = state.allowMeeting)
+    }
+
+    fun setJoinApproval(enabled: Boolean) {
+        val state = _uiState.value
+        if (!state.canEditSettings || state.isSavingSettings || state.joinApproval == enabled) return
+        persistSettings(allowJoin = state.allowJoin, joinApproval = enabled, allowMeeting = state.allowMeeting)
     }
 
     fun setAllowMeeting(enabled: Boolean) {
         val state = _uiState.value
         if (!state.canEditSettings || state.isSavingSettings || state.allowMeeting == enabled) return
-        persistSettings(allowJoin = state.allowJoin, allowMeeting = enabled)
+        persistSettings(allowJoin = state.allowJoin, joinApproval = state.joinApproval, allowMeeting = enabled)
     }
 
-    private fun persistSettings(allowJoin: Boolean, allowMeeting: Boolean) {
+    private fun persistSettings(allowJoin: Boolean, joinApproval: Boolean, allowMeeting: Boolean) {
         val chatId = currentChatId ?: return
         val previous = _uiState.value
 
         // 乐观更新：开关立刻跟手，失败再回滚。
         _uiState.value = previous.copy(
             allowJoin = allowJoin,
+            joinApproval = joinApproval,
             allowMeeting = allowMeeting,
             isSavingSettings = true,
         )
@@ -183,6 +193,7 @@ class ChatSettingsViewModel : ViewModel() {
 
                 val settingsJson = JSONObject().apply {
                     put("allow_join", allowJoin)
+                    put("join_approval", joinApproval)
                     put("allow_meeting", allowMeeting)
                 }.toString()
 
@@ -205,6 +216,7 @@ class ChatSettingsViewModel : ViewModel() {
                 Log.e(TAG, "update chat settings failed", e)
                 _uiState.value = _uiState.value.copy(
                     allowJoin = previous.allowJoin,
+                    joinApproval = previous.joinApproval,
                     allowMeeting = previous.allowMeeting,
                     isSavingSettings = false,
                     errorMsg = e.toUiTextOrNull()

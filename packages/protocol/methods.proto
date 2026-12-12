@@ -367,6 +367,26 @@ message Join_Chat_Response {
     bool pending_approval = 1;
 }
 
+message List_Join_Requests_Request {
+    string access_token = 1;
+    string chat_id = 2;
+    optional uint32 limit = 3;
+}
+
+message List_Join_Requests_Response {
+    repeated lingcat.classes.IJoinChatRequest requests = 1;
+}
+
+message Review_Join_Request_Request {
+    string access_token = 1;
+    string request_id = 2;
+    bool approve = 3;
+}
+
+message Review_Join_Request_Response {
+    bool approved = 1;
+}
+
 message Remove_Chat_Member_Request {
     string access_token = 1;
     string chat_id = 2;

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Aprillz.MewUI;
 using LingCat.ClientProtocol.Client;
 using LingCat_Desktop.Services;
@@ -39,6 +40,41 @@ internal static class ChatProfileDialog
                     id => UserProfileDialog.Show(dialog.Window, auth, id, SelectChat, profileChanged)));
             }
 
+            if (chat.Type == "group")
+            {
+                bool approval = false;
+                try
+                {
+                    using var document = JsonDocument.Parse(chat.Settings);
+                    approval = document.RootElement.TryGetProperty("join_approval", out var value) && value.ValueKind == JsonValueKind.True;
+                }
+                catch { }
+                dialog.Action(approval ? "关闭入群审批" : "开启入群审批", "ic_person.svg", () =>
+                    dialog.Run("正在更新入群设置…", "更新入群设置失败", async () =>
+                    {
+                        var settings = new Dictionary<string, object?>();
+                        try
+                        {
+                            using var document = JsonDocument.Parse(chat.Settings);
+                            foreach (var property in document.RootElement.EnumerateObject())
+                                settings[property.Name] = property.Value.Clone();
+                        }
+                        catch { }
+                        settings["join_approval"] = !approval;
+                        if (!approval) settings["allow_join"] = true;
+                        await GroupApi.UpdateChatSettingsAsync(auth.Client,
+                            new(auth.Stored.Token, chat.Id, settings)).ConfigureAwait(false);
+                        return !approval;
+                    }, enabled =>
+                    {
+                        var nextSettings = SetBooleanSetting(chat.Settings, "join_approval", enabled);
+                        if (enabled) nextSettings = SetBooleanSetting(nextSettings, "allow_join", true);
+                        Render(chat with { Settings = nextSettings });
+                        dialog.SetStatus(enabled ? "已开启入群审批" : "已关闭入群审批");
+                    }));
+                dialog.Action("入群申请", "ic_notifications.svg", () => JoinRequestsDialog.Open(dialog.Window, auth, chat.Id));
+            }
+
             bool favourited = chat.Favourited ?? summary.IsFavourite;
             dialog.Action(favourited ? "取消收藏" : "收藏对话", "ic_favourited.svg", () =>
                 dialog.Run("正在更新收藏…", "更新收藏失败", async () =>
@@ -59,4 +95,32 @@ internal static class ChatProfileDialog
 
         if (selectedChat is not null) openChat(selectedChat);
     }
+
+    private static string SetBooleanSetting(string settings, string name, bool value)
+    {
+        var output = new System.Text.StringBuilder("{");
+        bool first = true;
+        bool found = false;
+        try
+        {
+            using var document = JsonDocument.Parse(settings);
+            foreach (var property in document.RootElement.EnumerateObject())
+            {
+                if (!first) output.Append(',');
+                first = false;
+                found |= property.Name == name;
+                output.Append('"').Append(property.Name).Append("\":");
+                output.Append(property.Name == name ? (value ? "true" : "false") : property.Value.GetRawText());
+            }
+        }
+        catch { }
+        if (!found)
+        {
+            if (!first) output.Append(',');
+            output.Append('"').Append(name).Append("\":").Append(value ? "true" : "false");
+        }
+        output.Append('}');
+        return output.ToString();
+    }
+
 }

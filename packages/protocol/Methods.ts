@@ -119,6 +119,11 @@ export default class Methods {
     static Recall_Chat_Message_Response = 0xc2
     static Message_Recalled_Event = 0xc3
 
+    static List_Join_Requests_Request = 0xc4
+    static List_Join_Requests_Response = 0xc5
+    static Review_Join_Request_Request = 0xc6
+    static Review_Join_Request_Response = 0xc7
+
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f
 

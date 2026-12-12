@@ -11,6 +11,7 @@ import ProfileCache from '../../ProfileCache.ts'
 import showSnackbar from '../showSnackbar.ts'
 import { cropImageToSquare } from '../../lib/imageUtils.ts'
 import { getChatBackground, setChatBackground, deleteChatBackground, emitChatBackgroundChange } from '../../lib/chatBackground.ts'
+import JoinRequestsDialog from './JoinRequestsDialog.tsx'
 
 interface ChatSettingsDialogProps {
     ref?: React.RefObject<Dialog | undefined>
@@ -307,6 +308,28 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                                         onChange={(v: any) => updateSetting('allow_join', v.target.checked)}
                                     />
                                 </div>
+                            </mdui-list-item>
+                            <mdui-list-item
+                                rounded
+                                onClick={() => updateSetting('join_approval', !localSettings.join_approval)}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+                                    <span style={{ flex: 1 }}>加入需要审批</span>
+                                    <mdui-switch
+                                        checked={localSettings.join_approval || false}
+                                        disabled={isSaving || !localSettings.allow_join}
+                                        checked-icon=""
+                                        onClick={(e: any) => e.stopPropagation()}
+                                        onChange={(v: any) => updateSetting('join_approval', v.target.checked)}
+                                    />
+                                </div>
+                            </mdui-list-item>
+                            <mdui-list-item
+                                rounded
+                                icon="how_to_reg"
+                                onClick={() => JoinRequestsDialog.show(chatId)}
+                            >
+                                入群申请
                             </mdui-list-item>
                             <mdui-list-item
                                 rounded

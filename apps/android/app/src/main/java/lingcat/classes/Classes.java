@@ -5685,6 +5685,1036 @@ public final class Classes {
     }
   }
 
+  public interface IJoinChatRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.classes.IJoinChatRequest)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The chatId.
+     */
+    java.lang.String getChatId();
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The bytes for chatId.
+     */
+    com.google.protobuf.ByteString
+        getChatIdBytes();
+
+    /**
+     * <code>string user_id = 3;</code>
+     * @return The userId.
+     */
+    java.lang.String getUserId();
+    /**
+     * <code>string user_id = 3;</code>
+     * @return The bytes for userId.
+     */
+    com.google.protobuf.ByteString
+        getUserIdBytes();
+
+    /**
+     * <code>optional string answer = 4;</code>
+     * @return Whether the answer field is set.
+     */
+    boolean hasAnswer();
+    /**
+     * <code>optional string answer = 4;</code>
+     * @return The answer.
+     */
+    java.lang.String getAnswer();
+    /**
+     * <code>optional string answer = 4;</code>
+     * @return The bytes for answer.
+     */
+    com.google.protobuf.ByteString
+        getAnswerBytes();
+
+    /**
+     * <code>string status = 5;</code>
+     * @return The status.
+     */
+    java.lang.String getStatus();
+    /**
+     * <code>string status = 5;</code>
+     * @return The bytes for status.
+     */
+    com.google.protobuf.ByteString
+        getStatusBytes();
+
+    /**
+     * <code>uint64 created_at = 6;</code>
+     * @return The createdAt.
+     */
+    long getCreatedAt();
+
+    /**
+     * <code>optional uint64 reviewed_at = 7;</code>
+     * @return Whether the reviewedAt field is set.
+     */
+    boolean hasReviewedAt();
+    /**
+     * <code>optional uint64 reviewed_at = 7;</code>
+     * @return The reviewedAt.
+     */
+    long getReviewedAt();
+
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @return Whether the reviewedBy field is set.
+     */
+    boolean hasReviewedBy();
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @return The reviewedBy.
+     */
+    java.lang.String getReviewedBy();
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @return The bytes for reviewedBy.
+     */
+    com.google.protobuf.ByteString
+        getReviewedByBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.classes.IJoinChatRequest}
+   */
+  public  static final class IJoinChatRequest extends
+      com.google.protobuf.GeneratedMessageLite<
+          IJoinChatRequest, IJoinChatRequest.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.classes.IJoinChatRequest)
+      IJoinChatRequestOrBuilder {
+    private IJoinChatRequest() {
+      id_ = "";
+      chatId_ = "";
+      userId_ = "";
+      answer_ = "";
+      status_ = "";
+      reviewedBy_ = "";
+    }
+    private int bitField0_;
+    public static final int ID_FIELD_NUMBER = 1;
+    private java.lang.String id_;
+    /**
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      return id_;
+    }
+    /**
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(id_);
+    }
+    /**
+     * <code>string id = 1;</code>
+     * @param value The id to set.
+     */
+    private void setId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      id_ = value;
+    }
+    /**
+     * <code>string id = 1;</code>
+     */
+    private void clearId() {
+
+      id_ = getDefaultInstance().getId();
+    }
+    /**
+     * <code>string id = 1;</code>
+     * @param value The bytes for id to set.
+     */
+    private void setIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      id_ = value.toStringUtf8();
+
+    }
+
+    public static final int CHAT_ID_FIELD_NUMBER = 2;
+    private java.lang.String chatId_;
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The chatId.
+     */
+    @java.lang.Override
+    public java.lang.String getChatId() {
+      return chatId_;
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     * @return The bytes for chatId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getChatIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(chatId_);
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     * @param value The chatId to set.
+     */
+    private void setChatId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      chatId_ = value;
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     */
+    private void clearChatId() {
+
+      chatId_ = getDefaultInstance().getChatId();
+    }
+    /**
+     * <code>string chat_id = 2;</code>
+     * @param value The bytes for chatId to set.
+     */
+    private void setChatIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      chatId_ = value.toStringUtf8();
+
+    }
+
+    public static final int USER_ID_FIELD_NUMBER = 3;
+    private java.lang.String userId_;
+    /**
+     * <code>string user_id = 3;</code>
+     * @return The userId.
+     */
+    @java.lang.Override
+    public java.lang.String getUserId() {
+      return userId_;
+    }
+    /**
+     * <code>string user_id = 3;</code>
+     * @return The bytes for userId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUserIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(userId_);
+    }
+    /**
+     * <code>string user_id = 3;</code>
+     * @param value The userId to set.
+     */
+    private void setUserId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      userId_ = value;
+    }
+    /**
+     * <code>string user_id = 3;</code>
+     */
+    private void clearUserId() {
+
+      userId_ = getDefaultInstance().getUserId();
+    }
+    /**
+     * <code>string user_id = 3;</code>
+     * @param value The bytes for userId to set.
+     */
+    private void setUserIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      userId_ = value.toStringUtf8();
+
+    }
+
+    public static final int ANSWER_FIELD_NUMBER = 4;
+    private java.lang.String answer_;
+    /**
+     * <code>optional string answer = 4;</code>
+     * @return Whether the answer field is set.
+     */
+    @java.lang.Override
+    public boolean hasAnswer() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string answer = 4;</code>
+     * @return The answer.
+     */
+    @java.lang.Override
+    public java.lang.String getAnswer() {
+      return answer_;
+    }
+    /**
+     * <code>optional string answer = 4;</code>
+     * @return The bytes for answer.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAnswerBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(answer_);
+    }
+    /**
+     * <code>optional string answer = 4;</code>
+     * @param value The answer to set.
+     */
+    private void setAnswer(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      answer_ = value;
+    }
+    /**
+     * <code>optional string answer = 4;</code>
+     */
+    private void clearAnswer() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      answer_ = getDefaultInstance().getAnswer();
+    }
+    /**
+     * <code>optional string answer = 4;</code>
+     * @param value The bytes for answer to set.
+     */
+    private void setAnswerBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      answer_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
+    }
+
+    public static final int STATUS_FIELD_NUMBER = 5;
+    private java.lang.String status_;
+    /**
+     * <code>string status = 5;</code>
+     * @return The status.
+     */
+    @java.lang.Override
+    public java.lang.String getStatus() {
+      return status_;
+    }
+    /**
+     * <code>string status = 5;</code>
+     * @return The bytes for status.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getStatusBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(status_);
+    }
+    /**
+     * <code>string status = 5;</code>
+     * @param value The status to set.
+     */
+    private void setStatus(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      status_ = value;
+    }
+    /**
+     * <code>string status = 5;</code>
+     */
+    private void clearStatus() {
+
+      status_ = getDefaultInstance().getStatus();
+    }
+    /**
+     * <code>string status = 5;</code>
+     * @param value The bytes for status to set.
+     */
+    private void setStatusBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      status_ = value.toStringUtf8();
+
+    }
+
+    public static final int CREATED_AT_FIELD_NUMBER = 6;
+    private long createdAt_;
+    /**
+     * <code>uint64 created_at = 6;</code>
+     * @return The createdAt.
+     */
+    @java.lang.Override
+    public long getCreatedAt() {
+      return createdAt_;
+    }
+    /**
+     * <code>uint64 created_at = 6;</code>
+     * @param value The createdAt to set.
+     */
+    private void setCreatedAt(long value) {
+
+      createdAt_ = value;
+    }
+    /**
+     * <code>uint64 created_at = 6;</code>
+     */
+    private void clearCreatedAt() {
+
+      createdAt_ = 0L;
+    }
+
+    public static final int REVIEWED_AT_FIELD_NUMBER = 7;
+    private long reviewedAt_;
+    /**
+     * <code>optional uint64 reviewed_at = 7;</code>
+     * @return Whether the reviewedAt field is set.
+     */
+    @java.lang.Override
+    public boolean hasReviewedAt() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional uint64 reviewed_at = 7;</code>
+     * @return The reviewedAt.
+     */
+    @java.lang.Override
+    public long getReviewedAt() {
+      return reviewedAt_;
+    }
+    /**
+     * <code>optional uint64 reviewed_at = 7;</code>
+     * @param value The reviewedAt to set.
+     */
+    private void setReviewedAt(long value) {
+      bitField0_ |= 0x00000002;
+      reviewedAt_ = value;
+    }
+    /**
+     * <code>optional uint64 reviewed_at = 7;</code>
+     */
+    private void clearReviewedAt() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      reviewedAt_ = 0L;
+    }
+
+    public static final int REVIEWED_BY_FIELD_NUMBER = 8;
+    private java.lang.String reviewedBy_;
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @return Whether the reviewedBy field is set.
+     */
+    @java.lang.Override
+    public boolean hasReviewedBy() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @return The reviewedBy.
+     */
+    @java.lang.Override
+    public java.lang.String getReviewedBy() {
+      return reviewedBy_;
+    }
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @return The bytes for reviewedBy.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getReviewedByBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(reviewedBy_);
+    }
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @param value The reviewedBy to set.
+     */
+    private void setReviewedBy(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000004;
+      reviewedBy_ = value;
+    }
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     */
+    private void clearReviewedBy() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      reviewedBy_ = getDefaultInstance().getReviewedBy();
+    }
+    /**
+     * <code>optional string reviewed_by = 8;</code>
+     * @param value The bytes for reviewedBy to set.
+     */
+    private void setReviewedByBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      reviewedBy_ = value.toStringUtf8();
+      bitField0_ |= 0x00000004;
+    }
+
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.classes.Classes.IJoinChatRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.classes.Classes.IJoinChatRequest prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.classes.IJoinChatRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.classes.Classes.IJoinChatRequest, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.classes.IJoinChatRequest)
+        lingcat.classes.Classes.IJoinChatRequestOrBuilder {
+      // Construct using lingcat.classes.Classes.IJoinChatRequest.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string id = 1;</code>
+       * @return The id.
+       */
+      @java.lang.Override
+      public java.lang.String getId() {
+        return instance.getId();
+      }
+      /**
+       * <code>string id = 1;</code>
+       * @return The bytes for id.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        return instance.getIdBytes();
+      }
+      /**
+       * <code>string id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setId(value);
+        return this;
+      }
+      /**
+       * <code>string id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        copyOnWrite();
+        instance.clearId();
+        return this;
+      }
+      /**
+       * <code>string id = 1;</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string chat_id = 2;</code>
+       * @return The chatId.
+       */
+      @java.lang.Override
+      public java.lang.String getChatId() {
+        return instance.getChatId();
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @return The bytes for chatId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getChatIdBytes() {
+        return instance.getChatIdBytes();
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @param value The chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setChatId(value);
+        return this;
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChatId() {
+        copyOnWrite();
+        instance.clearChatId();
+        return this;
+      }
+      /**
+       * <code>string chat_id = 2;</code>
+       * @param value The bytes for chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setChatIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string user_id = 3;</code>
+       * @return The userId.
+       */
+      @java.lang.Override
+      public java.lang.String getUserId() {
+        return instance.getUserId();
+      }
+      /**
+       * <code>string user_id = 3;</code>
+       * @return The bytes for userId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getUserIdBytes() {
+        return instance.getUserIdBytes();
+      }
+      /**
+       * <code>string user_id = 3;</code>
+       * @param value The userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setUserId(value);
+        return this;
+      }
+      /**
+       * <code>string user_id = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUserId() {
+        copyOnWrite();
+        instance.clearUserId();
+        return this;
+      }
+      /**
+       * <code>string user_id = 3;</code>
+       * @param value The bytes for userId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUserIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setUserIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string answer = 4;</code>
+       * @return Whether the answer field is set.
+       */
+      @java.lang.Override
+      public boolean hasAnswer() {
+        return instance.hasAnswer();
+      }
+      /**
+       * <code>optional string answer = 4;</code>
+       * @return The answer.
+       */
+      @java.lang.Override
+      public java.lang.String getAnswer() {
+        return instance.getAnswer();
+      }
+      /**
+       * <code>optional string answer = 4;</code>
+       * @return The bytes for answer.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAnswerBytes() {
+        return instance.getAnswerBytes();
+      }
+      /**
+       * <code>optional string answer = 4;</code>
+       * @param value The answer to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAnswer(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAnswer(value);
+        return this;
+      }
+      /**
+       * <code>optional string answer = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAnswer() {
+        copyOnWrite();
+        instance.clearAnswer();
+        return this;
+      }
+      /**
+       * <code>optional string answer = 4;</code>
+       * @param value The bytes for answer to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAnswerBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAnswerBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string status = 5;</code>
+       * @return The status.
+       */
+      @java.lang.Override
+      public java.lang.String getStatus() {
+        return instance.getStatus();
+      }
+      /**
+       * <code>string status = 5;</code>
+       * @return The bytes for status.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getStatusBytes() {
+        return instance.getStatusBytes();
+      }
+      /**
+       * <code>string status = 5;</code>
+       * @param value The status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatus(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setStatus(value);
+        return this;
+      }
+      /**
+       * <code>string status = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStatus() {
+        copyOnWrite();
+        instance.clearStatus();
+        return this;
+      }
+      /**
+       * <code>string status = 5;</code>
+       * @param value The bytes for status to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStatusBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setStatusBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>uint64 created_at = 6;</code>
+       * @return The createdAt.
+       */
+      @java.lang.Override
+      public long getCreatedAt() {
+        return instance.getCreatedAt();
+      }
+      /**
+       * <code>uint64 created_at = 6;</code>
+       * @param value The createdAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedAt(long value) {
+        copyOnWrite();
+        instance.setCreatedAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 created_at = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCreatedAt() {
+        copyOnWrite();
+        instance.clearCreatedAt();
+        return this;
+      }
+
+      /**
+       * <code>optional uint64 reviewed_at = 7;</code>
+       * @return Whether the reviewedAt field is set.
+       */
+      @java.lang.Override
+      public boolean hasReviewedAt() {
+        return instance.hasReviewedAt();
+      }
+      /**
+       * <code>optional uint64 reviewed_at = 7;</code>
+       * @return The reviewedAt.
+       */
+      @java.lang.Override
+      public long getReviewedAt() {
+        return instance.getReviewedAt();
+      }
+      /**
+       * <code>optional uint64 reviewed_at = 7;</code>
+       * @param value The reviewedAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReviewedAt(long value) {
+        copyOnWrite();
+        instance.setReviewedAt(value);
+        return this;
+      }
+      /**
+       * <code>optional uint64 reviewed_at = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearReviewedAt() {
+        copyOnWrite();
+        instance.clearReviewedAt();
+        return this;
+      }
+
+      /**
+       * <code>optional string reviewed_by = 8;</code>
+       * @return Whether the reviewedBy field is set.
+       */
+      @java.lang.Override
+      public boolean hasReviewedBy() {
+        return instance.hasReviewedBy();
+      }
+      /**
+       * <code>optional string reviewed_by = 8;</code>
+       * @return The reviewedBy.
+       */
+      @java.lang.Override
+      public java.lang.String getReviewedBy() {
+        return instance.getReviewedBy();
+      }
+      /**
+       * <code>optional string reviewed_by = 8;</code>
+       * @return The bytes for reviewedBy.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getReviewedByBytes() {
+        return instance.getReviewedByBytes();
+      }
+      /**
+       * <code>optional string reviewed_by = 8;</code>
+       * @param value The reviewedBy to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReviewedBy(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setReviewedBy(value);
+        return this;
+      }
+      /**
+       * <code>optional string reviewed_by = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearReviewedBy() {
+        copyOnWrite();
+        instance.clearReviewedBy();
+        return this;
+      }
+      /**
+       * <code>optional string reviewed_by = 8;</code>
+       * @param value The bytes for reviewedBy to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReviewedByBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setReviewedByBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.classes.IJoinChatRequest)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.classes.Classes.IJoinChatRequest();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "id_",
+              "chatId_",
+              "userId_",
+              "answer_",
+              "status_",
+              "createdAt_",
+              "reviewedAt_",
+              "reviewedBy_",
+            };
+            java.lang.String info =
+                "\u0000\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001\u0208\u0002\u0208\u0003\u0208" +
+                "\u0004\u1208\u0000\u0005\u0208\u0006\u0003\u0007\u1003\u0001\b\u1208\u0002";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.classes.Classes.IJoinChatRequest> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.classes.Classes.IJoinChatRequest.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.classes.Classes.IJoinChatRequest>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.classes.IJoinChatRequest)
+    private static final lingcat.classes.Classes.IJoinChatRequest DEFAULT_INSTANCE;
+    static {
+      IJoinChatRequest defaultInstance = new IJoinChatRequest();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        IJoinChatRequest.class, defaultInstance);
+    }
+
+    public static lingcat.classes.Classes.IJoinChatRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<IJoinChatRequest> PARSER;
+
+    public static com.google.protobuf.Parser<IJoinChatRequest> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
   public interface IFileOrBuilder extends
       // @@protoc_insertion_point(interface_extends:lingcat.classes.IFile)
       com.google.protobuf.MessageLiteOrBuilder {

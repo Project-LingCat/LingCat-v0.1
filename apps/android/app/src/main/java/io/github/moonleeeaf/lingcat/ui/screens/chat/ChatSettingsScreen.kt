@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.HowToReg
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -49,6 +50,7 @@ fun ChatSettingsScreen(
     val context = LocalContext.current
 
     var editingField by remember { mutableStateOf<ChatProfileField?>(null) }
+    var showJoinRequests by remember { mutableStateOf(false) }
 
     LaunchedEffect(chatId) {
         viewModel.init(chatId)
@@ -136,11 +138,17 @@ fun ChatSettingsScreen(
                         },
                         onEditField = { editingField = it },
                         onToggleJoin = viewModel::setAllowJoin,
+                        onToggleJoinApproval = viewModel::setJoinApproval,
+                        onOpenJoinRequests = { showJoinRequests = true },
                         onToggleMeeting = viewModel::setAllowMeeting,
                     )
                 }
             }
         }
+    }
+
+    if (showJoinRequests) {
+        JoinRequestsDialog(chatId = chatId, onDismiss = { showJoinRequests = false })
     }
 
     editingField?.let { field ->
@@ -166,6 +174,8 @@ private fun ChatSettingsContent(
     onPickAvatar: () -> Unit,
     onEditField: (ChatProfileField) -> Unit,
     onToggleJoin: (Boolean) -> Unit,
+    onToggleJoinApproval: (Boolean) -> Unit,
+    onOpenJoinRequests: () -> Unit,
     onToggleMeeting: (Boolean) -> Unit,
 ) {
     Column(
@@ -245,6 +255,20 @@ private fun ChatSettingsContent(
                 checked = uiState.allowJoin,
                 enabled = !uiState.isSavingSettings,
                 onCheckedChange = onToggleJoin,
+            )
+            SettingsSwitchItem(
+                title = stringResource(R.string.chat_settings_join_approval),
+                description = stringResource(R.string.chat_settings_join_approval_desc),
+                checked = uiState.joinApproval,
+                enabled = !uiState.isSavingSettings && uiState.allowJoin,
+                onCheckedChange = onToggleJoinApproval,
+            )
+            LingCatActionItem(
+                icon = Icons.Default.HowToReg,
+                title = stringResource(R.string.chat_settings_join_requests),
+                subtitle = "",
+                enabled = true,
+                onClick = onOpenJoinRequests,
             )
             SettingsSwitchItem(
                 title = stringResource(R.string.chat_settings_allow_meeting),

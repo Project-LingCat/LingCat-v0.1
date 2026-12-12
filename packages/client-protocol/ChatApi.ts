@@ -213,6 +213,69 @@ export default class ChatApi {
             pending_approval: re.pendingApproval,
         }
     }
+    /** 列出待审批的入群申请（群主或拥有 approve 权限的管理员）。 */
+    static async listJoinRequests(client: LingCatClient, {
+        access_token,
+        chat_id,
+        limit,
+        timeout,
+    }: {
+        access_token: string
+        chat_id: string
+        limit?: number
+        timeout?: number
+    }) {
+        const response = decodeOrThrow<LingCatProto.methods.List_Join_Requests_Response>(
+            LingCatProto.methods.List_Join_Requests_Response,
+            (await client.invoke({
+                method_id: Methods.List_Join_Requests_Request,
+                data: LingCatProto.methods.List_Join_Requests_Request.encode({
+                    accessToken: access_token,
+                    chatId: chat_id,
+                    limit,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+        return (response.requests ?? []).map(request => ({
+            id: request.id ?? '',
+            chat_id: request.chatId ?? '',
+            user_id: request.userId ?? '',
+            answer: request.answer ?? undefined,
+            status: (request.status ?? 'pending') as 'pending' | 'approved' | 'rejected',
+            created_at: Number(request.createdAt ?? 0),
+            reviewed_at: request.reviewedAt == null ? undefined : Number(request.reviewedAt),
+            reviewed_by: request.reviewedBy ?? undefined,
+        }))
+    }
+
+    /** 批准或拒绝一条入群申请。 */
+    static async reviewJoinRequest(client: LingCatClient, {
+        access_token,
+        request_id,
+        approve,
+        timeout,
+    }: {
+        access_token: string
+        request_id: string
+        approve: boolean
+        timeout?: number
+    }) {
+        const response = decodeOrThrow<LingCatProto.methods.Review_Join_Request_Response>(
+            LingCatProto.methods.Review_Join_Request_Response,
+            (await client.invoke({
+                method_id: Methods.Review_Join_Request_Request,
+                data: LingCatProto.methods.Review_Join_Request_Request.encode({
+                    accessToken: access_token,
+                    requestId: request_id,
+                    approve,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+        return response.approved
+    }
+
     /**
      * 移除群成员
      * @param client

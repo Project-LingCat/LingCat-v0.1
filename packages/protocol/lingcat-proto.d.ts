@@ -1,4 +1,4 @@
-import * as $protobuf from "protobufjs";
+import * as $protobuf from "protobufjs/minimal.js";
 import Long = require("long");
 
 /** Namespace lingcat. */
@@ -818,6 +818,165 @@ export namespace lingcat {
 
             /** Shape of a IChat. */
             type $Shape = lingcat.classes.IChat.$Properties;
+        }
+
+        /**
+         * Properties of a IJoinChatRequest.
+         * @deprecated Use lingcat.classes.IJoinChatRequest.$Properties instead.
+         */
+        interface IIJoinChatRequest extends lingcat.classes.IJoinChatRequest.$Properties {
+        }
+
+        /** Represents a IJoinChatRequest. */
+        class IJoinChatRequest {
+
+            /**
+             * Constructs a new IJoinChatRequest.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.classes.IJoinChatRequest.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** IJoinChatRequest id. */
+            id: string;
+
+            /** IJoinChatRequest chatId. */
+            chatId: string;
+
+            /** IJoinChatRequest userId. */
+            userId: string;
+
+            /** IJoinChatRequest answer. */
+            answer?: (string|null);
+
+            /** IJoinChatRequest status. */
+            status: string;
+
+            /** IJoinChatRequest createdAt. */
+            createdAt: (number|Long);
+
+            /** IJoinChatRequest reviewedAt. */
+            reviewedAt?: (number|Long|null);
+
+            /** IJoinChatRequest reviewedBy. */
+            reviewedBy?: (string|null);
+
+            /**
+             * Creates a new IJoinChatRequest instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns IJoinChatRequest instance
+             */
+            static create(properties: lingcat.classes.IJoinChatRequest.$Shape): lingcat.classes.IJoinChatRequest & lingcat.classes.IJoinChatRequest.$Shape;
+            static create(properties?: lingcat.classes.IJoinChatRequest.$Properties): lingcat.classes.IJoinChatRequest;
+
+            /**
+             * Encodes the specified IJoinChatRequest message. Does not implicitly {@link lingcat.classes.IJoinChatRequest.verify|verify} messages.
+             * @param message IJoinChatRequest message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.classes.IJoinChatRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified IJoinChatRequest message, length delimited. Does not implicitly {@link lingcat.classes.IJoinChatRequest.verify|verify} messages.
+             * @param message IJoinChatRequest message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.classes.IJoinChatRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a IJoinChatRequest message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.classes.IJoinChatRequest & lingcat.classes.IJoinChatRequest.$Shape} IJoinChatRequest
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.classes.IJoinChatRequest & lingcat.classes.IJoinChatRequest.$Shape;
+
+            /**
+             * Decodes a IJoinChatRequest message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.classes.IJoinChatRequest & lingcat.classes.IJoinChatRequest.$Shape} IJoinChatRequest
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.classes.IJoinChatRequest & lingcat.classes.IJoinChatRequest.$Shape;
+
+            /**
+             * Verifies a IJoinChatRequest message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a IJoinChatRequest message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns IJoinChatRequest
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.classes.IJoinChatRequest;
+
+            /**
+             * Creates a plain object from a IJoinChatRequest message. Also converts values to other types if specified.
+             * @param message IJoinChatRequest
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.classes.IJoinChatRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this IJoinChatRequest to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for IJoinChatRequest
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace IJoinChatRequest {
+
+            /** Properties of a IJoinChatRequest. */
+            interface $Properties {
+
+                /** IJoinChatRequest id */
+                id?: (string|null);
+
+                /** IJoinChatRequest chatId */
+                chatId?: (string|null);
+
+                /** IJoinChatRequest userId */
+                userId?: (string|null);
+
+                /** IJoinChatRequest answer */
+                answer?: (string|null);
+
+                /** IJoinChatRequest status */
+                status?: (string|null);
+
+                /** IJoinChatRequest createdAt */
+                createdAt?: (number|Long|null);
+
+                /** IJoinChatRequest reviewedAt */
+                reviewedAt?: (number|Long|null);
+
+                /** IJoinChatRequest reviewedBy */
+                reviewedBy?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a IJoinChatRequest. */
+            type $Shape = lingcat.classes.IJoinChatRequest.$Properties;
         }
 
         /**
@@ -11124,6 +11283,498 @@ export namespace lingcat {
 
             /** Shape of a Join_Chat_Response. */
             type $Shape = lingcat.methods.Join_Chat_Response.$Properties;
+        }
+
+        /**
+         * Properties of a List_Join_Requests_Request.
+         * @deprecated Use lingcat.methods.List_Join_Requests_Request.$Properties instead.
+         */
+        interface IList_Join_Requests_Request extends lingcat.methods.List_Join_Requests_Request.$Properties {
+        }
+
+        /** Represents a List_Join_Requests_Request. */
+        class List_Join_Requests_Request {
+
+            /**
+             * Constructs a new List_Join_Requests_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.List_Join_Requests_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** List_Join_Requests_Request accessToken. */
+            accessToken: string;
+
+            /** List_Join_Requests_Request chatId. */
+            chatId: string;
+
+            /** List_Join_Requests_Request limit. */
+            limit?: (number|null);
+
+            /**
+             * Creates a new List_Join_Requests_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns List_Join_Requests_Request instance
+             */
+            static create(properties: lingcat.methods.List_Join_Requests_Request.$Shape): lingcat.methods.List_Join_Requests_Request & lingcat.methods.List_Join_Requests_Request.$Shape;
+            static create(properties?: lingcat.methods.List_Join_Requests_Request.$Properties): lingcat.methods.List_Join_Requests_Request;
+
+            /**
+             * Encodes the specified List_Join_Requests_Request message. Does not implicitly {@link lingcat.methods.List_Join_Requests_Request.verify|verify} messages.
+             * @param message List_Join_Requests_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.List_Join_Requests_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified List_Join_Requests_Request message, length delimited. Does not implicitly {@link lingcat.methods.List_Join_Requests_Request.verify|verify} messages.
+             * @param message List_Join_Requests_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.List_Join_Requests_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a List_Join_Requests_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Join_Requests_Request & lingcat.methods.List_Join_Requests_Request.$Shape} List_Join_Requests_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.List_Join_Requests_Request & lingcat.methods.List_Join_Requests_Request.$Shape;
+
+            /**
+             * Decodes a List_Join_Requests_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Join_Requests_Request & lingcat.methods.List_Join_Requests_Request.$Shape} List_Join_Requests_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.List_Join_Requests_Request & lingcat.methods.List_Join_Requests_Request.$Shape;
+
+            /**
+             * Verifies a List_Join_Requests_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a List_Join_Requests_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns List_Join_Requests_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.List_Join_Requests_Request;
+
+            /**
+             * Creates a plain object from a List_Join_Requests_Request message. Also converts values to other types if specified.
+             * @param message List_Join_Requests_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.List_Join_Requests_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this List_Join_Requests_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for List_Join_Requests_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace List_Join_Requests_Request {
+
+            /** Properties of a List_Join_Requests_Request. */
+            interface $Properties {
+
+                /** List_Join_Requests_Request accessToken */
+                accessToken?: (string|null);
+
+                /** List_Join_Requests_Request chatId */
+                chatId?: (string|null);
+
+                /** List_Join_Requests_Request limit */
+                limit?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a List_Join_Requests_Request. */
+            type $Shape = lingcat.methods.List_Join_Requests_Request.$Properties;
+        }
+
+        /**
+         * Properties of a List_Join_Requests_Response.
+         * @deprecated Use lingcat.methods.List_Join_Requests_Response.$Properties instead.
+         */
+        interface IList_Join_Requests_Response extends lingcat.methods.List_Join_Requests_Response.$Properties {
+        }
+
+        /** Represents a List_Join_Requests_Response. */
+        class List_Join_Requests_Response {
+
+            /**
+             * Constructs a new List_Join_Requests_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.List_Join_Requests_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** List_Join_Requests_Response requests. */
+            requests: lingcat.classes.IJoinChatRequest.$Properties[];
+
+            /**
+             * Creates a new List_Join_Requests_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns List_Join_Requests_Response instance
+             */
+            static create(properties: lingcat.methods.List_Join_Requests_Response.$Shape): lingcat.methods.List_Join_Requests_Response & lingcat.methods.List_Join_Requests_Response.$Shape;
+            static create(properties?: lingcat.methods.List_Join_Requests_Response.$Properties): lingcat.methods.List_Join_Requests_Response;
+
+            /**
+             * Encodes the specified List_Join_Requests_Response message. Does not implicitly {@link lingcat.methods.List_Join_Requests_Response.verify|verify} messages.
+             * @param message List_Join_Requests_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.List_Join_Requests_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified List_Join_Requests_Response message, length delimited. Does not implicitly {@link lingcat.methods.List_Join_Requests_Response.verify|verify} messages.
+             * @param message List_Join_Requests_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.List_Join_Requests_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a List_Join_Requests_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Join_Requests_Response & lingcat.methods.List_Join_Requests_Response.$Shape} List_Join_Requests_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.List_Join_Requests_Response & lingcat.methods.List_Join_Requests_Response.$Shape;
+
+            /**
+             * Decodes a List_Join_Requests_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Join_Requests_Response & lingcat.methods.List_Join_Requests_Response.$Shape} List_Join_Requests_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.List_Join_Requests_Response & lingcat.methods.List_Join_Requests_Response.$Shape;
+
+            /**
+             * Verifies a List_Join_Requests_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a List_Join_Requests_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns List_Join_Requests_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.List_Join_Requests_Response;
+
+            /**
+             * Creates a plain object from a List_Join_Requests_Response message. Also converts values to other types if specified.
+             * @param message List_Join_Requests_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.List_Join_Requests_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this List_Join_Requests_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for List_Join_Requests_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace List_Join_Requests_Response {
+
+            /** Properties of a List_Join_Requests_Response. */
+            interface $Properties {
+
+                /** List_Join_Requests_Response requests */
+                requests?: (lingcat.classes.IJoinChatRequest.$Properties[]|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a List_Join_Requests_Response. */
+            type $Shape = lingcat.methods.List_Join_Requests_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Review_Join_Request_Request.
+         * @deprecated Use lingcat.methods.Review_Join_Request_Request.$Properties instead.
+         */
+        interface IReview_Join_Request_Request extends lingcat.methods.Review_Join_Request_Request.$Properties {
+        }
+
+        /** Represents a Review_Join_Request_Request. */
+        class Review_Join_Request_Request {
+
+            /**
+             * Constructs a new Review_Join_Request_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Review_Join_Request_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Review_Join_Request_Request accessToken. */
+            accessToken: string;
+
+            /** Review_Join_Request_Request requestId. */
+            requestId: string;
+
+            /** Review_Join_Request_Request approve. */
+            approve: boolean;
+
+            /**
+             * Creates a new Review_Join_Request_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Review_Join_Request_Request instance
+             */
+            static create(properties: lingcat.methods.Review_Join_Request_Request.$Shape): lingcat.methods.Review_Join_Request_Request & lingcat.methods.Review_Join_Request_Request.$Shape;
+            static create(properties?: lingcat.methods.Review_Join_Request_Request.$Properties): lingcat.methods.Review_Join_Request_Request;
+
+            /**
+             * Encodes the specified Review_Join_Request_Request message. Does not implicitly {@link lingcat.methods.Review_Join_Request_Request.verify|verify} messages.
+             * @param message Review_Join_Request_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Review_Join_Request_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Review_Join_Request_Request message, length delimited. Does not implicitly {@link lingcat.methods.Review_Join_Request_Request.verify|verify} messages.
+             * @param message Review_Join_Request_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Review_Join_Request_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Review_Join_Request_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Review_Join_Request_Request & lingcat.methods.Review_Join_Request_Request.$Shape} Review_Join_Request_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Review_Join_Request_Request & lingcat.methods.Review_Join_Request_Request.$Shape;
+
+            /**
+             * Decodes a Review_Join_Request_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Review_Join_Request_Request & lingcat.methods.Review_Join_Request_Request.$Shape} Review_Join_Request_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Review_Join_Request_Request & lingcat.methods.Review_Join_Request_Request.$Shape;
+
+            /**
+             * Verifies a Review_Join_Request_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Review_Join_Request_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Review_Join_Request_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Review_Join_Request_Request;
+
+            /**
+             * Creates a plain object from a Review_Join_Request_Request message. Also converts values to other types if specified.
+             * @param message Review_Join_Request_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Review_Join_Request_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Review_Join_Request_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Review_Join_Request_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Review_Join_Request_Request {
+
+            /** Properties of a Review_Join_Request_Request. */
+            interface $Properties {
+
+                /** Review_Join_Request_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Review_Join_Request_Request requestId */
+                requestId?: (string|null);
+
+                /** Review_Join_Request_Request approve */
+                approve?: (boolean|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Review_Join_Request_Request. */
+            type $Shape = lingcat.methods.Review_Join_Request_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Review_Join_Request_Response.
+         * @deprecated Use lingcat.methods.Review_Join_Request_Response.$Properties instead.
+         */
+        interface IReview_Join_Request_Response extends lingcat.methods.Review_Join_Request_Response.$Properties {
+        }
+
+        /** Represents a Review_Join_Request_Response. */
+        class Review_Join_Request_Response {
+
+            /**
+             * Constructs a new Review_Join_Request_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Review_Join_Request_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Review_Join_Request_Response approved. */
+            approved: boolean;
+
+            /**
+             * Creates a new Review_Join_Request_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Review_Join_Request_Response instance
+             */
+            static create(properties: lingcat.methods.Review_Join_Request_Response.$Shape): lingcat.methods.Review_Join_Request_Response & lingcat.methods.Review_Join_Request_Response.$Shape;
+            static create(properties?: lingcat.methods.Review_Join_Request_Response.$Properties): lingcat.methods.Review_Join_Request_Response;
+
+            /**
+             * Encodes the specified Review_Join_Request_Response message. Does not implicitly {@link lingcat.methods.Review_Join_Request_Response.verify|verify} messages.
+             * @param message Review_Join_Request_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Review_Join_Request_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Review_Join_Request_Response message, length delimited. Does not implicitly {@link lingcat.methods.Review_Join_Request_Response.verify|verify} messages.
+             * @param message Review_Join_Request_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Review_Join_Request_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Review_Join_Request_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Review_Join_Request_Response & lingcat.methods.Review_Join_Request_Response.$Shape} Review_Join_Request_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Review_Join_Request_Response & lingcat.methods.Review_Join_Request_Response.$Shape;
+
+            /**
+             * Decodes a Review_Join_Request_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Review_Join_Request_Response & lingcat.methods.Review_Join_Request_Response.$Shape} Review_Join_Request_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Review_Join_Request_Response & lingcat.methods.Review_Join_Request_Response.$Shape;
+
+            /**
+             * Verifies a Review_Join_Request_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Review_Join_Request_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Review_Join_Request_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Review_Join_Request_Response;
+
+            /**
+             * Creates a plain object from a Review_Join_Request_Response message. Also converts values to other types if specified.
+             * @param message Review_Join_Request_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Review_Join_Request_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Review_Join_Request_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Review_Join_Request_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Review_Join_Request_Response {
+
+            /** Properties of a Review_Join_Request_Response. */
+            interface $Properties {
+
+                /** Review_Join_Request_Response approved */
+                approved?: (boolean|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Review_Join_Request_Response. */
+            type $Shape = lingcat.methods.Review_Join_Request_Response.$Properties;
         }
 
         /**
