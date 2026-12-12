@@ -34,6 +34,7 @@ fun AccountListScreen(
     val uiState by viewModel.uiState.collectAsState()
 
     var accountToDelete by remember { mutableStateOf<AccountItem?>(null) }
+    var showDevices by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.onSwitchSuccess = onSwitchSuccess
@@ -54,6 +55,9 @@ fun AccountListScreen(
                     }
                 },
                 actions = {
+                    TextButton(onClick = { showDevices = true }) {
+                        Text(stringResource(R.string.account_devices))
+                    }
                     IconButton(onClick = onAddAccount) {
                         Icon(Icons.Default.Add, contentDescription = stringResource(R.string.account_add))
                     }
@@ -114,6 +118,10 @@ fun AccountListScreen(
                 }
             }
         }
+    }
+
+    if (showDevices) {
+        DeviceSessionsDialog(onDismiss = { showDevices = false })
     }
 
     // ★ 删除确认弹窗
