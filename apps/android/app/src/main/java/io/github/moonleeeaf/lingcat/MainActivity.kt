@@ -163,9 +163,10 @@ class MainActivity : ComponentActivity() {
                     // 3. 创建设备会话并保存 refresh token
                     val sessionId = "android-" + java.util.UUID.randomUUID()
                     val created = UserApi.createSession(client, token, sessionId, sessionId, "LingCat Android", 15000L)
+                    val accessToken = created.accessToken.ifEmpty { token }
                     val acc = AccountInfo(
                         username = user.username.ifEmpty { user.id },
-                        token = token,
+                        token = accessToken,
                         userId = user.id,
                         serverWsUrl = server.wsUrl,
                         refreshToken = created.refreshToken,
@@ -173,7 +174,7 @@ class MainActivity : ComponentActivity() {
                         deviceId = created.deviceId
                     )
                     AuthStorage.saveAccount(this@MainActivity, acc)
-                    LingCatClientManager.setAuthSession(token, user.id, created.sessionId, created.refreshToken)
+                    LingCatClientManager.setAuthSession(accessToken, user.id, created.sessionId, created.refreshToken)
 
                     // 4. 授权
                     withContext(Dispatchers.IO) {

@@ -20,6 +20,12 @@ public static class Methods
     public const uint Create_Session_Response = 0xb2;
     public const uint Refresh_Token_Request = 0xb3;
     public const uint Refresh_Token_Response = 0xb4;
+    public const uint List_Sessions_Request = 0xb5;
+    public const uint List_Sessions_Response = 0xb6;
+    public const uint Revoke_Session_Request = 0xb7;
+    public const uint Revoke_Session_Response = 0xb8;
+    public const uint Logout_Request = 0xb9;
+    public const uint Logout_Response = 0xba;
     public const uint Request_File_Upload_Request = 0x9;
     public const uint Request_File_Upload_Response = 0x10;
     public const uint Authorize_Request = 0x11;

@@ -3513,6 +3513,12 @@ export namespace lingcat {
             /** Create_Session_Response expiresAt. */
             expiresAt: (number|Long);
 
+            /** Create_Session_Response accessToken. */
+            accessToken: string;
+
+            /** Create_Session_Response accessExpiresAt. */
+            accessExpiresAt: (number|Long);
+
             /**
              * Creates a new Create_Session_Response instance using the specified properties.
              * @param [properties] Properties to set
@@ -3608,6 +3614,12 @@ export namespace lingcat {
 
                 /** Create_Session_Response expiresAt */
                 expiresAt?: (number|Long|null);
+
+                /** Create_Session_Response accessToken */
+                accessToken?: (string|null);
+
+                /** Create_Session_Response accessExpiresAt */
+                accessExpiresAt?: (number|Long|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -3768,6 +3780,9 @@ export namespace lingcat {
             /** Refresh_Token_Response expiresAt. */
             expiresAt: (number|Long);
 
+            /** Refresh_Token_Response accessExpiresAt. */
+            accessExpiresAt: (number|Long);
+
             /**
              * Creates a new Refresh_Token_Response instance using the specified properties.
              * @param [properties] Properties to set
@@ -3867,12 +3882,858 @@ export namespace lingcat {
                 /** Refresh_Token_Response expiresAt */
                 expiresAt?: (number|Long|null);
 
+                /** Refresh_Token_Response accessExpiresAt */
+                accessExpiresAt?: (number|Long|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
 
             /** Shape of a Refresh_Token_Response. */
             type $Shape = lingcat.methods.Refresh_Token_Response.$Properties;
+        }
+
+        /**
+         * Properties of a SessionInfo.
+         * @deprecated Use lingcat.methods.SessionInfo.$Properties instead.
+         */
+        interface ISessionInfo extends lingcat.methods.SessionInfo.$Properties {
+        }
+
+        /** Represents a SessionInfo. */
+        class SessionInfo {
+
+            /**
+             * Constructs a new SessionInfo.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.SessionInfo.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** SessionInfo sessionId. */
+            sessionId: string;
+
+            /** SessionInfo deviceId. */
+            deviceId?: (string|null);
+
+            /** SessionInfo deviceName. */
+            deviceName?: (string|null);
+
+            /** SessionInfo createdAt. */
+            createdAt: (number|Long);
+
+            /** SessionInfo lastSeenAt. */
+            lastSeenAt: (number|Long);
+
+            /** SessionInfo current. */
+            current: boolean;
+
+            /**
+             * Creates a new SessionInfo instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns SessionInfo instance
+             */
+            static create(properties: lingcat.methods.SessionInfo.$Shape): lingcat.methods.SessionInfo & lingcat.methods.SessionInfo.$Shape;
+            static create(properties?: lingcat.methods.SessionInfo.$Properties): lingcat.methods.SessionInfo;
+
+            /**
+             * Encodes the specified SessionInfo message. Does not implicitly {@link lingcat.methods.SessionInfo.verify|verify} messages.
+             * @param message SessionInfo message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.SessionInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified SessionInfo message, length delimited. Does not implicitly {@link lingcat.methods.SessionInfo.verify|verify} messages.
+             * @param message SessionInfo message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.SessionInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a SessionInfo message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.SessionInfo & lingcat.methods.SessionInfo.$Shape} SessionInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.SessionInfo & lingcat.methods.SessionInfo.$Shape;
+
+            /**
+             * Decodes a SessionInfo message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.SessionInfo & lingcat.methods.SessionInfo.$Shape} SessionInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.SessionInfo & lingcat.methods.SessionInfo.$Shape;
+
+            /**
+             * Verifies a SessionInfo message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a SessionInfo message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns SessionInfo
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.SessionInfo;
+
+            /**
+             * Creates a plain object from a SessionInfo message. Also converts values to other types if specified.
+             * @param message SessionInfo
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.SessionInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this SessionInfo to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for SessionInfo
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace SessionInfo {
+
+            /** Properties of a SessionInfo. */
+            interface $Properties {
+
+                /** SessionInfo sessionId */
+                sessionId?: (string|null);
+
+                /** SessionInfo deviceId */
+                deviceId?: (string|null);
+
+                /** SessionInfo deviceName */
+                deviceName?: (string|null);
+
+                /** SessionInfo createdAt */
+                createdAt?: (number|Long|null);
+
+                /** SessionInfo lastSeenAt */
+                lastSeenAt?: (number|Long|null);
+
+                /** SessionInfo current */
+                current?: (boolean|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a SessionInfo. */
+            type $Shape = lingcat.methods.SessionInfo.$Properties;
+        }
+
+        /**
+         * Properties of a List_Sessions_Request.
+         * @deprecated Use lingcat.methods.List_Sessions_Request.$Properties instead.
+         */
+        interface IList_Sessions_Request extends lingcat.methods.List_Sessions_Request.$Properties {
+        }
+
+        /** Represents a List_Sessions_Request. */
+        class List_Sessions_Request {
+
+            /**
+             * Constructs a new List_Sessions_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.List_Sessions_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** List_Sessions_Request accessToken. */
+            accessToken: string;
+
+            /**
+             * Creates a new List_Sessions_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns List_Sessions_Request instance
+             */
+            static create(properties: lingcat.methods.List_Sessions_Request.$Shape): lingcat.methods.List_Sessions_Request & lingcat.methods.List_Sessions_Request.$Shape;
+            static create(properties?: lingcat.methods.List_Sessions_Request.$Properties): lingcat.methods.List_Sessions_Request;
+
+            /**
+             * Encodes the specified List_Sessions_Request message. Does not implicitly {@link lingcat.methods.List_Sessions_Request.verify|verify} messages.
+             * @param message List_Sessions_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.List_Sessions_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified List_Sessions_Request message, length delimited. Does not implicitly {@link lingcat.methods.List_Sessions_Request.verify|verify} messages.
+             * @param message List_Sessions_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.List_Sessions_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a List_Sessions_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Sessions_Request & lingcat.methods.List_Sessions_Request.$Shape} List_Sessions_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.List_Sessions_Request & lingcat.methods.List_Sessions_Request.$Shape;
+
+            /**
+             * Decodes a List_Sessions_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Sessions_Request & lingcat.methods.List_Sessions_Request.$Shape} List_Sessions_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.List_Sessions_Request & lingcat.methods.List_Sessions_Request.$Shape;
+
+            /**
+             * Verifies a List_Sessions_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a List_Sessions_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns List_Sessions_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.List_Sessions_Request;
+
+            /**
+             * Creates a plain object from a List_Sessions_Request message. Also converts values to other types if specified.
+             * @param message List_Sessions_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.List_Sessions_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this List_Sessions_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for List_Sessions_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace List_Sessions_Request {
+
+            /** Properties of a List_Sessions_Request. */
+            interface $Properties {
+
+                /** List_Sessions_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a List_Sessions_Request. */
+            type $Shape = lingcat.methods.List_Sessions_Request.$Properties;
+        }
+
+        /**
+         * Properties of a List_Sessions_Response.
+         * @deprecated Use lingcat.methods.List_Sessions_Response.$Properties instead.
+         */
+        interface IList_Sessions_Response extends lingcat.methods.List_Sessions_Response.$Properties {
+        }
+
+        /** Represents a List_Sessions_Response. */
+        class List_Sessions_Response {
+
+            /**
+             * Constructs a new List_Sessions_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.List_Sessions_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** List_Sessions_Response sessions. */
+            sessions: lingcat.methods.SessionInfo.$Properties[];
+
+            /**
+             * Creates a new List_Sessions_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns List_Sessions_Response instance
+             */
+            static create(properties: lingcat.methods.List_Sessions_Response.$Shape): lingcat.methods.List_Sessions_Response & lingcat.methods.List_Sessions_Response.$Shape;
+            static create(properties?: lingcat.methods.List_Sessions_Response.$Properties): lingcat.methods.List_Sessions_Response;
+
+            /**
+             * Encodes the specified List_Sessions_Response message. Does not implicitly {@link lingcat.methods.List_Sessions_Response.verify|verify} messages.
+             * @param message List_Sessions_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.List_Sessions_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified List_Sessions_Response message, length delimited. Does not implicitly {@link lingcat.methods.List_Sessions_Response.verify|verify} messages.
+             * @param message List_Sessions_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.List_Sessions_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a List_Sessions_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.List_Sessions_Response & lingcat.methods.List_Sessions_Response.$Shape} List_Sessions_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.List_Sessions_Response & lingcat.methods.List_Sessions_Response.$Shape;
+
+            /**
+             * Decodes a List_Sessions_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.List_Sessions_Response & lingcat.methods.List_Sessions_Response.$Shape} List_Sessions_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.List_Sessions_Response & lingcat.methods.List_Sessions_Response.$Shape;
+
+            /**
+             * Verifies a List_Sessions_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a List_Sessions_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns List_Sessions_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.List_Sessions_Response;
+
+            /**
+             * Creates a plain object from a List_Sessions_Response message. Also converts values to other types if specified.
+             * @param message List_Sessions_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.List_Sessions_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this List_Sessions_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for List_Sessions_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace List_Sessions_Response {
+
+            /** Properties of a List_Sessions_Response. */
+            interface $Properties {
+
+                /** List_Sessions_Response sessions */
+                sessions?: (lingcat.methods.SessionInfo.$Properties[]|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a List_Sessions_Response. */
+            type $Shape = lingcat.methods.List_Sessions_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Revoke_Session_Request.
+         * @deprecated Use lingcat.methods.Revoke_Session_Request.$Properties instead.
+         */
+        interface IRevoke_Session_Request extends lingcat.methods.Revoke_Session_Request.$Properties {
+        }
+
+        /** Represents a Revoke_Session_Request. */
+        class Revoke_Session_Request {
+
+            /**
+             * Constructs a new Revoke_Session_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Revoke_Session_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Revoke_Session_Request accessToken. */
+            accessToken: string;
+
+            /** Revoke_Session_Request sessionId. */
+            sessionId: string;
+
+            /**
+             * Creates a new Revoke_Session_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Revoke_Session_Request instance
+             */
+            static create(properties: lingcat.methods.Revoke_Session_Request.$Shape): lingcat.methods.Revoke_Session_Request & lingcat.methods.Revoke_Session_Request.$Shape;
+            static create(properties?: lingcat.methods.Revoke_Session_Request.$Properties): lingcat.methods.Revoke_Session_Request;
+
+            /**
+             * Encodes the specified Revoke_Session_Request message. Does not implicitly {@link lingcat.methods.Revoke_Session_Request.verify|verify} messages.
+             * @param message Revoke_Session_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Revoke_Session_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Revoke_Session_Request message, length delimited. Does not implicitly {@link lingcat.methods.Revoke_Session_Request.verify|verify} messages.
+             * @param message Revoke_Session_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Revoke_Session_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Revoke_Session_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Revoke_Session_Request & lingcat.methods.Revoke_Session_Request.$Shape} Revoke_Session_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Revoke_Session_Request & lingcat.methods.Revoke_Session_Request.$Shape;
+
+            /**
+             * Decodes a Revoke_Session_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Revoke_Session_Request & lingcat.methods.Revoke_Session_Request.$Shape} Revoke_Session_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Revoke_Session_Request & lingcat.methods.Revoke_Session_Request.$Shape;
+
+            /**
+             * Verifies a Revoke_Session_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Revoke_Session_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Revoke_Session_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Revoke_Session_Request;
+
+            /**
+             * Creates a plain object from a Revoke_Session_Request message. Also converts values to other types if specified.
+             * @param message Revoke_Session_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Revoke_Session_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Revoke_Session_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Revoke_Session_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Revoke_Session_Request {
+
+            /** Properties of a Revoke_Session_Request. */
+            interface $Properties {
+
+                /** Revoke_Session_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Revoke_Session_Request sessionId */
+                sessionId?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Revoke_Session_Request. */
+            type $Shape = lingcat.methods.Revoke_Session_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Revoke_Session_Response.
+         * @deprecated Use lingcat.methods.Revoke_Session_Response.$Properties instead.
+         */
+        interface IRevoke_Session_Response extends lingcat.methods.Revoke_Session_Response.$Properties {
+        }
+
+        /** Represents a Revoke_Session_Response. */
+        class Revoke_Session_Response {
+
+            /**
+             * Constructs a new Revoke_Session_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Revoke_Session_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /**
+             * Creates a new Revoke_Session_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Revoke_Session_Response instance
+             */
+            static create(properties: lingcat.methods.Revoke_Session_Response.$Shape): lingcat.methods.Revoke_Session_Response & lingcat.methods.Revoke_Session_Response.$Shape;
+            static create(properties?: lingcat.methods.Revoke_Session_Response.$Properties): lingcat.methods.Revoke_Session_Response;
+
+            /**
+             * Encodes the specified Revoke_Session_Response message. Does not implicitly {@link lingcat.methods.Revoke_Session_Response.verify|verify} messages.
+             * @param message Revoke_Session_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Revoke_Session_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Revoke_Session_Response message, length delimited. Does not implicitly {@link lingcat.methods.Revoke_Session_Response.verify|verify} messages.
+             * @param message Revoke_Session_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Revoke_Session_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Revoke_Session_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Revoke_Session_Response & lingcat.methods.Revoke_Session_Response.$Shape} Revoke_Session_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Revoke_Session_Response & lingcat.methods.Revoke_Session_Response.$Shape;
+
+            /**
+             * Decodes a Revoke_Session_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Revoke_Session_Response & lingcat.methods.Revoke_Session_Response.$Shape} Revoke_Session_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Revoke_Session_Response & lingcat.methods.Revoke_Session_Response.$Shape;
+
+            /**
+             * Verifies a Revoke_Session_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Revoke_Session_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Revoke_Session_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Revoke_Session_Response;
+
+            /**
+             * Creates a plain object from a Revoke_Session_Response message. Also converts values to other types if specified.
+             * @param message Revoke_Session_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Revoke_Session_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Revoke_Session_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Revoke_Session_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Revoke_Session_Response {
+
+            /** Properties of a Revoke_Session_Response. */
+            interface $Properties {
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Revoke_Session_Response. */
+            type $Shape = lingcat.methods.Revoke_Session_Response.$Properties;
+        }
+
+        /**
+         * Properties of a Logout_Request.
+         * @deprecated Use lingcat.methods.Logout_Request.$Properties instead.
+         */
+        interface ILogout_Request extends lingcat.methods.Logout_Request.$Properties {
+        }
+
+        /** Represents a Logout_Request. */
+        class Logout_Request {
+
+            /**
+             * Constructs a new Logout_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Logout_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Logout_Request accessToken. */
+            accessToken: string;
+
+            /**
+             * Creates a new Logout_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Logout_Request instance
+             */
+            static create(properties: lingcat.methods.Logout_Request.$Shape): lingcat.methods.Logout_Request & lingcat.methods.Logout_Request.$Shape;
+            static create(properties?: lingcat.methods.Logout_Request.$Properties): lingcat.methods.Logout_Request;
+
+            /**
+             * Encodes the specified Logout_Request message. Does not implicitly {@link lingcat.methods.Logout_Request.verify|verify} messages.
+             * @param message Logout_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Logout_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Logout_Request message, length delimited. Does not implicitly {@link lingcat.methods.Logout_Request.verify|verify} messages.
+             * @param message Logout_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Logout_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Logout_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Logout_Request & lingcat.methods.Logout_Request.$Shape} Logout_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Logout_Request & lingcat.methods.Logout_Request.$Shape;
+
+            /**
+             * Decodes a Logout_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Logout_Request & lingcat.methods.Logout_Request.$Shape} Logout_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Logout_Request & lingcat.methods.Logout_Request.$Shape;
+
+            /**
+             * Verifies a Logout_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Logout_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Logout_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Logout_Request;
+
+            /**
+             * Creates a plain object from a Logout_Request message. Also converts values to other types if specified.
+             * @param message Logout_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Logout_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Logout_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Logout_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Logout_Request {
+
+            /** Properties of a Logout_Request. */
+            interface $Properties {
+
+                /** Logout_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Logout_Request. */
+            type $Shape = lingcat.methods.Logout_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Logout_Response.
+         * @deprecated Use lingcat.methods.Logout_Response.$Properties instead.
+         */
+        interface ILogout_Response extends lingcat.methods.Logout_Response.$Properties {
+        }
+
+        /** Represents a Logout_Response. */
+        class Logout_Response {
+
+            /**
+             * Constructs a new Logout_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Logout_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /**
+             * Creates a new Logout_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Logout_Response instance
+             */
+            static create(properties: lingcat.methods.Logout_Response.$Shape): lingcat.methods.Logout_Response & lingcat.methods.Logout_Response.$Shape;
+            static create(properties?: lingcat.methods.Logout_Response.$Properties): lingcat.methods.Logout_Response;
+
+            /**
+             * Encodes the specified Logout_Response message. Does not implicitly {@link lingcat.methods.Logout_Response.verify|verify} messages.
+             * @param message Logout_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Logout_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Logout_Response message, length delimited. Does not implicitly {@link lingcat.methods.Logout_Response.verify|verify} messages.
+             * @param message Logout_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Logout_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Logout_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Logout_Response & lingcat.methods.Logout_Response.$Shape} Logout_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Logout_Response & lingcat.methods.Logout_Response.$Shape;
+
+            /**
+             * Decodes a Logout_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Logout_Response & lingcat.methods.Logout_Response.$Shape} Logout_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Logout_Response & lingcat.methods.Logout_Response.$Shape;
+
+            /**
+             * Verifies a Logout_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Logout_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Logout_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Logout_Response;
+
+            /**
+             * Creates a plain object from a Logout_Response message. Also converts values to other types if specified.
+             * @param message Logout_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Logout_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Logout_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Logout_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Logout_Response {
+
+            /** Properties of a Logout_Response. */
+            interface $Properties {
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Logout_Response. */
+            type $Shape = lingcat.methods.Logout_Response.$Properties;
         }
 
         /**

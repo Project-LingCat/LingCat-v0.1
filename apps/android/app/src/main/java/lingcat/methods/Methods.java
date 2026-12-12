@@ -4665,6 +4665,24 @@ public final class Methods {
      * @return The expiresAt.
      */
     long getExpiresAt();
+
+    /**
+     * <code>string access_token = 5;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 5;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     * @return The accessExpiresAt.
+     */
+    long getAccessExpiresAt();
   }
   /**
    * Protobuf type {@code lingcat.methods.Create_Session_Response}
@@ -4678,6 +4696,7 @@ public final class Methods {
       sessionId_ = "";
       deviceId_ = "";
       refreshToken_ = "";
+      accessToken_ = "";
     }
     private int bitField0_;
     public static final int SESSION_ID_FIELD_NUMBER = 1;
@@ -4853,6 +4872,79 @@ public final class Methods {
     private void clearExpiresAt() {
 
       expiresAt_ = 0L;
+    }
+
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 5;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 5;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 5;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 5;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 5;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 5;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int ACCESS_EXPIRES_AT_FIELD_NUMBER = 6;
+    private long accessExpiresAt_;
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     * @return The accessExpiresAt.
+     */
+    @java.lang.Override
+    public long getAccessExpiresAt() {
+      return accessExpiresAt_;
+    }
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     * @param value The accessExpiresAt to set.
+     */
+    private void setAccessExpiresAt(long value) {
+
+      accessExpiresAt_ = value;
+    }
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     */
+    private void clearAccessExpiresAt() {
+
+      accessExpiresAt_ = 0L;
     }
 
     public static lingcat.methods.Methods.Create_Session_Response parseFrom(
@@ -5133,6 +5225,83 @@ public final class Methods {
         return this;
       }
 
+      /**
+       * <code>string access_token = 5;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 5;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 5;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 5;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>uint64 access_expires_at = 6;</code>
+       * @return The accessExpiresAt.
+       */
+      @java.lang.Override
+      public long getAccessExpiresAt() {
+        return instance.getAccessExpiresAt();
+      }
+      /**
+       * <code>uint64 access_expires_at = 6;</code>
+       * @param value The accessExpiresAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessExpiresAt(long value) {
+        copyOnWrite();
+        instance.setAccessExpiresAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 access_expires_at = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessExpiresAt() {
+        copyOnWrite();
+        instance.clearAccessExpiresAt();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.methods.Create_Session_Response)
     }
     @java.lang.Override
@@ -5154,10 +5323,12 @@ public final class Methods {
               "deviceId_",
               "refreshToken_",
               "expiresAt_",
+              "accessToken_",
+              "accessExpiresAt_",
             };
             java.lang.String info =
-                "\u0000\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001\u0208\u0002\u1208" +
-                "\u0000\u0003\u0208\u0004\u0003";
+                "\u0000\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001\u0208\u0002\u1208" +
+                "\u0000\u0003\u0208\u0004\u0003\u0005\u0208\u0006\u0003";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through
@@ -5566,6 +5737,12 @@ public final class Methods {
      * @return The expiresAt.
      */
     long getExpiresAt();
+
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     * @return The accessExpiresAt.
+     */
+    long getAccessExpiresAt();
   }
   /**
    * Protobuf type {@code lingcat.methods.Refresh_Token_Response}
@@ -5802,6 +5979,32 @@ public final class Methods {
     private void clearExpiresAt() {
 
       expiresAt_ = 0L;
+    }
+
+    public static final int ACCESS_EXPIRES_AT_FIELD_NUMBER = 6;
+    private long accessExpiresAt_;
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     * @return The accessExpiresAt.
+     */
+    @java.lang.Override
+    public long getAccessExpiresAt() {
+      return accessExpiresAt_;
+    }
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     * @param value The accessExpiresAt to set.
+     */
+    private void setAccessExpiresAt(long value) {
+
+      accessExpiresAt_ = value;
+    }
+    /**
+     * <code>uint64 access_expires_at = 6;</code>
+     */
+    private void clearAccessExpiresAt() {
+
+      accessExpiresAt_ = 0L;
     }
 
     public static lingcat.methods.Methods.Refresh_Token_Response parseFrom(
@@ -6131,6 +6334,34 @@ public final class Methods {
         return this;
       }
 
+      /**
+       * <code>uint64 access_expires_at = 6;</code>
+       * @return The accessExpiresAt.
+       */
+      @java.lang.Override
+      public long getAccessExpiresAt() {
+        return instance.getAccessExpiresAt();
+      }
+      /**
+       * <code>uint64 access_expires_at = 6;</code>
+       * @param value The accessExpiresAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessExpiresAt(long value) {
+        copyOnWrite();
+        instance.setAccessExpiresAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 access_expires_at = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessExpiresAt() {
+        copyOnWrite();
+        instance.clearAccessExpiresAt();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:lingcat.methods.Refresh_Token_Response)
     }
     @java.lang.Override
@@ -6153,10 +6384,11 @@ public final class Methods {
               "sessionId_",
               "deviceId_",
               "expiresAt_",
+              "accessExpiresAt_",
             };
             java.lang.String info =
-                "\u0000\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
-                "\u0003\u0208\u0004\u1208\u0000\u0005\u0003";
+                "\u0000\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "\u0003\u0208\u0004\u1208\u0000\u0005\u0003\u0006\u0003";
             return newMessageInfo(DEFAULT_INSTANCE, info, objects);
         }
         // fall through
@@ -6207,6 +6439,2488 @@ public final class Methods {
     private static volatile com.google.protobuf.Parser<Refresh_Token_Response> PARSER;
 
     public static com.google.protobuf.Parser<Refresh_Token_Response> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface SessionInfoOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.SessionInfo)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The sessionId.
+     */
+    java.lang.String getSessionId();
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The bytes for sessionId.
+     */
+    com.google.protobuf.ByteString
+        getSessionIdBytes();
+
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return Whether the deviceId field is set.
+     */
+    boolean hasDeviceId();
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The deviceId.
+     */
+    java.lang.String getDeviceId();
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The bytes for deviceId.
+     */
+    com.google.protobuf.ByteString
+        getDeviceIdBytes();
+
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @return Whether the deviceName field is set.
+     */
+    boolean hasDeviceName();
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @return The deviceName.
+     */
+    java.lang.String getDeviceName();
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @return The bytes for deviceName.
+     */
+    com.google.protobuf.ByteString
+        getDeviceNameBytes();
+
+    /**
+     * <code>uint64 created_at = 4;</code>
+     * @return The createdAt.
+     */
+    long getCreatedAt();
+
+    /**
+     * <code>uint64 last_seen_at = 5;</code>
+     * @return The lastSeenAt.
+     */
+    long getLastSeenAt();
+
+    /**
+     * <code>bool current = 6;</code>
+     * @return The current.
+     */
+    boolean getCurrent();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.SessionInfo}
+   */
+  public  static final class SessionInfo extends
+      com.google.protobuf.GeneratedMessageLite<
+          SessionInfo, SessionInfo.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.SessionInfo)
+      SessionInfoOrBuilder {
+    private SessionInfo() {
+      sessionId_ = "";
+      deviceId_ = "";
+      deviceName_ = "";
+    }
+    private int bitField0_;
+    public static final int SESSION_ID_FIELD_NUMBER = 1;
+    private java.lang.String sessionId_;
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The sessionId.
+     */
+    @java.lang.Override
+    public java.lang.String getSessionId() {
+      return sessionId_;
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     * @return The bytes for sessionId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSessionIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(sessionId_);
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     * @param value The sessionId to set.
+     */
+    private void setSessionId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      sessionId_ = value;
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     */
+    private void clearSessionId() {
+
+      sessionId_ = getDefaultInstance().getSessionId();
+    }
+    /**
+     * <code>string session_id = 1;</code>
+     * @param value The bytes for sessionId to set.
+     */
+    private void setSessionIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      sessionId_ = value.toStringUtf8();
+
+    }
+
+    public static final int DEVICE_ID_FIELD_NUMBER = 2;
+    private java.lang.String deviceId_;
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return Whether the deviceId field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeviceId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The deviceId.
+     */
+    @java.lang.Override
+    public java.lang.String getDeviceId() {
+      return deviceId_;
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @return The bytes for deviceId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDeviceIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(deviceId_);
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @param value The deviceId to set.
+     */
+    private void setDeviceId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      deviceId_ = value;
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     */
+    private void clearDeviceId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      deviceId_ = getDefaultInstance().getDeviceId();
+    }
+    /**
+     * <code>optional string device_id = 2;</code>
+     * @param value The bytes for deviceId to set.
+     */
+    private void setDeviceIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      deviceId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
+    }
+
+    public static final int DEVICE_NAME_FIELD_NUMBER = 3;
+    private java.lang.String deviceName_;
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @return Whether the deviceName field is set.
+     */
+    @java.lang.Override
+    public boolean hasDeviceName() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @return The deviceName.
+     */
+    @java.lang.Override
+    public java.lang.String getDeviceName() {
+      return deviceName_;
+    }
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @return The bytes for deviceName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDeviceNameBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(deviceName_);
+    }
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @param value The deviceName to set.
+     */
+    private void setDeviceName(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000002;
+      deviceName_ = value;
+    }
+    /**
+     * <code>optional string device_name = 3;</code>
+     */
+    private void clearDeviceName() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      deviceName_ = getDefaultInstance().getDeviceName();
+    }
+    /**
+     * <code>optional string device_name = 3;</code>
+     * @param value The bytes for deviceName to set.
+     */
+    private void setDeviceNameBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      deviceName_ = value.toStringUtf8();
+      bitField0_ |= 0x00000002;
+    }
+
+    public static final int CREATED_AT_FIELD_NUMBER = 4;
+    private long createdAt_;
+    /**
+     * <code>uint64 created_at = 4;</code>
+     * @return The createdAt.
+     */
+    @java.lang.Override
+    public long getCreatedAt() {
+      return createdAt_;
+    }
+    /**
+     * <code>uint64 created_at = 4;</code>
+     * @param value The createdAt to set.
+     */
+    private void setCreatedAt(long value) {
+
+      createdAt_ = value;
+    }
+    /**
+     * <code>uint64 created_at = 4;</code>
+     */
+    private void clearCreatedAt() {
+
+      createdAt_ = 0L;
+    }
+
+    public static final int LAST_SEEN_AT_FIELD_NUMBER = 5;
+    private long lastSeenAt_;
+    /**
+     * <code>uint64 last_seen_at = 5;</code>
+     * @return The lastSeenAt.
+     */
+    @java.lang.Override
+    public long getLastSeenAt() {
+      return lastSeenAt_;
+    }
+    /**
+     * <code>uint64 last_seen_at = 5;</code>
+     * @param value The lastSeenAt to set.
+     */
+    private void setLastSeenAt(long value) {
+
+      lastSeenAt_ = value;
+    }
+    /**
+     * <code>uint64 last_seen_at = 5;</code>
+     */
+    private void clearLastSeenAt() {
+
+      lastSeenAt_ = 0L;
+    }
+
+    public static final int CURRENT_FIELD_NUMBER = 6;
+    private boolean current_;
+    /**
+     * <code>bool current = 6;</code>
+     * @return The current.
+     */
+    @java.lang.Override
+    public boolean getCurrent() {
+      return current_;
+    }
+    /**
+     * <code>bool current = 6;</code>
+     * @param value The current to set.
+     */
+    private void setCurrent(boolean value) {
+
+      current_ = value;
+    }
+    /**
+     * <code>bool current = 6;</code>
+     */
+    private void clearCurrent() {
+
+      current_ = false;
+    }
+
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.SessionInfo parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.SessionInfo prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.SessionInfo}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.SessionInfo, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.SessionInfo)
+        lingcat.methods.Methods.SessionInfoOrBuilder {
+      // Construct using lingcat.methods.Methods.SessionInfo.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string session_id = 1;</code>
+       * @return The sessionId.
+       */
+      @java.lang.Override
+      public java.lang.String getSessionId() {
+        return instance.getSessionId();
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @return The bytes for sessionId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getSessionIdBytes() {
+        return instance.getSessionIdBytes();
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @param value The sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setSessionId(value);
+        return this;
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSessionId() {
+        copyOnWrite();
+        instance.clearSessionId();
+        return this;
+      }
+      /**
+       * <code>string session_id = 1;</code>
+       * @param value The bytes for sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setSessionIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return Whether the deviceId field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeviceId() {
+        return instance.hasDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return The deviceId.
+       */
+      @java.lang.Override
+      public java.lang.String getDeviceId() {
+        return instance.getDeviceId();
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return The bytes for deviceId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getDeviceIdBytes() {
+        return instance.getDeviceIdBytes();
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @param value The deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setDeviceId(value);
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeviceId() {
+        copyOnWrite();
+        instance.clearDeviceId();
+        return this;
+      }
+      /**
+       * <code>optional string device_id = 2;</code>
+       * @param value The bytes for deviceId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setDeviceIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string device_name = 3;</code>
+       * @return Whether the deviceName field is set.
+       */
+      @java.lang.Override
+      public boolean hasDeviceName() {
+        return instance.hasDeviceName();
+      }
+      /**
+       * <code>optional string device_name = 3;</code>
+       * @return The deviceName.
+       */
+      @java.lang.Override
+      public java.lang.String getDeviceName() {
+        return instance.getDeviceName();
+      }
+      /**
+       * <code>optional string device_name = 3;</code>
+       * @return The bytes for deviceName.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getDeviceNameBytes() {
+        return instance.getDeviceNameBytes();
+      }
+      /**
+       * <code>optional string device_name = 3;</code>
+       * @param value The deviceName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceName(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setDeviceName(value);
+        return this;
+      }
+      /**
+       * <code>optional string device_name = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDeviceName() {
+        copyOnWrite();
+        instance.clearDeviceName();
+        return this;
+      }
+      /**
+       * <code>optional string device_name = 3;</code>
+       * @param value The bytes for deviceName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeviceNameBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setDeviceNameBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>uint64 created_at = 4;</code>
+       * @return The createdAt.
+       */
+      @java.lang.Override
+      public long getCreatedAt() {
+        return instance.getCreatedAt();
+      }
+      /**
+       * <code>uint64 created_at = 4;</code>
+       * @param value The createdAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCreatedAt(long value) {
+        copyOnWrite();
+        instance.setCreatedAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 created_at = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCreatedAt() {
+        copyOnWrite();
+        instance.clearCreatedAt();
+        return this;
+      }
+
+      /**
+       * <code>uint64 last_seen_at = 5;</code>
+       * @return The lastSeenAt.
+       */
+      @java.lang.Override
+      public long getLastSeenAt() {
+        return instance.getLastSeenAt();
+      }
+      /**
+       * <code>uint64 last_seen_at = 5;</code>
+       * @param value The lastSeenAt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLastSeenAt(long value) {
+        copyOnWrite();
+        instance.setLastSeenAt(value);
+        return this;
+      }
+      /**
+       * <code>uint64 last_seen_at = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLastSeenAt() {
+        copyOnWrite();
+        instance.clearLastSeenAt();
+        return this;
+      }
+
+      /**
+       * <code>bool current = 6;</code>
+       * @return The current.
+       */
+      @java.lang.Override
+      public boolean getCurrent() {
+        return instance.getCurrent();
+      }
+      /**
+       * <code>bool current = 6;</code>
+       * @param value The current to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCurrent(boolean value) {
+        copyOnWrite();
+        instance.setCurrent(value);
+        return this;
+      }
+      /**
+       * <code>bool current = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCurrent() {
+        copyOnWrite();
+        instance.clearCurrent();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.SessionInfo)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.SessionInfo();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "sessionId_",
+              "deviceId_",
+              "deviceName_",
+              "createdAt_",
+              "lastSeenAt_",
+              "current_",
+            };
+            java.lang.String info =
+                "\u0000\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001\u0208\u0002\u1208" +
+                "\u0000\u0003\u1208\u0001\u0004\u0003\u0005\u0003\u0006\u0007";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.SessionInfo> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.SessionInfo.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.SessionInfo>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.SessionInfo)
+    private static final lingcat.methods.Methods.SessionInfo DEFAULT_INSTANCE;
+    static {
+      SessionInfo defaultInstance = new SessionInfo();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        SessionInfo.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.SessionInfo getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<SessionInfo> PARSER;
+
+    public static com.google.protobuf.Parser<SessionInfo> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface List_Sessions_RequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.List_Sessions_Request)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.List_Sessions_Request}
+   */
+  public  static final class List_Sessions_Request extends
+      com.google.protobuf.GeneratedMessageLite<
+          List_Sessions_Request, List_Sessions_Request.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.List_Sessions_Request)
+      List_Sessions_RequestOrBuilder {
+    private List_Sessions_Request() {
+      accessToken_ = "";
+    }
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Request parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.List_Sessions_Request prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.List_Sessions_Request}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.List_Sessions_Request, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.List_Sessions_Request)
+        lingcat.methods.Methods.List_Sessions_RequestOrBuilder {
+      // Construct using lingcat.methods.Methods.List_Sessions_Request.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.List_Sessions_Request)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.List_Sessions_Request();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "accessToken_",
+            };
+            java.lang.String info =
+                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0000\u0000\u0001\u0208";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.List_Sessions_Request> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.List_Sessions_Request.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.List_Sessions_Request>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.List_Sessions_Request)
+    private static final lingcat.methods.Methods.List_Sessions_Request DEFAULT_INSTANCE;
+    static {
+      List_Sessions_Request defaultInstance = new List_Sessions_Request();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        List_Sessions_Request.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.List_Sessions_Request getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<List_Sessions_Request> PARSER;
+
+    public static com.google.protobuf.Parser<List_Sessions_Request> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface List_Sessions_ResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.List_Sessions_Response)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    java.util.List<lingcat.methods.Methods.SessionInfo>
+        getSessionsList();
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    lingcat.methods.Methods.SessionInfo getSessions(int index);
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    int getSessionsCount();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.List_Sessions_Response}
+   */
+  public  static final class List_Sessions_Response extends
+      com.google.protobuf.GeneratedMessageLite<
+          List_Sessions_Response, List_Sessions_Response.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.List_Sessions_Response)
+      List_Sessions_ResponseOrBuilder {
+    private List_Sessions_Response() {
+      sessions_ = emptyProtobufList();
+    }
+    public static final int SESSIONS_FIELD_NUMBER = 1;
+    private com.google.protobuf.Internal.ProtobufList<lingcat.methods.Methods.SessionInfo> sessions_;
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<lingcat.methods.Methods.SessionInfo> getSessionsList() {
+      return sessions_;
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    public java.util.List<? extends lingcat.methods.Methods.SessionInfoOrBuilder>
+        getSessionsOrBuilderList() {
+      return sessions_;
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    @java.lang.Override
+    public int getSessionsCount() {
+      return sessions_.size();
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    @java.lang.Override
+    public lingcat.methods.Methods.SessionInfo getSessions(int index) {
+      return sessions_.get(index);
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    public lingcat.methods.Methods.SessionInfoOrBuilder getSessionsOrBuilder(
+        int index) {
+      return sessions_.get(index);
+    }
+    private void ensureSessionsIsMutable() {
+      com.google.protobuf.Internal.ProtobufList<lingcat.methods.Methods.SessionInfo> tmp = sessions_;
+      if (!tmp.isModifiable()) {
+        sessions_ =
+            com.google.protobuf.GeneratedMessageLite.mutableCopy(tmp);
+       }
+    }
+
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    private void setSessions(
+        int index, lingcat.methods.Methods.SessionInfo value) {
+      value.getClass();
+  ensureSessionsIsMutable();
+      sessions_.set(index, value);
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    private void addSessions(lingcat.methods.Methods.SessionInfo value) {
+      value.getClass();
+  ensureSessionsIsMutable();
+      sessions_.add(value);
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    private void addSessions(
+        int index, lingcat.methods.Methods.SessionInfo value) {
+      value.getClass();
+  ensureSessionsIsMutable();
+      sessions_.add(index, value);
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    private void addAllSessions(
+        java.lang.Iterable<? extends lingcat.methods.Methods.SessionInfo> values) {
+      ensureSessionsIsMutable();
+      com.google.protobuf.AbstractMessageLite.addAll(
+          values, sessions_);
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    private void clearSessions() {
+      sessions_ = emptyProtobufList();
+    }
+    /**
+     * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+     */
+    private void removeSessions(int index) {
+      ensureSessionsIsMutable();
+      sessions_.remove(index);
+    }
+
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.List_Sessions_Response parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.List_Sessions_Response prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.List_Sessions_Response}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.List_Sessions_Response, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.List_Sessions_Response)
+        lingcat.methods.Methods.List_Sessions_ResponseOrBuilder {
+      // Construct using lingcat.methods.Methods.List_Sessions_Response.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      @java.lang.Override
+      public java.util.List<lingcat.methods.Methods.SessionInfo> getSessionsList() {
+        return java.util.Collections.unmodifiableList(
+            instance.getSessionsList());
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      @java.lang.Override
+      public int getSessionsCount() {
+        return instance.getSessionsCount();
+      }/**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      @java.lang.Override
+      public lingcat.methods.Methods.SessionInfo getSessions(int index) {
+        return instance.getSessions(index);
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder setSessions(
+          int index, lingcat.methods.Methods.SessionInfo value) {
+        copyOnWrite();
+        instance.setSessions(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder setSessions(
+          int index, lingcat.methods.Methods.SessionInfo.Builder builderForValue) {
+        copyOnWrite();
+        instance.setSessions(index,
+            builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder addSessions(lingcat.methods.Methods.SessionInfo value) {
+        copyOnWrite();
+        instance.addSessions(value);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder addSessions(
+          int index, lingcat.methods.Methods.SessionInfo value) {
+        copyOnWrite();
+        instance.addSessions(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder addSessions(
+          lingcat.methods.Methods.SessionInfo.Builder builderForValue) {
+        copyOnWrite();
+        instance.addSessions(builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder addSessions(
+          int index, lingcat.methods.Methods.SessionInfo.Builder builderForValue) {
+        copyOnWrite();
+        instance.addSessions(index,
+            builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder addAllSessions(
+          java.lang.Iterable<? extends lingcat.methods.Methods.SessionInfo> values) {
+        copyOnWrite();
+        instance.addAllSessions(values);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder clearSessions() {
+        copyOnWrite();
+        instance.clearSessions();
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.methods.SessionInfo sessions = 1;</code>
+       */
+      public Builder removeSessions(int index) {
+        copyOnWrite();
+        instance.removeSessions(index);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.List_Sessions_Response)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.List_Sessions_Response();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "sessions_",
+              lingcat.methods.Methods.SessionInfo.class,
+            };
+            java.lang.String info =
+                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.List_Sessions_Response> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.List_Sessions_Response.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.List_Sessions_Response>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.List_Sessions_Response)
+    private static final lingcat.methods.Methods.List_Sessions_Response DEFAULT_INSTANCE;
+    static {
+      List_Sessions_Response defaultInstance = new List_Sessions_Response();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        List_Sessions_Response.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.List_Sessions_Response getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<List_Sessions_Response> PARSER;
+
+    public static com.google.protobuf.Parser<List_Sessions_Response> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Revoke_Session_RequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Revoke_Session_Request)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The sessionId.
+     */
+    java.lang.String getSessionId();
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The bytes for sessionId.
+     */
+    com.google.protobuf.ByteString
+        getSessionIdBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Revoke_Session_Request}
+   */
+  public  static final class Revoke_Session_Request extends
+      com.google.protobuf.GeneratedMessageLite<
+          Revoke_Session_Request, Revoke_Session_Request.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Revoke_Session_Request)
+      Revoke_Session_RequestOrBuilder {
+    private Revoke_Session_Request() {
+      accessToken_ = "";
+      sessionId_ = "";
+    }
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int SESSION_ID_FIELD_NUMBER = 2;
+    private java.lang.String sessionId_;
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The sessionId.
+     */
+    @java.lang.Override
+    public java.lang.String getSessionId() {
+      return sessionId_;
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     * @return The bytes for sessionId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSessionIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(sessionId_);
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     * @param value The sessionId to set.
+     */
+    private void setSessionId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      sessionId_ = value;
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     */
+    private void clearSessionId() {
+
+      sessionId_ = getDefaultInstance().getSessionId();
+    }
+    /**
+     * <code>string session_id = 2;</code>
+     * @param value The bytes for sessionId to set.
+     */
+    private void setSessionIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      sessionId_ = value.toStringUtf8();
+
+    }
+
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Request parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Revoke_Session_Request prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Revoke_Session_Request}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Revoke_Session_Request, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Revoke_Session_Request)
+        lingcat.methods.Methods.Revoke_Session_RequestOrBuilder {
+      // Construct using lingcat.methods.Methods.Revoke_Session_Request.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string session_id = 2;</code>
+       * @return The sessionId.
+       */
+      @java.lang.Override
+      public java.lang.String getSessionId() {
+        return instance.getSessionId();
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @return The bytes for sessionId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getSessionIdBytes() {
+        return instance.getSessionIdBytes();
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @param value The sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setSessionId(value);
+        return this;
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSessionId() {
+        copyOnWrite();
+        instance.clearSessionId();
+        return this;
+      }
+      /**
+       * <code>string session_id = 2;</code>
+       * @param value The bytes for sessionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSessionIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setSessionIdBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Revoke_Session_Request)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Revoke_Session_Request();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "accessToken_",
+              "sessionId_",
+            };
+            java.lang.String info =
+                "\u0000\u0002\u0000\u0000\u0001\u0002\u0002\u0000\u0000\u0000\u0001\u0208\u0002\u0208" +
+                "";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Revoke_Session_Request> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Revoke_Session_Request.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Revoke_Session_Request>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Revoke_Session_Request)
+    private static final lingcat.methods.Methods.Revoke_Session_Request DEFAULT_INSTANCE;
+    static {
+      Revoke_Session_Request defaultInstance = new Revoke_Session_Request();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Revoke_Session_Request.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Revoke_Session_Request getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Revoke_Session_Request> PARSER;
+
+    public static com.google.protobuf.Parser<Revoke_Session_Request> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Revoke_Session_ResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Revoke_Session_Response)
+      com.google.protobuf.MessageLiteOrBuilder {
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Revoke_Session_Response}
+   */
+  public  static final class Revoke_Session_Response extends
+      com.google.protobuf.GeneratedMessageLite<
+          Revoke_Session_Response, Revoke_Session_Response.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Revoke_Session_Response)
+      Revoke_Session_ResponseOrBuilder {
+    private Revoke_Session_Response() {
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Revoke_Session_Response parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Revoke_Session_Response prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Revoke_Session_Response}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Revoke_Session_Response, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Revoke_Session_Response)
+        lingcat.methods.Methods.Revoke_Session_ResponseOrBuilder {
+      // Construct using lingcat.methods.Methods.Revoke_Session_Response.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Revoke_Session_Response)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Revoke_Session_Response();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = null;java.lang.String info =
+                "\u0000\u0000";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Revoke_Session_Response> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Revoke_Session_Response.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Revoke_Session_Response>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Revoke_Session_Response)
+    private static final lingcat.methods.Methods.Revoke_Session_Response DEFAULT_INSTANCE;
+    static {
+      Revoke_Session_Response defaultInstance = new Revoke_Session_Response();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Revoke_Session_Response.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Revoke_Session_Response getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Revoke_Session_Response> PARSER;
+
+    public static com.google.protobuf.Parser<Revoke_Session_Response> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Logout_RequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Logout_Request)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Logout_Request}
+   */
+  public  static final class Logout_Request extends
+      com.google.protobuf.GeneratedMessageLite<
+          Logout_Request, Logout_Request.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Logout_Request)
+      Logout_RequestOrBuilder {
+    private Logout_Request() {
+      accessToken_ = "";
+    }
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Logout_Request parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Logout_Request prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Logout_Request}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Logout_Request, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Logout_Request)
+        lingcat.methods.Methods.Logout_RequestOrBuilder {
+      // Construct using lingcat.methods.Methods.Logout_Request.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Logout_Request)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Logout_Request();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "accessToken_",
+            };
+            java.lang.String info =
+                "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0000\u0000\u0001\u0208";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Logout_Request> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Logout_Request.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Logout_Request>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Logout_Request)
+    private static final lingcat.methods.Methods.Logout_Request DEFAULT_INSTANCE;
+    static {
+      Logout_Request defaultInstance = new Logout_Request();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Logout_Request.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Logout_Request getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Logout_Request> PARSER;
+
+    public static com.google.protobuf.Parser<Logout_Request> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Logout_ResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Logout_Response)
+      com.google.protobuf.MessageLiteOrBuilder {
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Logout_Response}
+   */
+  public  static final class Logout_Response extends
+      com.google.protobuf.GeneratedMessageLite<
+          Logout_Response, Logout_Response.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Logout_Response)
+      Logout_ResponseOrBuilder {
+    private Logout_Response() {
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Logout_Response parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Logout_Response prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Logout_Response}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Logout_Response, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Logout_Response)
+        lingcat.methods.Methods.Logout_ResponseOrBuilder {
+      // Construct using lingcat.methods.Methods.Logout_Response.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Logout_Response)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Logout_Response();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = null;java.lang.String info =
+                "\u0000\u0000";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Logout_Response> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Logout_Response.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Logout_Response>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Logout_Response)
+    private static final lingcat.methods.Methods.Logout_Response DEFAULT_INSTANCE;
+    static {
+      Logout_Response defaultInstance = new Logout_Response();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Logout_Response.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Logout_Response getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Logout_Response> PARSER;
+
+    public static com.google.protobuf.Parser<Logout_Response> parser() {
       return DEFAULT_INSTANCE.getParserForType();
     }
   }

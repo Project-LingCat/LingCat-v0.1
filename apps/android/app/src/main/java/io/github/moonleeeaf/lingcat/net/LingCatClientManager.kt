@@ -187,10 +187,21 @@ object LingCatClientManager {
             while (isActive) {
                 delay(refreshInterval)
                 try {
-                    val newToken = FileApi.requestAccessUploadFileToken(client, token, null, 30_000L)
+                    // 主动轮换 access token（如果已经创建设备会话）
+                    val refresh = currentRefreshToken
+                    if (refresh != null) {
+                        val refreshed = UserApi.refreshToken(client, refresh)
+                        currentToken = refreshed.accessToken
+                        currentRefreshToken = refreshed.refreshToken
+                        currentSessionId = refreshed.sessionId
+                        authorizedToken = refreshed.accessToken
+                        persistCurrentAccountTokens()
+                    }
+                    val effectiveToken = currentToken ?: token
+                    val newToken = FileApi.requestAccessUploadFileToken(client, effectiveToken, null, 30_000L)
                     _fileAccessToken.value = newToken
                 } catch (e: Exception) {
-                    Log.w(TAG, "refresh file token failed", e)
+                    Log.w(TAG, "refresh token failed", e)
                 }
             }
         }
@@ -421,6 +432,16 @@ object LingCatClientManager {
         authorizedToken = null
         bridgeJob?.cancel() // ★ 断开时也取消
         bridgeJob = null
+    }
+
+    suspend fun logoutRemote() = withContext(Dispatchers.IO) {
+        val client = _currentClient ?: return@withContext
+        val token = currentToken ?: return@withContext
+        try {
+            UserApi.logout(client, token, 5_000L)
+        } catch (e: Exception) {
+            Log.w(TAG, "remote logout failed", e)
+        }
     }
 
     fun logout() {

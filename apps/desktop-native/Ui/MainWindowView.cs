@@ -73,6 +73,7 @@ internal sealed partial class MainWindowView : Grid
         DesktopNotifications.Debug($"新消息监听已注册；当前连接已授权：{_auth.Client.IsConnected && !NeedsAuthorization}。");
         _connectionSubscription = _auth.Client.SubscribeConnectionState(() => UiThread.Post(OnConnectionChanged));
         _ = PollChatsAsync(_lifetime.Token);
+        _ = RefreshAccessTokenLoopAsync(_lifetime.Token);
         _auth.Profiles.RemarksChanged += OnRemarksChanged;
         _ = RefreshRemarksAsync();
         OnConnectionChanged();
@@ -87,6 +88,34 @@ internal sealed partial class MainWindowView : Grid
         _connectionSubscription = null;
         _accountDialog?.Close();
         _meetingWindow?.Close();
+    }
+
+    private async Task RefreshAccessTokenLoopAsync(CancellationToken token)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(30));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(token).ConfigureAwait(false))
+            {
+                var refreshToken = _auth.Stored.RefreshToken;
+                if (string.IsNullOrWhiteSpace(refreshToken)) continue;
+                try
+                {
+                    var refreshed = await UserApi.RefreshTokenAsync(_auth.Client,
+                        new UserApi.RefreshTokenOptions(refreshToken)).ConfigureAwait(false);
+                    _auth.Stored.Token = refreshed.AccessToken;
+                    _auth.Stored.RefreshToken = refreshed.RefreshToken;
+                    _auth.Stored.SessionId = refreshed.SessionId;
+                    _auth.Stored.AccessExpiresAt = refreshed.AccessExpiresAt;
+                    SessionStore.Instance.TouchSession(_auth.Stored);
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"[认证] 主动刷新访问令牌失败：{ex.Message}");
+                }
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
     }
 
     private async Task PollChatsAsync(CancellationToken token)

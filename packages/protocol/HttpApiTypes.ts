@@ -13,6 +13,7 @@ export interface HttpSessionResponse {
     accessToken: string
     refreshToken: string
     expiresAt: number
+    accessExpiresAt: number
 }
 
 export interface HttpFileTicket {

@@ -8,6 +8,13 @@ import lingcat.methods.Methods.Change_Password_Request;
 import lingcat.methods.Methods.Change_Password_Response;
 import lingcat.methods.Methods.Create_Session_Request;
 import lingcat.methods.Methods.Create_Session_Response;
+import lingcat.methods.Methods.List_Sessions_Request;
+import lingcat.methods.Methods.List_Sessions_Response;
+import lingcat.methods.Methods.Logout_Request;
+import lingcat.methods.Methods.Logout_Response;
+import lingcat.methods.Methods.Revoke_Session_Request;
+import lingcat.methods.Methods.Revoke_Session_Response;
+import lingcat.methods.Methods.SessionInfo;
 import lingcat.methods.Methods.Refresh_Token_Request;
 import lingcat.methods.Methods.Refresh_Token_Response;
 import lingcat.methods.Methods.Get_User_Id_By_Username_Request;
@@ -110,14 +117,19 @@ public final class UserApi {
     public static final class CreatedSession {
         public final String sessionId;
         public final String deviceId;
+        public final String accessToken;
         public final String refreshToken;
         public final long expiresAt;
+        public final long accessExpiresAt;
 
-        public CreatedSession(String sessionId, String deviceId, String refreshToken, long expiresAt) {
+        public CreatedSession(String sessionId, String deviceId, String accessToken, String refreshToken,
+                              long expiresAt, long accessExpiresAt) {
             this.sessionId = sessionId;
             this.deviceId = deviceId;
+            this.accessToken = accessToken;
             this.refreshToken = refreshToken;
             this.expiresAt = expiresAt;
+            this.accessExpiresAt = accessExpiresAt;
         }
     }
 
@@ -140,7 +152,8 @@ public final class UserApi {
         Create_Session_Response response = DecodeOrThrow.decode(Create_Session_Response.parser(), data);
         return new CreatedSession(response.getSessionId(),
                 response.hasDeviceId() ? response.getDeviceId() : null,
-                response.getRefreshToken(), response.getExpiresAt());
+                response.getAccessToken(), response.getRefreshToken(),
+                response.getExpiresAt(), response.getAccessExpiresAt());
     }
 
     public static CreatedSession createSession(LingCatClient client, String accessToken,
@@ -155,14 +168,16 @@ public final class UserApi {
         public final String sessionId;
         public final String deviceId;
         public final long expiresAt;
+        public final long accessExpiresAt;
 
         public RefreshedSession(String accessToken, String refreshToken, String sessionId,
-                                String deviceId, long expiresAt) {
+                                String deviceId, long expiresAt, long accessExpiresAt) {
             this.accessToken = accessToken;
             this.refreshToken = refreshToken;
             this.sessionId = sessionId;
             this.deviceId = deviceId;
             this.expiresAt = expiresAt;
+            this.accessExpiresAt = accessExpiresAt;
         }
     }
 
@@ -179,12 +194,87 @@ public final class UserApi {
         Refresh_Token_Response response = DecodeOrThrow.decode(Refresh_Token_Response.parser(), data);
         return new RefreshedSession(response.getAccessToken(), response.getRefreshToken(),
                 response.getSessionId(), response.hasDeviceId() ? response.getDeviceId() : null,
-                response.getExpiresAt());
+                response.getExpiresAt(), response.getAccessExpiresAt());
     }
 
     public static RefreshedSession refreshToken(LingCatClient client, String refreshToken)
             throws InterruptedException, ExecutionException, TimeoutException {
         return refreshToken(client, refreshToken, DEFAULT_TIMEOUT_MS);
+    }
+
+    public static final class DeviceSessionInfo {
+        public final String sessionId;
+        public final String deviceId;
+        public final String deviceName;
+        public final long createdAt;
+        public final long lastSeenAt;
+        public final boolean current;
+
+        public DeviceSessionInfo(String sessionId, String deviceId, String deviceName,
+                                 long createdAt, long lastSeenAt, boolean current) {
+            this.sessionId = sessionId;
+            this.deviceId = deviceId;
+            this.deviceName = deviceName;
+            this.createdAt = createdAt;
+            this.lastSeenAt = lastSeenAt;
+            this.current = current;
+        }
+    }
+
+    public static List<DeviceSessionInfo> listSessions(LingCatClient client, String accessToken,
+                                                       long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        List_Sessions_Request req = List_Sessions_Request.newBuilder()
+                .setAccessToken(accessToken)
+                .build();
+        byte[] data = invokeData(client, Methods.List_Sessions_Request,
+                req.toByteArray(), timeoutMs);
+        List_Sessions_Response response = DecodeOrThrow.decode(List_Sessions_Response.parser(), data);
+        List<DeviceSessionInfo> result = new java.util.ArrayList<>();
+        for (SessionInfo s : response.getSessionsList()) {
+            result.add(new DeviceSessionInfo(s.getSessionId(),
+                    s.hasDeviceId() ? s.getDeviceId() : null,
+                    s.hasDeviceName() ? s.getDeviceName() : null,
+                    s.getCreatedAt(), s.getLastSeenAt(), s.getCurrent()));
+        }
+        return result;
+    }
+
+    public static List<DeviceSessionInfo> listSessions(LingCatClient client, String accessToken)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return listSessions(client, accessToken, DEFAULT_TIMEOUT_MS);
+    }
+
+    public static void revokeSession(LingCatClient client, String accessToken, String sessionId,
+                                     long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        Revoke_Session_Request req = Revoke_Session_Request.newBuilder()
+                .setAccessToken(accessToken)
+                .setSessionId(sessionId)
+                .build();
+        byte[] data = invokeData(client, Methods.Revoke_Session_Request,
+                req.toByteArray(), timeoutMs);
+        DecodeOrThrow.decode(Revoke_Session_Response.parser(), data);
+    }
+
+    public static void revokeSession(LingCatClient client, String accessToken, String sessionId)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        revokeSession(client, accessToken, sessionId, DEFAULT_TIMEOUT_MS);
+    }
+
+    public static void logout(LingCatClient client, String accessToken, long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        Logout_Request req = Logout_Request.newBuilder()
+                .setAccessToken(accessToken)
+                .build();
+        byte[] data = invokeData(client, Methods.Logout_Request,
+                req.toByteArray(), timeoutMs);
+        DecodeOrThrow.decode(Logout_Response.parser(), data);
+    }
+
+    public static void logout(LingCatClient client, String accessToken)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        logout(client, accessToken, DEFAULT_TIMEOUT_MS);
     }
 
     /**

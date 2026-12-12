@@ -75,6 +75,21 @@ export default class DeviceSessionDataBase {
         return await db<IDeviceSession>('DeviceSessions').where({ id: session_id }).first()
     }
 
+    static async listByUser(user_id: string) {
+        return await db('DeviceSessions as s')
+            .leftJoin('Devices as d', 's.device_id', 'd.id')
+            .where('s.user_id', user_id)
+            .whereNull('s.revoked_at')
+            .orderBy('s.last_seen_at', 'desc')
+            .select(
+                's.id as session_id',
+                's.device_id',
+                'd.name as device_name',
+                's.created_at',
+                's.last_seen_at',
+            )
+    }
+
     static async isActive(session_id: string, at = Date.now()) {
         const session = await this.getSession(session_id)
         return !!session && !session.revoked_at && session.expires_at > at
@@ -89,6 +104,28 @@ export default class DeviceSessionDataBase {
                 .where({ session_id })
                 .whereNull('revoked_at')
                 .update({ revoked_at: at })
+        })
+    }
+
+    /** 撤销该用户除 keepSessionId 外的所有会话和 refresh token，返回被撤销的会话 ID */
+    static async revokeOtherSessions(user_id: string, keepSessionId?: string) {
+        const now = Date.now()
+        return await db.transaction(async (trx) => {
+            const query = trx<IDeviceSession>('DeviceSessions')
+                .where({ user_id })
+                .whereNull('revoked_at')
+            if (keepSessionId) query.where('id', '!=', keepSessionId)
+            const ids = await query.pluck('id') as string[]
+            if (ids.length === 0) return ids
+
+            await trx<IDeviceSession>('DeviceSessions')
+                .whereIn('id', ids)
+                .update({ revoked_at: now })
+            await trx<IRefreshToken>('RefreshTokens')
+                .whereIn('session_id', ids)
+                .whereNull('revoked_at')
+                .update({ revoked_at: now })
+            return ids
         })
     }
 

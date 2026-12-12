@@ -94,8 +94,11 @@ class AccountListViewModel : ViewModel() {
 
         // 3. 如果删的是当前正在用的号，直接强制登出
         if (isCurrent) {
-            LingCatClientManager.logout()
-            onForceLogout()
+            viewModelScope.launch {
+                LingCatClientManager.logoutRemote()
+                LingCatClientManager.logout()
+                onForceLogout()
+            }
         }
     }
 

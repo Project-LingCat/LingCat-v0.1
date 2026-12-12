@@ -58,7 +58,7 @@ public static class UserApi
         string? DeviceName = null,
         int TimeoutMs = 20000);
 
-    public sealed record CreatedSession(string SessionId, string? DeviceId, string RefreshToken, ulong ExpiresAt);
+    public sealed record CreatedSession(string SessionId, string? DeviceId, string AccessToken, string RefreshToken, ulong ExpiresAt, ulong AccessExpiresAt);
 
     /// <summary>登录后创建设备会话并获取 refresh token。</summary>
     public static async Task<CreatedSession> CreateSessionAsync(
@@ -80,7 +80,7 @@ public static class UserApi
             options.TimeoutMs).ConfigureAwait(false);
 
         return new CreatedSession(response.SessionId, response.HasDeviceId ? response.DeviceId : null,
-            response.RefreshToken, response.ExpiresAt);
+            response.AccessToken, response.RefreshToken, response.ExpiresAt, response.AccessExpiresAt);
     }
 
     public sealed record RefreshTokenOptions(string RefreshToken, int TimeoutMs = 20000);
@@ -90,7 +90,8 @@ public static class UserApi
         string RefreshToken,
         string SessionId,
         string? DeviceId,
-        ulong ExpiresAt);
+        ulong ExpiresAt,
+        ulong AccessExpiresAt);
 
     /// <summary>使用 refresh token 换取新的访问令牌。</summary>
     public static async Task<RefreshedSession> RefreshTokenAsync(
@@ -109,7 +110,64 @@ public static class UserApi
             options.TimeoutMs).ConfigureAwait(false);
 
         return new RefreshedSession(response.AccessToken, response.RefreshToken, response.SessionId,
-            response.HasDeviceId ? response.DeviceId : null, response.ExpiresAt);
+            response.HasDeviceId ? response.DeviceId : null, response.ExpiresAt, response.AccessExpiresAt);
+    }
+
+    public sealed record SessionInfo(
+        string SessionId,
+        string? DeviceId,
+        string? DeviceName,
+        ulong CreatedAt,
+        ulong LastSeenAt,
+        bool Current);
+
+    public sealed record ListSessionsOptions(string AccessToken, int TimeoutMs = 20000);
+
+    public static async Task<IReadOnlyList<SessionInfo>> ListSessionsAsync(
+        LingCatClient client,
+        ListSessionsOptions options)
+    {
+        var request = new ProtoMethods.List_Sessions_Request { AccessToken = options.AccessToken };
+        var response = await client.InvokeAndDecodeAsync(
+            Methods.List_Sessions_Request,
+            request,
+            ProtoMethods.List_Sessions_Response.Parser,
+            options.TimeoutMs).ConfigureAwait(false);
+        return response.Sessions.Select(s => new SessionInfo(
+            s.SessionId,
+            s.HasDeviceId ? s.DeviceId : null,
+            s.HasDeviceName ? s.DeviceName : null,
+            s.CreatedAt,
+            s.LastSeenAt,
+            s.Current)).ToArray();
+    }
+
+    public sealed record RevokeSessionOptions(string AccessToken, string SessionId, int TimeoutMs = 20000);
+
+    public static Task RevokeSessionAsync(LingCatClient client, RevokeSessionOptions options)
+    {
+        var request = new ProtoMethods.Revoke_Session_Request
+        {
+            AccessToken = options.AccessToken,
+            SessionId = options.SessionId,
+        };
+        return client.InvokeAndDecodeAsync(
+            Methods.Revoke_Session_Request,
+            request,
+            ProtoMethods.Revoke_Session_Response.Parser,
+            options.TimeoutMs);
+    }
+
+    public sealed record LogoutOptions(string AccessToken, int TimeoutMs = 20000);
+
+    public static Task LogoutAsync(LingCatClient client, LogoutOptions options)
+    {
+        var request = new ProtoMethods.Logout_Request { AccessToken = options.AccessToken };
+        return client.InvokeAndDecodeAsync(
+            Methods.Logout_Request,
+            request,
+            ProtoMethods.Logout_Response.Parser,
+            options.TimeoutMs);
     }
 
     public sealed record AuthorizeOptions(string AccessToken, string SessionId, int TimeoutMs = 20000);

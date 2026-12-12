@@ -1,4 +1,5 @@
 using Aprillz.MewUI;
+using LingCat.ClientProtocol.Client;
 using Aprillz.MewUI.Controls;
 using LingCat_Desktop.Services;
 using LingCat_Desktop.Ui.Auth;
@@ -153,10 +154,23 @@ internal sealed class AppShellView : Grid
         Rebuild();
     }
 
-    private void Logout()
+    private async void Logout()
     {
         if (_switchingAccount) return;
-        var key = _auth?.Stored.Key;
+        var auth = _auth;
+        if (auth is not null)
+        {
+            try
+            {
+                await UserApi.LogoutAsync(auth.Client, new UserApi.LogoutOptions(auth.Stored.Token)).ConfigureAwait(true);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"[认证] 登出服务端失败：{ex.Message}");
+            }
+        }
+
+        var key = auth?.Stored.Key;
         if (key is not null)
         {
             SessionStore.Instance.RemoveSession(key);

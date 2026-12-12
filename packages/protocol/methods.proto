@@ -73,6 +73,8 @@ message Create_Session_Response {
     optional string device_id = 2;
     string refresh_token = 3;
     uint64 expires_at = 4;
+    string access_token = 5;
+    uint64 access_expires_at = 6;
 }
 
 message Refresh_Token_Request {
@@ -85,7 +87,38 @@ message Refresh_Token_Response {
     string session_id = 3;
     optional string device_id = 4;
     uint64 expires_at = 5;
+    uint64 access_expires_at = 6;
 }
+
+message SessionInfo {
+    string session_id = 1;
+    optional string device_id = 2;
+    optional string device_name = 3;
+    uint64 created_at = 4;
+    uint64 last_seen_at = 5;
+    bool current = 6;
+}
+
+message List_Sessions_Request {
+    string access_token = 1;
+}
+
+message List_Sessions_Response {
+    repeated SessionInfo sessions = 1;
+}
+
+message Revoke_Session_Request {
+    string access_token = 1;
+    string session_id = 2;
+}
+
+message Revoke_Session_Response {}
+
+message Logout_Request {
+    string access_token = 1;
+}
+
+message Logout_Response {}
 
 message Request_File_Upload_Request {
     string access_token = 1;

@@ -102,6 +102,13 @@ export default class Methods {
     static Refresh_Token_Request = 0xb3
     static Refresh_Token_Response = 0xb4
 
+    static List_Sessions_Request = 0xb5
+    static List_Sessions_Response = 0xb6
+    static Revoke_Session_Request = 0xb7
+    static Revoke_Session_Response = 0xb8
+    static Logout_Request = 0xb9
+    static Logout_Response = 0xba
+
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f
 

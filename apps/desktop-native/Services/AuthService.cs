@@ -118,6 +118,7 @@ internal static class AuthService
                 stored.Token = refreshed.AccessToken;
                 stored.RefreshToken = refreshed.RefreshToken;
                 stored.SessionId = refreshed.SessionId;
+                stored.AccessExpiresAt = refreshed.AccessExpiresAt;
                 await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
                     refreshed.AccessToken,
                     refreshed.SessionId)).ConfigureAwait(false);
@@ -156,12 +157,13 @@ internal static class AuthService
         var authorizedGeneration = client.ReconnectCount;
         var created = await UserApi.CreateSessionAsync(client, new UserApi.CreateSessionOptions(
             token, connectionSessionId, DeviceId: connectionSessionId, DeviceName: "LingCat Desktop")).ConfigureAwait(false);
+        var accessToken = string.IsNullOrWhiteSpace(created.AccessToken) ? token : created.AccessToken;
         await UserApi.AuthorizeAsync(client, new UserApi.AuthorizeOptions(
-            token,
+            accessToken,
             created.SessionId)).ConfigureAwait(false);
 
         var me = await UserApi.QueryMyUserInfoAsync(client, new UserApi.QueryMyUserInfoOptions(
-            token)).ConfigureAwait(false);
+            accessToken)).ConfigureAwait(false);
 
         var stored = new StoredSession
         {
@@ -170,9 +172,10 @@ internal static class AuthService
             UserId = me.Id,
             Account = me.Username ?? fallbackAccount,
             Nickname = me.Nickname,
-            Token = token,
+            Token = accessToken,
             RefreshToken = created.RefreshToken,
             SessionId = created.SessionId,
+            AccessExpiresAt = created.AccessExpiresAt,
             LastUsedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
         };
 

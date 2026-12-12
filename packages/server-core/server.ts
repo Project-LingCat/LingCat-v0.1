@@ -497,7 +497,7 @@ export default function createLingCatServer(base_data_path: string) {
                             session_id = data.sessionId
 
                             await DeviceSessionDataBase.createOrUpdateSession(session_id, user_id_after_authorzied, token.device_id)
-                            connections.register(user_id_after_authorzied, session_id, sendPackage)
+                            connections.register(user_id_after_authorzied, session_id, sendPackage, () => { try { client.close(4001, 'session revoked') } catch { } })
 
                             sendPackage(Package.encode({
                                 method_id: Methods.Authorize_Response,

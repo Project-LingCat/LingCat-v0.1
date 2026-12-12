@@ -14,6 +14,7 @@ export interface SessionTokens {
     accessToken: string
     refreshToken: string
     expiresAt: number
+    accessExpiresAt: number
 }
 
 const secret = config.token_secret ? Buffer.from(config.token_secret) : crypto.randomBytes(16)
@@ -49,12 +50,14 @@ export default class TokenManager {
         await DeviceSessionDataBase.ensureDevice(user_id, device_id, device_name)
 
         const refresh = await this.createRefreshToken(user_id, session_id, device_id, expiresAt)
+        const accessExpiresAt = now + (config.session_access_token_ttl_seconds ?? 3600) * 1000
         return {
             sessionId: session_id,
             deviceId: device_id ?? null,
             accessToken: this.signSessionAccessToken(user_id, session_id, device_id),
             refreshToken: refresh.token,
             expiresAt: refresh.expiresAt,
+            accessExpiresAt,
         }
     }
 
@@ -88,6 +91,7 @@ export default class TokenManager {
                     accessToken: this.signSessionAccessToken(record.user_id, record.session_id, record.device_id),
                     refreshToken: next.token,
                     expiresAt,
+                    accessExpiresAt: now + (config.session_access_token_ttl_seconds ?? 3600) * 1000,
                 }
             })
         } catch (e) {
@@ -189,6 +193,10 @@ export default class TokenManager {
                 throw "令牌类型不匹配! 期待 " + type + ", 得到 " + t.type
             if (!await UserDataBase.queryUserById(t.user_id))
                 throw "User " + t.user_id + " doesn\'t exists"
+            if (type === 'access' && typeof t.session_id === 'string') {
+                if (!await DeviceSessionDataBase.isActive(t.session_id))
+                    throw "Device session is revoked or expired"
+            }
             return t
         } catch (e) {
             throw {

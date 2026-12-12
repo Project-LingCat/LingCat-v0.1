@@ -2,6 +2,7 @@ import ReactClient from 'react-dom/client'
 import React from 'react'
 import { dialog, Dialog } from 'mdui'
 import ClientManager from '../../ClientManager.ts'
+import { UserApi } from 'lingcat-client-protocol'
 import showSnackbar from '../showSnackbar.ts'
 import type { LocalSession } from '../../lib/ClientStorage.ts'
 import { LoginOrRegisterDialog } from '../auth/LoginOrRegisterDialog.tsx'
@@ -63,6 +64,11 @@ export default function SwitchUserDialog({ ref, onClose }: SwitchUserDialogProps
                     text: '确定',
                     variant: 'text',
                     onClick: () => {
+                        const active = ClientManager.getActiveSession()
+                        const client = ClientManager.getActiveClient()
+                        if (active?.key === session.key && client) {
+                            void UserApi.logout(client, { access_token: session.token }).catch(() => {})
+                        }
                         ClientManager.removeUserSession(session.key)
                         setK(Date.now().toString())
                         showSnackbar({ message: '已删除' })

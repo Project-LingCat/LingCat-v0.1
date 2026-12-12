@@ -80,8 +80,10 @@ export default class UserApi {
         return {
             sessionId: response.sessionId,
             deviceId: response.deviceId ?? null,
+            accessToken: response.accessToken,
             refreshToken: response.refreshToken,
             expiresAt: Number(response.expiresAt ?? 0),
+            accessExpiresAt: Number(response.accessExpiresAt ?? 0),
         }
     }
 
@@ -109,7 +111,75 @@ export default class UserApi {
             sessionId: response.sessionId,
             deviceId: response.deviceId ?? null,
             expiresAt: Number(response.expiresAt ?? 0),
+            accessExpiresAt: Number(response.accessExpiresAt ?? 0),
         }
+    }
+
+    /** 列出当前账号的登录设备 */
+    static async listSessions(client: LingCatClient, {
+        access_token,
+        timeout,
+    }: {
+        access_token: string
+        timeout?: number
+    }) {
+        const response = decodeOrThrow<LingCatProto.methods.List_Sessions_Response>(
+            LingCatProto.methods.List_Sessions_Response,
+            (await client.invoke({
+                method_id: Methods.List_Sessions_Request,
+                data: LingCatProto.methods.List_Sessions_Request.encode({ accessToken: access_token }).finish(),
+                timeout,
+            })).data,
+        )
+        return response.sessions.map((s) => ({
+            sessionId: s.sessionId,
+            deviceId: s.deviceId ?? null,
+            deviceName: s.deviceName ?? null,
+            createdAt: Number(s.createdAt ?? 0),
+            lastSeenAt: Number(s.lastSeenAt ?? 0),
+            current: !!s.current,
+        }))
+    }
+
+    /** 撤销指定设备会话 */
+    static async revokeSession(client: LingCatClient, {
+        access_token,
+        session_id,
+        timeout,
+    }: {
+        access_token: string
+        session_id: string
+        timeout?: number
+    }) {
+        decodeOrThrow<LingCatProto.methods.Revoke_Session_Response>(
+            LingCatProto.methods.Revoke_Session_Response,
+            (await client.invoke({
+                method_id: Methods.Revoke_Session_Request,
+                data: LingCatProto.methods.Revoke_Session_Request.encode({
+                    accessToken: access_token,
+                    sessionId: session_id,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+    }
+
+    /** 登出当前设备会话 */
+    static async logout(client: LingCatClient, {
+        access_token,
+        timeout,
+    }: {
+        access_token: string
+        timeout?: number
+    }) {
+        decodeOrThrow<LingCatProto.methods.Logout_Response>(
+            LingCatProto.methods.Logout_Response,
+            (await client.invoke({
+                method_id: Methods.Logout_Request,
+                data: LingCatProto.methods.Logout_Request.encode({ accessToken: access_token }).finish(),
+                timeout,
+            })).data,
+        )
     }
 
     /**

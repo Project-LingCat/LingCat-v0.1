@@ -39,8 +39,19 @@ test('device session tokens rotate and revoke refresh tokens', async t => {
 
             await TokenManager.revokeSession('s1');
             assert.equal(await Sessions.isActive('s1'), false);
+            await assert.rejects(TokenManager.verifyAccessToken(second.accessToken), (e) => e.code === 401);
             await assert.rejects(TokenManager.refreshSession(second.refreshToken), (e) => e.code === 401);
             await assert.rejects(TokenManager.refreshSession('not-a-token'), (e) => e.code === 401);
+
+            const current = await TokenManager.createSession('u1', 'current')
+            const other = await TokenManager.createSession('u1', 'other')
+            const revoked = await Sessions.revokeOtherSessions('u1', 'current')
+            assert.deepEqual(revoked, ['other'])
+            assert.equal(await Sessions.isActive('current'), true)
+            assert.equal(await Sessions.isActive('other'), false)
+            await assert.rejects(TokenManager.verifyAccessToken(other.accessToken), (e) => e.code === 401)
+            await assert.rejects(TokenManager.refreshSession(other.refreshToken), (e) => e.code === 401)
+            assert.equal((await TokenManager.verifyAccessToken(current.accessToken)).session_id, 'current')
         } finally { await db.destroy(); }
     `
     await promisify(execFile)(process.execPath, [...process.execArgv, '--input-type=module', '--eval', source], {

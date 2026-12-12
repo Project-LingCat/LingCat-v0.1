@@ -85,7 +85,7 @@ function finishAuth(
     token: string,
     me: { id: string, username?: string | null, nickname?: string | null },
     fallbackAccount: string,
-    sessionInfo?: { refreshToken?: string, sessionId?: string, deviceId?: string },
+    sessionInfo?: { refreshToken?: string, sessionId?: string, deviceId?: string, accessExpiresAt?: number },
 ) {
     const session = ClientManager.setUserSession({
         server: addr,
@@ -117,19 +117,29 @@ export function useAuthFlow() {
             const { addr, publicKeyHex } = await ensureTrusted(rawServer)
 
             const { token, me, sessionInfo } = await withEphemeralClient(addr, publicKeyHex, async (client) => {
-                const token = await UserApi.login(client, {
+                const loginToken = await UserApi.login(client, {
                     account: values.account,
                     password: values.password,
                 })
-                const me = await UserApi.queryMyUserInfo(client, { access_token: token })
                 const sessionId = 'web-' + crypto.randomUUID()
                 const created = await UserApi.createSession(client, {
-                    access_token: token,
+                    access_token: loginToken,
                     session_id: sessionId,
                     device_id: sessionId,
                     device_name: 'LingCat Web',
                 })
-                return { token, me, sessionInfo: { refreshToken: created.refreshToken, sessionId: created.sessionId, deviceId: created.deviceId ?? undefined } }
+                const token = created.accessToken || loginToken
+                const me = await UserApi.queryMyUserInfo(client, { access_token: token })
+                return {
+                    token,
+                    me,
+                    sessionInfo: {
+                        refreshToken: created.refreshToken,
+                        sessionId: created.sessionId,
+                        deviceId: created.deviceId ?? undefined,
+                        accessExpiresAt: created.accessExpiresAt,
+                    },
+                }
             })
 
             finishAuth(addr, token, me, values.account, sessionInfo)
@@ -156,16 +166,26 @@ export function useAuthFlow() {
                     username: values.username || undefined,
                 })
                 const account = values.username || values.nickname
-                const token = await UserApi.login(client, { account, password: values.password })
-                const me = await UserApi.queryMyUserInfo(client, { access_token: token })
+                const loginToken = await UserApi.login(client, { account, password: values.password })
                 const sessionId = 'web-' + crypto.randomUUID()
                 const created = await UserApi.createSession(client, {
-                    access_token: token,
+                    access_token: loginToken,
                     session_id: sessionId,
                     device_id: sessionId,
                     device_name: 'LingCat Web',
                 })
-                return { token, me, sessionInfo: { refreshToken: created.refreshToken, sessionId: created.sessionId, deviceId: created.deviceId ?? undefined } }
+                const token = created.accessToken || loginToken
+                const me = await UserApi.queryMyUserInfo(client, { access_token: token })
+                return {
+                    token,
+                    me,
+                    sessionInfo: {
+                        refreshToken: created.refreshToken,
+                        sessionId: created.sessionId,
+                        deviceId: created.deviceId ?? undefined,
+                        accessExpiresAt: created.accessExpiresAt,
+                    },
+                }
             })
 
             finishAuth(addr, token, me, values.username || values.nickname, sessionInfo)

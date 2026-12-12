@@ -102,6 +102,23 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
             const c = ClientManager.createClient(session.server)
             if (signal.aborted) return
 
+            let refreshPromise: Promise<string> | null = null
+            const refreshAccessToken = () => {
+                if (!session!.refreshToken) return Promise.reject(new Error('no refresh token'))
+                if (refreshPromise) return refreshPromise
+                refreshPromise = (async () => {
+                    const refreshed = await UserApi.refreshToken(c, {
+                        refresh_token: session!.refreshToken!,
+                    })
+                    session!.token = refreshed.accessToken
+                    session!.refreshToken = refreshed.refreshToken
+                    session!.sessionId = refreshed.sessionId
+                    ClientManager.updateSessionTokens(session!.key, refreshed.accessToken, refreshed.refreshToken, refreshed.accessExpiresAt)
+                    return refreshed.accessToken
+                })().finally(() => { refreshPromise = null })
+                return refreshPromise
+            }
+
             await new Promise<void>((resolve, reject) => {
                 c.onInit = async () => {
                     try {
@@ -113,16 +130,10 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
                             })
                         } catch (e) {
                             if (!session!.refreshToken || !isTokenError(e)) throw e
-                            const refreshed = await UserApi.refreshToken(c, {
-                                refresh_token: session!.refreshToken,
-                            })
-                            session!.token = refreshed.accessToken
-                            session!.refreshToken = refreshed.refreshToken
-                            session!.sessionId = refreshed.sessionId
-                            ClientManager.updateSessionTokens(session!.key, refreshed.accessToken, refreshed.refreshToken, refreshed.expiresAt)
+                            const accessToken = await refreshAccessToken()
                             await UserApi.authorize(c, {
-                                access_token: refreshed.accessToken,
-                                session_id: refreshed.sessionId,
+                                access_token: accessToken,
+                                session_id: session!.sessionId!,
                             })
                         }
                         resolve()
@@ -136,22 +147,23 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
             if (signal.aborted) return
 
             const REFRESH_INTERVAL = 30 * 60 * 1000
-            const refreshFileToken = async () => {
+            const refreshTokens = async () => {
                 try {
+                    if (session!.refreshToken) await refreshAccessToken()
                     const token = await FileApi.requestAccessUploadFileToken(c, {
                         access_token: session!.token,
                     })
                     if (signal.aborted) return
                     SessionEnv.myFileAccessToken = token
                 } catch (e) {
-                    console.warn('[UserMainLayout] refresh file token failed', e)
+                    console.warn('[UserMainLayout] refresh token failed', e)
                 }
             }
 
-            await refreshFileToken()
+            await refreshTokens()
             if (signal.aborted) return
 
-            const timer = setInterval(refreshFileToken, REFRESH_INTERVAL)
+            const timer = setInterval(refreshTokens, REFRESH_INTERVAL)
             signal.addEventListener('abort', () => clearInterval(timer), { once: true })
 
             const me = await UserApi.queryMyUserInfo(c, {

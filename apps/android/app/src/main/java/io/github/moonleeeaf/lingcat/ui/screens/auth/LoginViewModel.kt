@@ -231,10 +231,11 @@ class LoginViewModel : ViewModel() {
                     UserApi.createSession(client, token, sessionId, sessionId, "LingCat Android")
                 }
 
-                LingCatClientManager.setAuthSession(token, me.id, created.sessionId, created.refreshToken)
+                val accessToken = created.accessToken.ifEmpty { token }
+                LingCatClientManager.setAuthSession(accessToken, me.id, created.sessionId, created.refreshToken)
                 AuthStorage.saveAccount(
                     LingCatClientManager.appContext,
-                    AccountInfo(username, token, me.id, server.wsUrl,
+                    AccountInfo(username, accessToken, me.id, server.wsUrl,
                         refreshToken = created.refreshToken,
                         sessionId = created.sessionId,
                         deviceId = created.deviceId)

@@ -8,6 +8,7 @@ import sendError from '../../core/realtime/sendError.ts'
 import ChatDataBase from '../chat/data/ChatDataBase.ts'
 import UserChatLinker from '../chat/data/UserChatLinker.ts'
 import UserRemarkDataBase from './data/UserRemarkDataBase.ts'
+import DeviceSessionDataBase from './data/DeviceSessionDataBase.ts'
 import { broadcastToUserClients } from '../../core/realtime/broadcaster.ts'
 
 export default class UserApi {
@@ -90,6 +91,8 @@ export default class UserApi {
                         deviceId: tokens.deviceId ?? undefined,
                         refreshToken: tokens.refreshToken,
                         expiresAt: tokens.expiresAt,
+                        accessToken: tokens.accessToken,
+                        accessExpiresAt: tokens.accessExpiresAt,
                     }).finish()
                 }))
                 break
@@ -114,7 +117,75 @@ export default class UserApi {
                         sessionId: tokens.sessionId,
                         deviceId: tokens.deviceId ?? undefined,
                         expiresAt: tokens.expiresAt,
+                        accessExpiresAt: tokens.accessExpiresAt,
                     }).finish()
+                }))
+                break
+            }
+            /**
+             * ===============================
+             *        列出登录设备
+             * ===============================
+             */
+            case Methods.List_Sessions_Request: {
+                const data = LingCatProto.methods.List_Sessions_Request.decode(mPackage.data)
+                const token = await TokenManager.verifyAccessToken(data.accessToken)
+                const sessions = await DeviceSessionDataBase.listByUser(token.user_id)
+                sendPackage(Package.encode({
+                    method_id: Methods.List_Sessions_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.List_Sessions_Response.encode({
+                        sessions: sessions.map((s: any) => ({
+                            sessionId: s.session_id,
+                            deviceId: s.device_id ?? undefined,
+                            deviceName: s.device_name ?? undefined,
+                            createdAt: Number(s.created_at ?? 0),
+                            lastSeenAt: Number(s.last_seen_at ?? 0),
+                            current: s.session_id === token.session_id,
+                        })),
+                    }).finish()
+                }))
+                break
+            }
+            /**
+             * ===============================
+             *        撤销指定登录设备
+             * ===============================
+             */
+            case Methods.Revoke_Session_Request: {
+                const data = LingCatProto.methods.Revoke_Session_Request.decode(mPackage.data)
+                const token = await TokenManager.verifyAccessToken(data.accessToken)
+                const session = await DeviceSessionDataBase.getSession(data.sessionId)
+                if (!session || session.user_id !== token.user_id)
+                    return sendError(sendPackage, mPackage.method_id, 'Session not found', Code.Not_Found)
+
+                await TokenManager.revokeSession(data.sessionId)
+                const revokingCurrent = data.sessionId === token.session_id
+                if (!revokingCurrent) connections.disconnectSession(token.user_id, data.sessionId)
+                sendPackage(Package.encode({
+                    method_id: Methods.Revoke_Session_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Revoke_Session_Response.encode({}).finish()
+                }))
+                if (revokingCurrent) setTimeout(() => connections.disconnectSession(token.user_id, data.sessionId), 50)
+                break
+            }
+            /**
+             * ===============================
+             *            当前会话登出
+             * ===============================
+             */
+            case Methods.Logout_Request: {
+                const data = LingCatProto.methods.Logout_Request.decode(mPackage.data)
+                const token = await TokenManager.verifyAccessToken(data.accessToken)
+                if (token.session_id) {
+                    await TokenManager.revokeSession(token.session_id)
+                    setTimeout(() => connections.disconnectSession(token.user_id, token.session_id!), 50)
+                }
+                sendPackage(Package.encode({
+                    method_id: Methods.Logout_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Logout_Response.encode({}).finish()
                 }))
                 break
             }
@@ -253,7 +324,8 @@ export default class UserApi {
             }
             case Methods.Change_Password_Request: {
                 const data = LingCatProto.methods.Change_Password_Request.decode(mPackage.data)
-                const user_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+                const accessToken = await TokenManager.verifyAccessToken(data.accessToken)
+                const user_id = accessToken.user_id
 
                 // 1. 验证 change_token
                 const tokenPayload = await TokenManager.verifyChangePasswordToken(data.changeToken, user_id)
@@ -265,11 +337,11 @@ export default class UserApi {
                 const hashedNew = UserDataBase.hashifyPassword(data.newPassword)
                 await UserDataBase.updateRawPassWord(user_id, hashedNew)
 
-                // 3. （可选）使所有现有 access_token 失效，或让用户重新登录
-                // 这里可以调用 TokenManager 的黑名单或直接让用户重新登录
-
-                // 不过这个还没有进行设计......
-                // 不好办呐, 不好办呐
+                // 3. 保留当前设备，撤销其他设备的会话和 refresh token
+                const revoked = await DeviceSessionDataBase.revokeOtherSessions(user_id, accessToken.session_id)
+                for (const sessionId of revoked) {
+                    connections.disconnectSession(user_id, sessionId)
+                }
 
                 sendPackage(Package.encode({
                     method_id: Methods.Change_Password_Response,
