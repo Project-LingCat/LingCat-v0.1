@@ -415,6 +415,7 @@ export default class ChatApi {
             time: v.time,
             entities: v.entities?.map(protoEntityToIMessageEntity),
             edited_at: v.editedAt,
+            client_message_id: v.clientMessageId,
         })) as IMessage[]
     }
     /**
@@ -428,6 +429,7 @@ export default class ChatApi {
         entities,
         timeout,
         request_id,
+        client_message_id,
     }: {
         access_token: string
         chat_id: string
@@ -436,6 +438,8 @@ export default class ChatApi {
         timeout?: number
         /** 重试时复用同一个 request_id 可获得幂等结果 */
         request_id?: Uint8Array
+        /** 客户端生成的消息 ID，服务端用于幂等 */
+        client_message_id?: string
     }) {
         return decodeOrThrow<LingCatProto.methods.Send_Chat_Message_Response>(
             LingCatProto.methods.Send_Chat_Message_Response,
@@ -451,6 +455,7 @@ export default class ChatApi {
                         length: e.length,
                         data: e.data,
                     })),
+                    clientMessageId: client_message_id,
                 }).finish(),
                 timeout,
                 request_id,

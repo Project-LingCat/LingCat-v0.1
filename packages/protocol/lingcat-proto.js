@@ -4388,6 +4388,7 @@ export const lingcat = $root.lingcat = (() => {
              * @property {number|Long|null} [time] IMessage time
              * @property {Array.<lingcat.classes.IMessageEntity.$Properties>|null} [entities] IMessage entities
              * @property {number|Long|null} [editedAt] IMessage editedAt
+             * @property {string|null} [clientMessageId] IMessage clientMessageId
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -4484,6 +4485,14 @@ export const lingcat = $root.lingcat = (() => {
              */
             IMessage.prototype.editedAt = null;
 
+            /**
+             * IMessage clientMessageId.
+             * @member {string|null|undefined} clientMessageId
+             * @memberof lingcat.classes.IMessage
+             * @instance
+             */
+            IMessage.prototype.clientMessageId = null;
+
             // OneOf field names bound to virtual getters and setters
             let $oneOfFields;
 
@@ -4502,6 +4511,12 @@ export const lingcat = $root.lingcat = (() => {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(IMessage.prototype, "_editedAt", {
                 get: $util.oneOfGetter($oneOfFields = ["editedAt"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(IMessage.prototype, "_clientMessageId", {
+                get: $util.oneOfGetter($oneOfFields = ["clientMessageId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -4554,6 +4569,8 @@ export const lingcat = $root.lingcat = (() => {
                         $root.lingcat.classes.IMessageEntity.encode(message.entities[i], writer.uint32(/* id 7, wireType 2 =*/58).fork(), _depth + 1).ldelim();
                 if (message.editedAt != null && $Object.hasOwnProperty.call(message, "editedAt"))
                     writer.uint32(/* id 8, wireType 0 =*/64).uint64(message.editedAt);
+                if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId"))
+                    writer.uint32(/* id 9, wireType 2 =*/74).string(message.clientMessageId);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -4676,6 +4693,13 @@ export const lingcat = $root.lingcat = (() => {
                             message._editedAt = "editedAt";
                             continue;
                         }
+                    case 9: {
+                            if (wireType !== 2)
+                                break;
+                            message.clientMessageId = reader.stringVerify();
+                            message._clientMessageId = "clientMessageId";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -4761,6 +4785,11 @@ export const lingcat = $root.lingcat = (() => {
                     if (!$util.isInteger(message.editedAt) && !(message.editedAt && $util.isInteger(message.editedAt.low) && $util.isInteger(message.editedAt.high)))
                         return "editedAt: integer|Long expected";
                 }
+                if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId")) {
+                    properties._clientMessageId = 1;
+                    if (!$util.isString(message.clientMessageId))
+                        return "clientMessageId: string expected";
+                }
                 return null;
             };
 
@@ -4824,6 +4853,8 @@ export const lingcat = $root.lingcat = (() => {
                         message.editedAt = object.editedAt;
                     else if (typeof object.editedAt === "object")
                         message.editedAt = new $util.LongBits(object.editedAt.low >>> 0, object.editedAt.high >>> 0).toNumber(true);
+                if (object.clientMessageId != null)
+                    message.clientMessageId = $String(object.clientMessageId);
                 return message;
             };
 
@@ -4885,6 +4916,8 @@ export const lingcat = $root.lingcat = (() => {
                         object.editedAt = options.longs === $String ? $String(message.editedAt) : message.editedAt;
                     else
                         object.editedAt = options.longs === $String ? $util.Long.prototype.toString.call(message.editedAt) : options.longs === $Number ? new $util.LongBits(message.editedAt.low >>> 0, message.editedAt.high >>> 0).toNumber(true) : message.editedAt;
+                if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId"))
+                    object.clientMessageId = message.clientMessageId;
                 return object;
             };
 
@@ -7026,6 +7059,9 @@ export const lingcat = $root.lingcat = (() => {
              * Properties of a HandShake_Request.
              * @typedef {Object} lingcat.methods.HandShake_Request.$Properties
              * @property {Uint8Array|null} [clientPublicKey] HandShake_Request clientPublicKey
+             * @property {number|null} [protocolVersion] HandShake_Request protocolVersion
+             * @property {string|null} [clientVersion] HandShake_Request clientVersion
+             * @property {Array.<string>|null} [capabilities] HandShake_Request capabilities
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -7051,6 +7087,7 @@ export const lingcat = $root.lingcat = (() => {
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
             const HandShake_Request = function (properties) {
+                this.capabilities = [];
                 if (properties)
                     for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
                         if (properties[keys[i]] != null && keys[i] !== "__proto__")
@@ -7064,6 +7101,45 @@ export const lingcat = $root.lingcat = (() => {
              * @instance
              */
             HandShake_Request.prototype.clientPublicKey = $util.newBuffer([]);
+
+            /**
+             * HandShake_Request protocolVersion.
+             * @member {number|null|undefined} protocolVersion
+             * @memberof lingcat.methods.HandShake_Request
+             * @instance
+             */
+            HandShake_Request.prototype.protocolVersion = null;
+
+            /**
+             * HandShake_Request clientVersion.
+             * @member {string|null|undefined} clientVersion
+             * @memberof lingcat.methods.HandShake_Request
+             * @instance
+             */
+            HandShake_Request.prototype.clientVersion = null;
+
+            /**
+             * HandShake_Request capabilities.
+             * @member {Array.<string>} capabilities
+             * @memberof lingcat.methods.HandShake_Request
+             * @instance
+             */
+            HandShake_Request.prototype.capabilities = $util.emptyArray;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(HandShake_Request.prototype, "_protocolVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["protocolVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(HandShake_Request.prototype, "_clientVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["clientVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
 
             /**
              * Creates a new HandShake_Request instance using the specified properties.
@@ -7099,6 +7175,13 @@ export const lingcat = $root.lingcat = (() => {
                     throw $Error("max depth exceeded");
                 if (message.clientPublicKey != null && $Object.hasOwnProperty.call(message, "clientPublicKey") && message.clientPublicKey.length)
                     writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.clientPublicKey);
+                if (message.protocolVersion != null && $Object.hasOwnProperty.call(message, "protocolVersion"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.protocolVersion);
+                if (message.clientVersion != null && $Object.hasOwnProperty.call(message, "clientVersion"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.clientVersion);
+                if (message.capabilities != null && message.capabilities.length)
+                    for (let i = 0; i < message.capabilities.length; ++i)
+                        writer.uint32(/* id 4, wireType 2 =*/34).string(message.capabilities[i]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -7165,6 +7248,28 @@ export const lingcat = $root.lingcat = (() => {
                                 delete message.clientPublicKey;
                             continue;
                         }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.protocolVersion = reader.uint32();
+                            message._protocolVersion = "protocolVersion";
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.clientVersion = reader.stringVerify();
+                            message._clientVersion = "clientVersion";
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 2)
+                                break;
+                            if (!(message.capabilities && message.capabilities.length))
+                                message.capabilities = [];
+                            message.capabilities.push(reader.stringVerify());
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -7213,9 +7318,27 @@ export const lingcat = $root.lingcat = (() => {
                     _depth = 0;
                 if (_depth > $util.recursionLimit)
                     return "max depth exceeded";
+                let properties = {};
                 if (message.clientPublicKey != null && $Object.hasOwnProperty.call(message, "clientPublicKey"))
                     if (!(message.clientPublicKey && typeof message.clientPublicKey.length === "number" || $util.isString(message.clientPublicKey)))
                         return "clientPublicKey: buffer expected";
+                if (message.protocolVersion != null && $Object.hasOwnProperty.call(message, "protocolVersion")) {
+                    properties._protocolVersion = 1;
+                    if (!$util.isInteger(message.protocolVersion))
+                        return "protocolVersion: integer expected";
+                }
+                if (message.clientVersion != null && $Object.hasOwnProperty.call(message, "clientVersion")) {
+                    properties._clientVersion = 1;
+                    if (!$util.isString(message.clientVersion))
+                        return "clientVersion: string expected";
+                }
+                if (message.capabilities != null && $Object.hasOwnProperty.call(message, "capabilities")) {
+                    if (!$Array.isArray(message.capabilities))
+                        return "capabilities: array expected";
+                    for (let i = 0; i < message.capabilities.length; ++i)
+                        if (!$util.isString(message.capabilities[i]))
+                            return "capabilities: string[] expected";
+                }
                 return null;
             };
 
@@ -7243,6 +7366,17 @@ export const lingcat = $root.lingcat = (() => {
                             $util.base64.decode(object.clientPublicKey, message.clientPublicKey = $util.newBuffer($util.base64.length(object.clientPublicKey)), 0);
                         else if (object.clientPublicKey.length >= 0)
                             message.clientPublicKey = object.clientPublicKey;
+                if (object.protocolVersion != null)
+                    message.protocolVersion = object.protocolVersion >>> 0;
+                if (object.clientVersion != null)
+                    message.clientVersion = $String(object.clientVersion);
+                if (object.capabilities) {
+                    if (!$Array.isArray(object.capabilities))
+                        throw $TypeError(".lingcat.methods.HandShake_Request.capabilities: array expected");
+                    message.capabilities = $Array(object.capabilities.length);
+                    for (let i = 0; i < object.capabilities.length; ++i)
+                        message.capabilities[i] = $String(object.capabilities[i]);
+                }
                 return message;
             };
 
@@ -7263,6 +7397,8 @@ export const lingcat = $root.lingcat = (() => {
                 if (_depth > $util.recursionLimit)
                     throw $Error("max depth exceeded");
                 let object = {};
+                if (options.arrays || options.defaults)
+                    object.capabilities = [];
                 if (options.defaults)
                     if (options.bytes === $String)
                         object.clientPublicKey = "";
@@ -7273,6 +7409,15 @@ export const lingcat = $root.lingcat = (() => {
                     }
                 if (message.clientPublicKey != null && $Object.hasOwnProperty.call(message, "clientPublicKey"))
                     object.clientPublicKey = options.bytes === $String ? $util.base64.encode(message.clientPublicKey, 0, message.clientPublicKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.clientPublicKey) : message.clientPublicKey;
+                if (message.protocolVersion != null && $Object.hasOwnProperty.call(message, "protocolVersion"))
+                    object.protocolVersion = message.protocolVersion;
+                if (message.clientVersion != null && $Object.hasOwnProperty.call(message, "clientVersion"))
+                    object.clientVersion = message.clientVersion;
+                if (message.capabilities && message.capabilities.length) {
+                    object.capabilities = $Array(message.capabilities.length);
+                    for (let j = 0; j < message.capabilities.length; ++j)
+                        object.capabilities[j] = message.capabilities[j];
+                }
                 return object;
             };
 
@@ -7312,6 +7457,9 @@ export const lingcat = $root.lingcat = (() => {
              * @property {Uint8Array|null} [salt] HandShake_Response salt
              * @property {Uint8Array|null} [messageToBeVerify] HandShake_Response messageToBeVerify
              * @property {Uint8Array|null} [serverPublicKey] HandShake_Response serverPublicKey
+             * @property {number|null} [protocolVersion] HandShake_Response protocolVersion
+             * @property {string|null} [serverVersion] HandShake_Response serverVersion
+             * @property {Array.<string>|null} [capabilities] HandShake_Response capabilities
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -7337,6 +7485,7 @@ export const lingcat = $root.lingcat = (() => {
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
             const HandShake_Response = function (properties) {
+                this.capabilities = [];
                 if (properties)
                     for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
                         if (properties[keys[i]] != null && keys[i] !== "__proto__")
@@ -7366,6 +7515,45 @@ export const lingcat = $root.lingcat = (() => {
              * @instance
              */
             HandShake_Response.prototype.serverPublicKey = $util.newBuffer([]);
+
+            /**
+             * HandShake_Response protocolVersion.
+             * @member {number|null|undefined} protocolVersion
+             * @memberof lingcat.methods.HandShake_Response
+             * @instance
+             */
+            HandShake_Response.prototype.protocolVersion = null;
+
+            /**
+             * HandShake_Response serverVersion.
+             * @member {string|null|undefined} serverVersion
+             * @memberof lingcat.methods.HandShake_Response
+             * @instance
+             */
+            HandShake_Response.prototype.serverVersion = null;
+
+            /**
+             * HandShake_Response capabilities.
+             * @member {Array.<string>} capabilities
+             * @memberof lingcat.methods.HandShake_Response
+             * @instance
+             */
+            HandShake_Response.prototype.capabilities = $util.emptyArray;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(HandShake_Response.prototype, "_protocolVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["protocolVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(HandShake_Response.prototype, "_serverVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["serverVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
 
             /**
              * Creates a new HandShake_Response instance using the specified properties.
@@ -7405,6 +7593,13 @@ export const lingcat = $root.lingcat = (() => {
                     writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.messageToBeVerify);
                 if (message.serverPublicKey != null && $Object.hasOwnProperty.call(message, "serverPublicKey") && message.serverPublicKey.length)
                     writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.serverPublicKey);
+                if (message.protocolVersion != null && $Object.hasOwnProperty.call(message, "protocolVersion"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.protocolVersion);
+                if (message.serverVersion != null && $Object.hasOwnProperty.call(message, "serverVersion"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.serverVersion);
+                if (message.capabilities != null && message.capabilities.length)
+                    for (let i = 0; i < message.capabilities.length; ++i)
+                        writer.uint32(/* id 6, wireType 2 =*/50).string(message.capabilities[i]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -7489,6 +7684,28 @@ export const lingcat = $root.lingcat = (() => {
                                 delete message.serverPublicKey;
                             continue;
                         }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.protocolVersion = reader.uint32();
+                            message._protocolVersion = "protocolVersion";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 2)
+                                break;
+                            message.serverVersion = reader.stringVerify();
+                            message._serverVersion = "serverVersion";
+                            continue;
+                        }
+                    case 6: {
+                            if (wireType !== 2)
+                                break;
+                            if (!(message.capabilities && message.capabilities.length))
+                                message.capabilities = [];
+                            message.capabilities.push(reader.stringVerify());
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -7537,6 +7754,7 @@ export const lingcat = $root.lingcat = (() => {
                     _depth = 0;
                 if (_depth > $util.recursionLimit)
                     return "max depth exceeded";
+                let properties = {};
                 if (message.salt != null && $Object.hasOwnProperty.call(message, "salt"))
                     if (!(message.salt && typeof message.salt.length === "number" || $util.isString(message.salt)))
                         return "salt: buffer expected";
@@ -7546,6 +7764,23 @@ export const lingcat = $root.lingcat = (() => {
                 if (message.serverPublicKey != null && $Object.hasOwnProperty.call(message, "serverPublicKey"))
                     if (!(message.serverPublicKey && typeof message.serverPublicKey.length === "number" || $util.isString(message.serverPublicKey)))
                         return "serverPublicKey: buffer expected";
+                if (message.protocolVersion != null && $Object.hasOwnProperty.call(message, "protocolVersion")) {
+                    properties._protocolVersion = 1;
+                    if (!$util.isInteger(message.protocolVersion))
+                        return "protocolVersion: integer expected";
+                }
+                if (message.serverVersion != null && $Object.hasOwnProperty.call(message, "serverVersion")) {
+                    properties._serverVersion = 1;
+                    if (!$util.isString(message.serverVersion))
+                        return "serverVersion: string expected";
+                }
+                if (message.capabilities != null && $Object.hasOwnProperty.call(message, "capabilities")) {
+                    if (!$Array.isArray(message.capabilities))
+                        return "capabilities: array expected";
+                    for (let i = 0; i < message.capabilities.length; ++i)
+                        if (!$util.isString(message.capabilities[i]))
+                            return "capabilities: string[] expected";
+                }
                 return null;
             };
 
@@ -7585,6 +7820,17 @@ export const lingcat = $root.lingcat = (() => {
                             $util.base64.decode(object.serverPublicKey, message.serverPublicKey = $util.newBuffer($util.base64.length(object.serverPublicKey)), 0);
                         else if (object.serverPublicKey.length >= 0)
                             message.serverPublicKey = object.serverPublicKey;
+                if (object.protocolVersion != null)
+                    message.protocolVersion = object.protocolVersion >>> 0;
+                if (object.serverVersion != null)
+                    message.serverVersion = $String(object.serverVersion);
+                if (object.capabilities) {
+                    if (!$Array.isArray(object.capabilities))
+                        throw $TypeError(".lingcat.methods.HandShake_Response.capabilities: array expected");
+                    message.capabilities = $Array(object.capabilities.length);
+                    for (let i = 0; i < object.capabilities.length; ++i)
+                        message.capabilities[i] = $String(object.capabilities[i]);
+                }
                 return message;
             };
 
@@ -7605,6 +7851,8 @@ export const lingcat = $root.lingcat = (() => {
                 if (_depth > $util.recursionLimit)
                     throw $Error("max depth exceeded");
                 let object = {};
+                if (options.arrays || options.defaults)
+                    object.capabilities = [];
                 if (options.defaults) {
                     if (options.bytes === $String)
                         object.salt = "";
@@ -7634,6 +7882,15 @@ export const lingcat = $root.lingcat = (() => {
                     object.messageToBeVerify = options.bytes === $String ? $util.base64.encode(message.messageToBeVerify, 0, message.messageToBeVerify.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.messageToBeVerify) : message.messageToBeVerify;
                 if (message.serverPublicKey != null && $Object.hasOwnProperty.call(message, "serverPublicKey"))
                     object.serverPublicKey = options.bytes === $String ? $util.base64.encode(message.serverPublicKey, 0, message.serverPublicKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.serverPublicKey) : message.serverPublicKey;
+                if (message.protocolVersion != null && $Object.hasOwnProperty.call(message, "protocolVersion"))
+                    object.protocolVersion = message.protocolVersion;
+                if (message.serverVersion != null && $Object.hasOwnProperty.call(message, "serverVersion"))
+                    object.serverVersion = message.serverVersion;
+                if (message.capabilities && message.capabilities.length) {
+                    object.capabilities = $Array(message.capabilities.length);
+                    for (let j = 0; j < message.capabilities.length; ++j)
+                        object.capabilities[j] = message.capabilities[j];
+                }
                 return object;
             };
 
@@ -13581,6 +13838,7 @@ export const lingcat = $root.lingcat = (() => {
              * @property {string|null} [chatId] Send_Chat_Message_Request chatId
              * @property {string|null} [text] Send_Chat_Message_Request text
              * @property {Array.<lingcat.classes.IMessageEntity.$Properties>|null} [entities] Send_Chat_Message_Request entities
+             * @property {string|null} [clientMessageId] Send_Chat_Message_Request clientMessageId
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -13646,6 +13904,23 @@ export const lingcat = $root.lingcat = (() => {
             Send_Chat_Message_Request.prototype.entities = $util.emptyArray;
 
             /**
+             * Send_Chat_Message_Request clientMessageId.
+             * @member {string|null|undefined} clientMessageId
+             * @memberof lingcat.methods.Send_Chat_Message_Request
+             * @instance
+             */
+            Send_Chat_Message_Request.prototype.clientMessageId = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Send_Chat_Message_Request.prototype, "_clientMessageId", {
+                get: $util.oneOfGetter($oneOfFields = ["clientMessageId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
              * Creates a new Send_Chat_Message_Request instance using the specified properties.
              * @function create
              * @memberof lingcat.methods.Send_Chat_Message_Request
@@ -13686,6 +13961,8 @@ export const lingcat = $root.lingcat = (() => {
                 if (message.entities != null && message.entities.length)
                     for (let i = 0; i < message.entities.length; ++i)
                         $root.lingcat.classes.IMessageEntity.encode(message.entities[i], writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
+                if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.clientMessageId);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -13778,6 +14055,13 @@ export const lingcat = $root.lingcat = (() => {
                             message.entities.push($root.lingcat.classes.IMessageEntity.decode(reader, reader.size(), $undefined, _depth + 1));
                             continue;
                         }
+                    case 5: {
+                            if (wireType !== 2)
+                                break;
+                            message.clientMessageId = reader.stringVerify();
+                            message._clientMessageId = "clientMessageId";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -13826,6 +14110,7 @@ export const lingcat = $root.lingcat = (() => {
                     _depth = 0;
                 if (_depth > $util.recursionLimit)
                     return "max depth exceeded";
+                let properties = {};
                 if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
                     if (!$util.isString(message.accessToken))
                         return "accessToken: string expected";
@@ -13843,6 +14128,11 @@ export const lingcat = $root.lingcat = (() => {
                         if (error)
                             return "entities." + error;
                     }
+                }
+                if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId")) {
+                    properties._clientMessageId = 1;
+                    if (!$util.isString(message.clientMessageId))
+                        return "clientMessageId: string expected";
                 }
                 return null;
             };
@@ -13884,6 +14174,8 @@ export const lingcat = $root.lingcat = (() => {
                         message.entities[i] = $root.lingcat.classes.IMessageEntity.fromObject(object.entities[i], _depth + 1);
                     }
                 }
+                if (object.clientMessageId != null)
+                    message.clientMessageId = $String(object.clientMessageId);
                 return message;
             };
 
@@ -13922,6 +14214,8 @@ export const lingcat = $root.lingcat = (() => {
                     for (let j = 0; j < message.entities.length; ++j)
                         object.entities[j] = $root.lingcat.classes.IMessageEntity.toObject(message.entities[j], options, _depth + 1);
                 }
+                if (message.clientMessageId != null && $Object.hasOwnProperty.call(message, "clientMessageId"))
+                    object.clientMessageId = message.clientMessageId;
                 return object;
             };
 
@@ -14918,6 +15212,8 @@ export const lingcat = $root.lingcat = (() => {
              * Properties of a Get_Chat_Messages_Response.
              * @typedef {Object} lingcat.methods.Get_Chat_Messages_Response.$Properties
              * @property {Array.<lingcat.classes.IMessage.$Properties>|null} [messages] Get_Chat_Messages_Response messages
+             * @property {boolean|null} [hasMore] Get_Chat_Messages_Response hasMore
+             * @property {number|null} [nextCursor] Get_Chat_Messages_Response nextCursor
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -14959,6 +15255,37 @@ export const lingcat = $root.lingcat = (() => {
             Get_Chat_Messages_Response.prototype.messages = $util.emptyArray;
 
             /**
+             * Get_Chat_Messages_Response hasMore.
+             * @member {boolean|null|undefined} hasMore
+             * @memberof lingcat.methods.Get_Chat_Messages_Response
+             * @instance
+             */
+            Get_Chat_Messages_Response.prototype.hasMore = null;
+
+            /**
+             * Get_Chat_Messages_Response nextCursor.
+             * @member {number|null|undefined} nextCursor
+             * @memberof lingcat.methods.Get_Chat_Messages_Response
+             * @instance
+             */
+            Get_Chat_Messages_Response.prototype.nextCursor = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Get_Chat_Messages_Response.prototype, "_hasMore", {
+                get: $util.oneOfGetter($oneOfFields = ["hasMore"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Get_Chat_Messages_Response.prototype, "_nextCursor", {
+                get: $util.oneOfGetter($oneOfFields = ["nextCursor"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
              * Creates a new Get_Chat_Messages_Response instance using the specified properties.
              * @function create
              * @memberof lingcat.methods.Get_Chat_Messages_Response
@@ -14993,6 +15320,10 @@ export const lingcat = $root.lingcat = (() => {
                 if (message.messages != null && message.messages.length)
                     for (let i = 0; i < message.messages.length; ++i)
                         $root.lingcat.classes.IMessage.encode(message.messages[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+                if (message.hasMore != null && $Object.hasOwnProperty.call(message, "hasMore"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.hasMore);
+                if (message.nextCursor != null && $Object.hasOwnProperty.call(message, "nextCursor"))
+                    writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.nextCursor);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -15058,6 +15389,20 @@ export const lingcat = $root.lingcat = (() => {
                             message.messages.push($root.lingcat.classes.IMessage.decode(reader, reader.size(), $undefined, _depth + 1));
                             continue;
                         }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.hasMore = reader.bool();
+                            message._hasMore = "hasMore";
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            message.nextCursor = reader.uint32();
+                            message._nextCursor = "nextCursor";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -15106,6 +15451,7 @@ export const lingcat = $root.lingcat = (() => {
                     _depth = 0;
                 if (_depth > $util.recursionLimit)
                     return "max depth exceeded";
+                let properties = {};
                 if (message.messages != null && $Object.hasOwnProperty.call(message, "messages")) {
                     if (!$Array.isArray(message.messages))
                         return "messages: array expected";
@@ -15114,6 +15460,16 @@ export const lingcat = $root.lingcat = (() => {
                         if (error)
                             return "messages." + error;
                     }
+                }
+                if (message.hasMore != null && $Object.hasOwnProperty.call(message, "hasMore")) {
+                    properties._hasMore = 1;
+                    if (typeof message.hasMore !== "boolean")
+                        return "hasMore: boolean expected";
+                }
+                if (message.nextCursor != null && $Object.hasOwnProperty.call(message, "nextCursor")) {
+                    properties._nextCursor = 1;
+                    if (!$util.isInteger(message.nextCursor))
+                        return "nextCursor: integer expected";
                 }
                 return null;
             };
@@ -15146,6 +15502,10 @@ export const lingcat = $root.lingcat = (() => {
                         message.messages[i] = $root.lingcat.classes.IMessage.fromObject(object.messages[i], _depth + 1);
                     }
                 }
+                if (object.hasMore != null)
+                    message.hasMore = $Boolean(object.hasMore);
+                if (object.nextCursor != null)
+                    message.nextCursor = object.nextCursor >>> 0;
                 return message;
             };
 
@@ -15173,6 +15533,10 @@ export const lingcat = $root.lingcat = (() => {
                     for (let j = 0; j < message.messages.length; ++j)
                         object.messages[j] = $root.lingcat.classes.IMessage.toObject(message.messages[j], options, _depth + 1);
                 }
+                if (message.hasMore != null && $Object.hasOwnProperty.call(message, "hasMore"))
+                    object.hasMore = message.hasMore;
+                if (message.nextCursor != null && $Object.hasOwnProperty.call(message, "nextCursor"))
+                    object.nextCursor = message.nextCursor;
                 return object;
             };
 

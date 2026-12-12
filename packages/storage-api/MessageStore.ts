@@ -14,6 +14,7 @@ export interface IMessage {
     time: number
     entities?: IMessageEntity[]
     edited_at?: number
+    client_message_id?: string | null
 }
 
 export type NewMessage = Omit<IMessage, 'id' | 'edited_at'>

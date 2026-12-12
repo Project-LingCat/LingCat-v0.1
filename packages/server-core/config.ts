@@ -10,6 +10,10 @@ export interface LingCatServerConfig {
     port?: number
     hostname?: string
     token_secret?: string
+    /** 会话 access token 有效期（秒），仅用于设备会话流程 */
+    session_access_token_ttl_seconds?: number
+    /** refresh token 有效期（秒） */
+    refresh_token_ttl_seconds?: number
     max_file_size?: number
     /** 远程模式的 url 是独立存储服务的 HTTP(S) 地址；省略此项时使用 SQLite。 */
     message_storage?: { mode: 'embedded' } | { mode: 'remote'; url: string }
@@ -99,6 +103,8 @@ export interface OAuth2ProviderConfig {
 const default_config: LingCatServerConfig = {
     port: 3601,
     token_secret: crypto.randomBytes(16).toString('utf-8'),
+    session_access_token_ttl_seconds: 3600,
+    refresh_token_ttl_seconds: 30 * 24 * 60 * 60,
 
     site_title: '灵猫',
     base_path: '',

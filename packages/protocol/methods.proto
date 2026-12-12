@@ -20,12 +20,18 @@ message Error_Response {
 
 message HandShake_Request {
     bytes client_public_key = 1;
+    optional uint32 protocol_version = 2;
+    optional string client_version = 3;
+    repeated string capabilities = 4;
 }
 
 message HandShake_Response {
     bytes salt = 1;
     bytes message_to_be_verify = 2;
     bytes server_public_key = 3;
+    optional uint32 protocol_version = 4;
+    optional string server_version = 5;
+    repeated string capabilities = 6;
 }
 
 message Ping_Request {
@@ -123,6 +129,7 @@ message Send_Chat_Message_Request {
     string chat_id = 2; 
     string text = 3; 
     repeated lingcat.classes.IMessageEntity entities = 4;
+    optional string client_message_id = 5;
 }
 
 message Send_Chat_Message_Response {
@@ -143,6 +150,8 @@ message Get_Chat_Messages_Request {
 
 message Get_Chat_Messages_Response {
     repeated lingcat.classes.IMessage messages = 1;
+    optional bool has_more = 2;
+    optional uint32 next_cursor = 3;
 }
 
 message Query_Chat_Info_Request {

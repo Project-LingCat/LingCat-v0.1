@@ -30,6 +30,7 @@ import UploadSessionManager from './data/UploadSessionManager.ts'
 import MessageDataBase from './data/MessageDataBase.ts'
 import ConnectionRegistry from './api/ConnectionRegistry.ts'
 import MethodRegistry from './api/MethodRegistry.ts'
+import DeviceSessionDataBase from './data/DeviceSessionDataBase.ts'
 
 export default function createLingCatServer(base_data_path: string) {
     if (!fileExists(`${base_data_path}/key/`)) {
@@ -78,6 +79,8 @@ export default function createLingCatServer(base_data_path: string) {
         }
 
         pub.public_key = publicKeyHex
+        pub.protocol_version = Package.PROTOCOL_VERSION
+        pub.capabilities = ['client_message_id', 'message_paging', 'device_sessions']
 
         // 可用的 OAuth2/OIDC 登录方式 (不含任何密钥)
         pub.oauth2 = enabledProviders().map((p) => ({
@@ -410,6 +413,7 @@ export default function createLingCatServer(base_data_path: string) {
             }
             if (user_id_after_authorzied && session_id) {
                 connections.unregister(user_id_after_authorzied, session_id)
+                void DeviceSessionDataBase.touchSession(session_id).catch(console.error)
             }
         })
 
@@ -434,10 +438,9 @@ export default function createLingCatServer(base_data_path: string) {
                     switch (mPackage.method_id) {
                         // 握手请求
                         case Methods.HandShake_Request: {
+                            const handshake = LingCatProto.methods.HandShake_Request.decode(mPackage.data)
                             // 计算共享秘密
-                            const clientPublicKey = Buffer.from(
-                                LingCatProto.methods.HandShake_Request.decode(mPackage.data).clientPublicKey
-                            )
+                            const clientPublicKey = Buffer.from(handshake.clientPublicKey)
                             let sharedSecret = SecureKey.All_getSharedSecret(
                                 clientPublicKey,
                                 keyPair.privateKey
@@ -463,7 +466,10 @@ export default function createLingCatServer(base_data_path: string) {
                                         keyPair.publicKey,
                                         clientPublicKey,
                                         privateKey
-                                    )
+                                    ),
+                                    protocolVersion: handshake.protocolVersion ?? Package.PROTOCOL_VERSION,
+                                    serverVersion: versionInfo.protocol_version,
+                                    capabilities: ['client_message_id', 'message_paging', 'device_sessions'],
                                 }).finish()
                             }))
                             return
@@ -471,14 +477,14 @@ export default function createLingCatServer(base_data_path: string) {
                         case Methods.Authorize_Request: {
                             const data = LingCatProto.methods.Authorize_Request.decode(mPackage.data)
 
-                            user_id_after_authorzied = (await TokenManager.verifyAccessToken(
-                                data.accessToken
-                            )).user_id
+                            const token = await TokenManager.verifyAccessToken(data.accessToken)
+                            user_id_after_authorzied = token.user_id
 
                             if (data.sessionId == null || data.sessionId?.trim() == '')
                                 return sendError(sendPackage, mPackage.method_id, 'Session id should be provided')
                             session_id = data.sessionId
 
+                            await DeviceSessionDataBase.createOrUpdateSession(session_id, user_id_after_authorzied, token.device_id)
                             connections.register(user_id_after_authorzied, session_id, sendPackage)
 
                             sendPackage(Package.encode({

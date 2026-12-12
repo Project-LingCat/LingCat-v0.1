@@ -1,4 +1,4 @@
-import * as $protobuf from "protobufjs/minimal.js";
+import * as $protobuf from "protobufjs";
 import Long = require("long");
 
 /** Namespace lingcat. */
@@ -1433,6 +1433,9 @@ export namespace lingcat {
             /** IMessage editedAt. */
             editedAt?: (number|Long|null);
 
+            /** IMessage clientMessageId. */
+            clientMessageId?: (string|null);
+
             /**
              * Creates a new IMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -1540,6 +1543,9 @@ export namespace lingcat {
 
                 /** IMessage editedAt */
                 editedAt?: (number|Long|null);
+
+                /** IMessage clientMessageId */
+                clientMessageId?: (string|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -2361,6 +2367,15 @@ export namespace lingcat {
             /** HandShake_Request clientPublicKey. */
             clientPublicKey: Uint8Array;
 
+            /** HandShake_Request protocolVersion. */
+            protocolVersion?: (number|null);
+
+            /** HandShake_Request clientVersion. */
+            clientVersion?: (string|null);
+
+            /** HandShake_Request capabilities. */
+            capabilities: string[];
+
             /**
              * Creates a new HandShake_Request instance using the specified properties.
              * @param [properties] Properties to set
@@ -2448,6 +2463,15 @@ export namespace lingcat {
                 /** HandShake_Request clientPublicKey */
                 clientPublicKey?: (Uint8Array|null);
 
+                /** HandShake_Request protocolVersion */
+                protocolVersion?: (number|null);
+
+                /** HandShake_Request clientVersion */
+                clientVersion?: (string|null);
+
+                /** HandShake_Request capabilities */
+                capabilities?: (string[]|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
@@ -2483,6 +2507,15 @@ export namespace lingcat {
 
             /** HandShake_Response serverPublicKey. */
             serverPublicKey: Uint8Array;
+
+            /** HandShake_Response protocolVersion. */
+            protocolVersion?: (number|null);
+
+            /** HandShake_Response serverVersion. */
+            serverVersion?: (string|null);
+
+            /** HandShake_Response capabilities. */
+            capabilities: string[];
 
             /**
              * Creates a new HandShake_Response instance using the specified properties.
@@ -2576,6 +2609,15 @@ export namespace lingcat {
 
                 /** HandShake_Response serverPublicKey */
                 serverPublicKey?: (Uint8Array|null);
+
+                /** HandShake_Response protocolVersion */
+                protocolVersion?: (number|null);
+
+                /** HandShake_Response serverVersion */
+                serverVersion?: (string|null);
+
+                /** HandShake_Response capabilities */
+                capabilities?: (string[]|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -5028,6 +5070,9 @@ export namespace lingcat {
             /** Send_Chat_Message_Request entities. */
             entities: lingcat.classes.IMessageEntity.$Properties[];
 
+            /** Send_Chat_Message_Request clientMessageId. */
+            clientMessageId?: (string|null);
+
             /**
              * Creates a new Send_Chat_Message_Request instance using the specified properties.
              * @param [properties] Properties to set
@@ -5123,6 +5168,9 @@ export namespace lingcat {
 
                 /** Send_Chat_Message_Request entities */
                 entities?: (lingcat.classes.IMessageEntity.$Properties[]|null);
+
+                /** Send_Chat_Message_Request clientMessageId */
+                clientMessageId?: (string|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -5529,6 +5577,12 @@ export namespace lingcat {
             /** Get_Chat_Messages_Response messages. */
             messages: lingcat.classes.IMessage.$Properties[];
 
+            /** Get_Chat_Messages_Response hasMore. */
+            hasMore?: (boolean|null);
+
+            /** Get_Chat_Messages_Response nextCursor. */
+            nextCursor?: (number|null);
+
             /**
              * Creates a new Get_Chat_Messages_Response instance using the specified properties.
              * @param [properties] Properties to set
@@ -5615,6 +5669,12 @@ export namespace lingcat {
 
                 /** Get_Chat_Messages_Response messages */
                 messages?: (lingcat.classes.IMessage.$Properties[]|null);
+
+                /** Get_Chat_Messages_Response hasMore */
+                hasMore?: (boolean|null);
+
+                /** Get_Chat_Messages_Response nextCursor */
+                nextCursor?: (number|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];

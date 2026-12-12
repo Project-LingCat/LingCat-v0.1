@@ -138,6 +138,7 @@ message IMessage {
     uint64 time = 6;
     repeated IMessageEntity entities = 7;
     optional uint64 edited_at = 8;
+    optional string client_message_id = 9;
 }
 
 message IUserRemark {

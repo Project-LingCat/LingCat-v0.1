@@ -29,7 +29,8 @@ export default class SqliteMessageStore implements MessageStore {
             row.sender_user_id === (message.sender_user_id ?? null) &&
             !!row.system === !!message.system &&
             row.text === message.text &&
-            row.entities === expectedEntities
+            row.entities === expectedEntities &&
+            (row.client_message_id ?? null) === (message.client_message_id ?? null)
 
         try {
             return await db.transaction(async (trx) => {
@@ -40,13 +41,14 @@ export default class SqliteMessageStore implements MessageStore {
                 }
 
                 const rows: any = await trx.raw(
-                    `INSERT INTO ${tableName} (chat_id, id, request_key, sender_user_id, system, text, entities, time)
-                     SELECT ?, COALESCE(MAX(id), 0) + 1, ?, ?, ?, ?, ?, ?
+                    `INSERT INTO ${tableName} (chat_id, id, request_key, client_message_id, sender_user_id, system, text, entities, time)
+                     SELECT ?, COALESCE(MAX(id), 0) + 1, ?, ?, ?, ?, ?, ?, ?
                      FROM ${tableName} WHERE chat_id = ?
                      RETURNING id`,
                     [
                         message.chat_id,
                         requestId,
+                        message.client_message_id ?? null,
                         message.sender_user_id ?? null,
                         message.system ? 1 : 0,
                         message.text,

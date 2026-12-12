@@ -13,6 +13,7 @@ const fingerprint = (message: NewMessage) => createHash('sha256').update(JSON.st
     system: message.system ?? false,
     text: message.text,
     entities: message.entities ?? [],
+    client_message_id: message.client_message_id ?? null,
 })).digest('hex')
 
 export class JournalMessageStore implements MessageStore {
@@ -108,6 +109,7 @@ export class JournalMessageStore implements MessageStore {
         checkEntities(input.entities)
         const message: NewMessage = { chat_id: input.chat_id, text: input.text, time: input.time,
             sender_user_id: input.sender_user_id ?? null, system: input.system ?? false,
+            client_message_id: input.client_message_id ?? null,
             entities: (input.entities ?? []).map(({ type, offset, length, data }) => ({ type, offset, length, data })) }
         return this.write(async () => {
             const previous = this.requests.get(message.chat_id)?.get(requestId)

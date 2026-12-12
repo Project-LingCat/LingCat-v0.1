@@ -15,6 +15,10 @@ export default class LingCatClient {
     lastPingRtt: number | null = null
     /** 最近一次收到任意服务端消息的时间, 用于诊断“最后同步” */
     lastMessageAt: number | null = null
+    /** 握手协商后的协议版本 */
+    protocolVersion: number | null = null
+    /** 服务端声明的能力列表 */
+    serverCapabilities: string[] = []
     /** 自动重连次数 (页面会话内累计) */
     reconnectCount = 0
     private lastPingSentAt = 0
@@ -221,6 +225,9 @@ export default class LingCatClient {
                 flags: 0,
                 data: LingCatProto.methods.HandShake_Request.encode({
                     clientPublicKey: keyPair.publicKey,
+                    protocolVersion: Package.PROTOCOL_VERSION,
+                    clientVersion: '',
+                    capabilities: ['client_message_id'],
                 }).finish()
             }).toBuffer())
 
@@ -247,6 +254,8 @@ export default class LingCatClient {
                     switch (mPackage.method_id) {
                         case Methods.HandShake_Response: {
                             const res = LingCatProto.methods.HandShake_Response.decode(mPackage.data)
+                            this.protocolVersion = res.protocolVersion ?? Package.PROTOCOL_VERSION
+                            this.serverCapabilities = res.capabilities ?? []
 
                             const verified = SecureKey.Client_checkSignedMessage(
                                 res.messageToBeVerify,

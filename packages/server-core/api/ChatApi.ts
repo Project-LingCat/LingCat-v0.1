@@ -103,14 +103,19 @@ export default class ChatApi {
                 const time = Date.now()
 
                 const entities = (data.entities ?? []).map(protoEntityToIMessageEntity)
+                const clientMessageId = data.clientMessageId?.trim() || undefined
+                const requestKey = clientMessageId
+                    ? user_id + ':client:' + clientMessageId
+                    : requestKeyFor(user_id, mPackage.request_id)
 
                 const result = await MessageDataBase.addMessageResult({
                     text: data.text,
                     chat_id: data.chatId,
                     sender_user_id: user_id,
                     entities,
+                    client_message_id: clientMessageId,
                     time,
-                }, requestKeyFor(user_id, mPackage.request_id))
+                }, requestKey)
                 const msg_id = result.id
 
                 // 重试同一个请求时只返回原消息，不再广播一次
@@ -128,6 +133,7 @@ export default class ChatApi {
                                     time,
                                     id: msg_id,
                                     entities,
+                                    clientMessageId,
                                 }
                             }).finish()
                         }))
@@ -265,17 +271,20 @@ export default class ChatApi {
                 if (!await UserChatLinker.isUserChatLinked(user_id, data.chatId))
                     return sendError(sendPackage, mPackage.method_id, "用户不属于此对话", Code.Forbidden)
 
+                const limit = data.limit || 20
                 const msgs = await MessageDataBase.getMessages(data.chatId, {
                     after: data.after!,
                     before: data.before!,
-                    limit: data.limit || undefined,
+                    limit: limit + 1,
                 })
+                const hasMore = msgs.length > limit
+                const page = data.before != null ? msgs.slice(msgs.length - limit) : msgs.slice(0, limit)
 
                 sendPackage(Package.encode({
                     method_id: Methods.Get_Chat_Messages_Response,
                     flags: 0,
                     data: LingCatProto.methods.Get_Chat_Messages_Response.encode({
-                        messages: msgs.map((v) => ({
+                        messages: page.map((v) => ({
                             id: v.id,
                             chatId: v.chat_id,
                             senderUserId: v.sender_user_id,
@@ -284,7 +293,10 @@ export default class ChatApi {
                             system: v.system,
                             entities: v.entities ?? [],
                             editedAt: v.edited_at,
-                        }))
+                            clientMessageId: v.client_message_id,
+                        })),
+                        hasMore,
+                        nextCursor: page.length ? page[page.length - 1].id : undefined,
                     }).finish()
                 }))
                 break

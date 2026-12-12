@@ -82,10 +82,13 @@ test('database migrations create the baseline and backfill legacy chat data', as
             });
 
             const [, applied] = await runMigrations();
-            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts']);
+            assert.deepEqual(applied, ['001_baseline.ts', '002_chat_members.ts', '003_message_request_key.ts', '004_device_sessions.ts', '005_client_message_id.ts']);
             assert.equal(await db.schema.hasTable('ChatMembers'), true);
             assert.equal(await db.schema.hasColumn('Meetings', 'last_active_at'), true);
             assert.equal(await db.schema.hasColumn('Messages', 'request_key'), true);
+            assert.equal(await db.schema.hasColumn('Messages', 'client_message_id'), true);
+            assert.equal(await db.schema.hasTable('DeviceSessions'), true);
+            assert.equal(await db.schema.hasTable('RefreshTokens'), true);
 
             const members = await db('ChatMembers').orderBy(['chat_id', 'user_id']);
             assert.equal(members.length, 5);
