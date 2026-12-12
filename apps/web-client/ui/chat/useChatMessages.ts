@@ -35,6 +35,30 @@ export function useChatMessages({
     const loadingOlderRef = React.useRef(false)
     const loadingNewerRef = React.useRef(false)
     const hasOlderRef = React.useRef(true)
+    const lastMarkedReadRef = React.useRef(0)
+
+    React.useEffect(() => {
+        lastMarkedReadRef.current = 0
+    }, [chatId])
+
+    const markRead = React.useCallback((messageId?: number) => {
+        const ids = useChatMessageStore.getState().sortedIds
+        const latest = messageId ?? ids[ids.length - 1]
+        if (!latest || latest <= lastMarkedReadRef.current) return
+        lastMarkedReadRef.current = latest
+        try {
+            const { client, token } = requireClient()
+            void ChatApi.markChatRead(client, {
+                access_token: token,
+                chat_id: chatId,
+                message_id: latest,
+            }).catch(() => {
+                if (lastMarkedReadRef.current === latest) lastMarkedReadRef.current = 0
+            })
+        } catch {
+            if (lastMarkedReadRef.current === latest) lastMarkedReadRef.current = 0
+        }
+    }, [chatId])
 
     // 用 ref 拿最新的 onNewMessage，避免它变化时重订阅 WebSocket
     const onNewMessageRef = React.useRef(onNewMessage)
@@ -64,13 +88,7 @@ export function useChatMessages({
                 hasOlderRef.current = page.hasMore
                 useChatMessageStore.getState().initMessages(page.messages)
                 const latest = page.messages[page.messages.length - 1]
-                if (latest) {
-                    void ChatApi.markChatRead(client, {
-                        access_token: token,
-                        chat_id: chatId,
-                        message_id: latest.id,
-                    }).catch(() => {})
-                }
+                if (latest) markRead(latest.id)
             } catch (e) {
                 if (!cancelled) tipError(e, '拉取消息失败')
             } finally {
@@ -82,7 +100,7 @@ export function useChatMessages({
         return () => {
             cancelled = true
         }
-    }, [chatId, isMember])
+    }, [chatId, isMember, markRead])
 
     // ============================================================
     //  WebSocket：编辑事件 + 新消息
@@ -142,12 +160,6 @@ export function useChatMessages({
                         data: e.data ?? undefined,
                     })),
                 }])
-                const latestId = raw.id!
-                void ChatApi.markChatRead(client, {
-                    access_token: requireClient().token,
-                    chat_id: chatId,
-                    message_id: latestId,
-                }).catch(() => {})
                 onNewMessageRef.current?.()
             }
         }
@@ -208,5 +220,5 @@ export function useChatMessages({
         }
     }, [chatId, isMember])
 
-    return { sortedIds, firstItemIndex, loadOlder, loadNewer, loading }
+    return { sortedIds, firstItemIndex, loadOlder, loadNewer, loading, markRead }
 }

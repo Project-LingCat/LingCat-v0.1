@@ -18,8 +18,6 @@ import { ChatApi } from 'lingcat-client-protocol'
 import ClientManager from '../../ClientManager.ts'
 
 /** 判断是否需要在 msg 上方显示时间分隔条 */
-// 距底部多少像素内才跟随新消息 (太大导致小幅上滑也被拉回底部)
-const BOTTOM_REENABLE_PX = 16
 
 const ListFooter = () => <div style={{ height: '12px', flexShrink: 0 }} />
 
@@ -79,42 +77,23 @@ export function MessageList({
     onRecall,
 }: MessageListProps) {
     const virtuosoRef = React.useRef<VirtuosoHandle>(null)
-    const containerRef = React.useRef<HTMLDivElement>(null)
-    const isAtBottomRef = React.useRef(true)
-    const followBottomRef = React.useRef(true)
-    const scrollIntentRef = React.useRef<'up' | 'down' | null>(null)
+    const atBottomRef = React.useRef(true)
     const newMessageIdsRef = React.useRef<Set<number>>(new Set())
     const jumpVersionRef = React.useRef(0)
-    const returningToBottomRef = React.useRef(false)
-    const [initialScrollDone, setInitialScrollDone] = React.useState(false)
-    const [awayFromBottom, setAwayFromBottom] = React.useState(false)
+    const [atBottom, setAtBottom] = React.useState(true)
     const [unreadCount, setUnreadCount] = React.useState(0)
 
-    // 切对话时重置
+    // 切对话时重置滚动状态。
     React.useEffect(() => {
-        setInitialScrollDone(false)
-        isAtBottomRef.current = true
-        followBottomRef.current = true
-        scrollIntentRef.current = null
+        atBottomRef.current = true
         newMessageIdsRef.current = new Set()
-        setAwayFromBottom(false)
+        setAtBottom(true)
         setUnreadCount(0)
-        returningToBottomRef.current = false
         return () => { jumpVersionRef.current++ }
     }, [chatId])
 
-    const scrollToBottom = React.useCallback((behavior: 'auto' | 'smooth' = 'auto') => {
-        if (!followBottomRef.current) return
-        // Virtuoso 的 scrollToIndex('LAST') 偶尔会差一截 (输入框/横幅高度在首帧后才确定),
-        // 直接操作 scroller 兜底, 保证真正贴底
-        const el = containerRef.current?.querySelector('[data-virtuoso-scroller="true"]') as HTMLElement | null
-        if (el) {
-            if (behavior === 'smooth') el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
-            else el.scrollTop = el.scrollHeight
-        }
-    }, [])
-
-    // 新消息到达时，记录 id 用于入场动画，并在跟随开关开启时贴底
+    // 新消息到达时记录 id 用于入场动画；不在底部时只增加悬浮未读数。
+    // 贴底交给 Virtuoso 的 followOutput，避免手动改 scrollTop 与虚拟列表测量互相打架。
     const handleNewMessage = React.useCallback(() => {
         const ids = useChatMessageStore.getState().sortedIds
         const seq = ids[ids.length - 1]
@@ -122,149 +101,22 @@ export function MessageList({
             newMessageIdsRef.current.add(seq)
             window.setTimeout(() => newMessageIdsRef.current.delete(seq), 600)
         }
-        if (!followBottomRef.current) {
-            setUnreadCount(count => count + 1)
-            setAwayFromBottom(true)
-            return
-        }
-        const pin = () => {
-            if (!followBottomRef.current) return
-            const el = containerRef.current?.querySelector('[data-virtuoso-scroller="true"]') as HTMLElement | null
-            if (el) el.scrollTop = el.scrollHeight
-        }
-        requestAnimationFrame(pin)
-        // 消息/图片高度可能在下一帧才稳定, 再补一次
-        window.setTimeout(() => {
-            if (followBottomRef.current) pin()
-        }, 120)
+        if (!atBottomRef.current) setUnreadCount(count => count + 1)
     }, [])
 
-    const { sortedIds, firstItemIndex, loadOlder, loadNewer, loading } = useChatMessages({
+    const { sortedIds, firstItemIndex, loadOlder, loadNewer, loading, markRead } = useChatMessages({
         chatId,
         isMember,
         onNewMessage: handleNewMessage,
     })
 
-    // 首屏/切会话: 输入框、会议横幅高度在首帧后才确定, 再贴一次底
     const hasMessages = sortedIds.length > 0
+    const latestId = hasMessages ? sortedIds[sortedIds.length - 1] : undefined
+
+    // 底部才回执已读。首屏、收到新消息、用户回到底部都会走这里。
     React.useEffect(() => {
-        if (!hasMessages) return
-        const timers = [
-            window.setTimeout(() => scrollToBottom('auto'), 50),
-            window.setTimeout(() => scrollToBottom('auto'), 300),
-        ]
-        return () => timers.forEach((t) => window.clearTimeout(t))
-    }, [chatId, hasMessages, scrollToBottom])
-
-    // 跟随开关: 只有用户主动上滑 (滚轮/触摸/键盘/拖拽) 才关闭;
-    // 程序滚动、Virtuoso 追加消息后的中间调整、内容增高都不会关闭, 避免误判后不贴底
-    React.useEffect(() => {
-        if (!hasMessages) return
-        const container = containerRef.current
-        const sc = container?.querySelector('[data-virtuoso-scroller="true"]') as HTMLElement | null
-        if (!sc) return
-
-        let pointerDown = false
-        let lastTop = sc.scrollTop
-        let touchY: number | null = null
-        // 以用户的滚动方向为准。虚拟列表测量/补偿高度也会触发 scroll，
-        // 不能仅因暂时靠近底部就重新开启跟随，否则上滑会被拉回去。
-
-        const stopFollow = () => {
-            returningToBottomRef.current = false
-            scrollIntentRef.current = 'up'
-            followBottomRef.current = false
-        }
-        const resumeFollow = () => {
-            scrollIntentRef.current = 'down'
-            if (sc.scrollHeight - sc.clientHeight - sc.scrollTop <= BOTTOM_REENABLE_PX) {
-                followBottomRef.current = true
-            }
-        }
-        const onScroll = () => {
-            const distance = sc.scrollHeight - sc.clientHeight - sc.scrollTop
-            isAtBottomRef.current = distance < 3
-            if (pointerDown) {
-                if (sc.scrollTop < lastTop) stopFollow()
-                else if (sc.scrollTop > lastTop) scrollIntentRef.current = 'down'
-            }
-            if (scrollIntentRef.current === 'down' && distance <= BOTTOM_REENABLE_PX) {
-                followBottomRef.current = true
-            }
-            if (distance <= BOTTOM_REENABLE_PX) returningToBottomRef.current = false
-            setAwayFromBottom(!returningToBottomRef.current && (distance > BOTTOM_REENABLE_PX || (!followBottomRef.current && distance > 0)))
-            if (followBottomRef.current && distance <= BOTTOM_REENABLE_PX) setUnreadCount(0)
-            lastTop = sc.scrollTop
-        }
-        const onWheel = (e: WheelEvent) => {
-            if (e.deltaY < 0) stopFollow()
-            else if (e.deltaY > 0) resumeFollow()
-        }
-        const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0]?.clientY ?? null }
-        const onTouchMove = (e: TouchEvent) => {
-            const y = e.touches[0]?.clientY
-            if (touchY != null && y != null) {
-                if (y > touchY) stopFollow()
-                else if (y < touchY) resumeFollow()
-            }
-            touchY = y ?? null
-        }
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') stopFollow()
-            else if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'End') resumeFollow()
-        }
-        const onPointerDown = (e: PointerEvent) => {
-            // 触摸方向由 touchmove 判断，避免高度补偿被误认为手指向下滚动。
-            pointerDown = e.pointerType === 'mouse' && e.target === sc
-            lastTop = sc.scrollTop
-        }
-        const onPointerUp = () => { pointerDown = false }
-
-        sc.addEventListener('scroll', onScroll, { passive: true })
-        sc.addEventListener('wheel', onWheel, { passive: true })
-        sc.addEventListener('touchstart', onTouchStart, { passive: true })
-        sc.addEventListener('touchmove', onTouchMove, { passive: true })
-        sc.addEventListener('keydown', onKeyDown)
-        sc.addEventListener('pointerdown', onPointerDown)
-        window.addEventListener('pointerup', onPointerUp)
-        window.addEventListener('pointercancel', onPointerUp)
-        onScroll()
-        return () => {
-            sc.removeEventListener('scroll', onScroll)
-            sc.removeEventListener('wheel', onWheel)
-            sc.removeEventListener('touchstart', onTouchStart)
-            sc.removeEventListener('touchmove', onTouchMove)
-            sc.removeEventListener('keydown', onKeyDown)
-            sc.removeEventListener('pointerdown', onPointerDown)
-            window.removeEventListener('pointerup', onPointerUp)
-            window.removeEventListener('pointercancel', onPointerUp)
-        }
-    }, [chatId, hasMessages])
-
-    // 容器/内容高度变化 (输入框 autosize / 横幅 / 新消息 / 图片加载) 时保持贴底
-    React.useEffect(() => {
-        if (!hasMessages) return
-        const container = containerRef.current
-        if (!container) return
-        let raf = 0
-        const pin = () => {
-            if (!followBottomRef.current) return
-            cancelAnimationFrame(raf)
-            raf = requestAnimationFrame(() => {
-                if (!followBottomRef.current) return
-                const el = container.querySelector('[data-virtuoso-scroller="true"]') as HTMLElement | null
-                if (el) el.scrollTop = el.scrollHeight
-            })
-        }
-        const ro = new ResizeObserver(pin)
-        ro.observe(container)
-        const list = container.querySelector('[data-testid="virtuoso-item-list"]')
-        if (list) ro.observe(list)
-        return () => {
-            ro.disconnect()
-            cancelAnimationFrame(raf)
-        }
-    }, [chatId, hasMessages])
+        if (atBottom && latestId != null) markRead(latestId)
+    }, [atBottom, latestId, markRead])
 
     // ============================================================
     //  跳转定位（响应 store 的 scrollToSeqRequest）
@@ -273,9 +125,8 @@ export function MessageList({
 
     React.useEffect(() => {
         if (scrollToSeqRequest == null) return
-        returningToBottomRef.current = false
-        followBottomRef.current = false
-        scrollIntentRef.current = null
+        atBottomRef.current = false
+        setAtBottom(false)
         const seq = scrollToSeqRequest
         const jumpVersion = ++jumpVersionRef.current
         useChatMessageStore.getState().clearScrollToSeqRequest()
@@ -321,7 +172,6 @@ export function MessageList({
                     return
                 }
 
-                setInitialScrollDone(false)
                 useChatMessageStore.getState().initMessages(unique, seq)
 
                 requestAnimationFrame(() => {
@@ -352,11 +202,14 @@ export function MessageList({
         if (atTop) loadOlder()
     }, [loadOlder])
 
-    const atBottomStateChange = React.useCallback((atBottom: boolean) => {
-        isAtBottomRef.current = atBottom
-        if (atBottom && !initialScrollDone) setInitialScrollDone(true)
-        if (atBottom) loadNewer()   // 滚到底时顺便拉一次"更新"
-    }, [initialScrollDone, loadNewer])
+    const atBottomStateChange = React.useCallback((bottom: boolean) => {
+        atBottomRef.current = bottom
+        setAtBottom(bottom)
+        if (bottom) {
+            setUnreadCount(0)
+            loadNewer()   // 滚到底时顺便拉一次"更新"
+        }
+    }, [loadNewer])
 
     // ============================================================
     //  itemContent（稳定引用，避免 Virtuoso 反复重建）
@@ -480,7 +333,7 @@ export function MessageList({
     if (!isMember) return null
 
     return (
-        <MessageContainer ref={containerRef} style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+        <MessageContainer style={{ flex: 1, minHeight: 0, position: 'relative' }}>
             {sortedIds.length > 0 && (
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -495,10 +348,9 @@ export function MessageList({
                     data={sortedIds}
                     firstItemIndex={firstItemIndex}
                     initialTopMostItemIndex={{ index: 'LAST', align: 'end' }}
-                    // 统一由 followBottomRef 控制贴底，避免 Virtuoso 延迟的尺寸补偿打断引用跳转。
-                    followOutput={false}
+                    followOutput={(bottom) => bottom ? 'auto' : false}
                     atTopThreshold={300}
-                    atBottomThreshold={0}
+                    atBottomThreshold={24}
                     atTopStateChange={atTopStateChange}
                     atBottomStateChange={atBottomStateChange}
                     computeItemKey={(_, seq) => seq}
@@ -509,19 +361,15 @@ export function MessageList({
                 </motion.div>
             )}
             <AnimatePresence>
-                {(awayFromBottom || unreadCount > 0) && <motion.div key="back-to-bottom"
+                {(!atBottom || unreadCount > 0) && <motion.div key="back-to-bottom"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     transition={{ duration: 0.16 }} style={{ position: 'absolute', right: '16px', bottom: '16px', zIndex: 3 }}>
                     <button type="button" className="lingcat-back-to-bottom" title="回到底部"
                         aria-label={unreadCount > 0 ? `${unreadCount} 条新消息，回到底部` : '回到底部'}
                         onClick={() => {
                             jumpVersionRef.current++
-                            returningToBottomRef.current = true
-                            followBottomRef.current = true
-                            scrollIntentRef.current = 'down'
                             setUnreadCount(0)
-                            setAwayFromBottom(false)
-                            virtuosoRef.current?.scrollToIndex({ index: 'LAST', align: 'end', behavior: 'auto' })
+                            virtuosoRef.current?.scrollToIndex({ index: 'LAST', align: 'end', behavior: 'smooth' })
                         }}>
                         <mdui-icon name="arrow_downward" aria-hidden="true" />
                     </button>
