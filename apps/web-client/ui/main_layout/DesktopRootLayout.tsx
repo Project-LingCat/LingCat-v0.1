@@ -18,8 +18,8 @@ export function NavBadge({ count }: { count?: number }) {
     return (
         <span style={{
             position: 'absolute',
-            top: -5,
-            right: -10,
+            top: -2,
+            right: -4,
             minWidth: 15,
             height: 15,
             padding: '0 4px',

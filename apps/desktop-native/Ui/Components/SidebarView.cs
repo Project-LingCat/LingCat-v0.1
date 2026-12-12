@@ -105,7 +105,8 @@ internal sealed class SidebarView
 
         return new StackPanel().Spacing(4).Margin(0, 12, 0, 0).HorizontalAlignment(HorizontalAlignment.Center)
             .Children(ActionButton("ic_add.svg", "打开对话", () => OpenChatRequested?.Invoke()),
-                ActionButton("ic_search.svg", "搜索对话", () => SearchChatsRequested?.Invoke()));
+                ActionButton("ic_search.svg", "搜索对话", () => SearchChatsRequested?.Invoke()),
+                CreateNotificationNavItem());
     }
 
     private StackPanel BuildNavigation()
@@ -116,8 +117,7 @@ internal sealed class SidebarView
             .HorizontalAlignment(HorizontalAlignment.Center)
             .Children(
                 CreateNavItem("ic_chats.svg", "全部对话", ChatListScope.All),
-                CreateNavItem("ic_favourited.svg", "收藏对话", ChatListScope.Favourites),
-                CreateNotificationNavItem());
+                CreateNavItem("ic_favourited.svg", "收藏对话", ChatListScope.Favourites));
     }
 
     private MaterialIconButton CreateNotificationNavItem()
