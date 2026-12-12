@@ -43,6 +43,8 @@ import lingcat.methods.Methods.Receive_Chat_Message_Event
 import lingcat.protocol.Methods
 import org.json.JSONArray
 import org.json.JSONObject
+import lingcat.client_protocol.MessageApi
+import lingcat.client_protocol.GroupApi
 
 enum class SendStatus { SENDING, FAILED }
 
@@ -197,7 +199,7 @@ class ChatViewModel : ViewModel() {
                     val chatId = currentChatId ?: return@launch
 
                     val members = withContext(Dispatchers.IO) {
-                        ChatApi.getChatMembers(client, token, chatId)
+                        GroupApi.getChatMembers(client, token, chatId)
                     }
                     _uiState.value = _uiState.value.copy(chatMembers = members)
                 } catch (e: Exception) {
@@ -408,7 +410,7 @@ class ChatViewModel : ViewModel() {
      * 尝试加入当前对话。
      *
      * 服务器当前只支持「允许直接加入 / 不允许加入」两种，后续如果做验证问题或是审批制，
-     * 只要把 [ChatApi.joinChat] 的 answer 参数与 pendingApproval 分支补上即可。
+     * 只要把 [GroupApi.joinChat] 的 answer 参数与 pendingApproval 分支补上即可。
      */
     fun joinChat() {
         val chatId = currentChatId ?: return
@@ -425,7 +427,7 @@ class ChatViewModel : ViewModel() {
                     ?: throw UiTextException(uiText(R.string.error_not_signed_in))
 
                 val result = withContext(Dispatchers.IO) {
-                    ChatApi.joinChat(client, token, chatId, null)
+                    GroupApi.joinChat(client, token, chatId, null)
                 }
 
                 if (result.pendingApproval) {
@@ -714,7 +716,7 @@ class ChatViewModel : ViewModel() {
 
                 // 3. 发起网络请求
                 val remotePage = withContext(Dispatchers.IO) {
-                    ChatApi.getChatMessagesPage(client, token, chatId, null, null, 50)
+                    MessageApi.getChatMessagesPage(client, token, chatId, null, null, 50)
                 }
                 val reversedRemote = remotePage.messages.reversed()
 
@@ -814,7 +816,7 @@ class ChatViewModel : ViewModel() {
             val chatId = currentChatId ?: return null
 
             val fetched = withContext(Dispatchers.IO) {
-                ChatApi.getChatMessages(client, token, chatId, targetId + 1, targetId - 1, 1)
+                MessageApi.getChatMessages(client, token, chatId, targetId + 1, targetId - 1, 1)
             }
             val targetMsg = fetched.find { it.id == targetId }
 
@@ -879,7 +881,7 @@ class ChatViewModel : ViewModel() {
                     val token = LingCatClientManager.currentToken ?: throw UiTextException(uiText(R.string.error_not_signed_in))
 
                     val remoteNewer = withContext(Dispatchers.IO) {
-                        ChatApi.getChatMessages(client, token, chatId, null, newestMsgInList.id, 50)
+                        MessageApi.getChatMessages(client, token, chatId, null, newestMsgInList.id, 50)
                     }
 
                     if (remoteNewer.isNotEmpty()) {
@@ -957,7 +959,7 @@ class ChatViewModel : ViewModel() {
                 } else {
                     // 2. 本地断层或没数据，走网络
                     val olderPage = withContext(Dispatchers.IO) {
-                        ChatApi.getChatMessagesPage(client, token, chatId, oldestMsgId, null, 50)
+                        MessageApi.getChatMessagesPage(client, token, chatId, oldestMsgId, null, 50)
                     }
                     val olderMessages = olderPage.messages
 
@@ -1002,7 +1004,7 @@ class ChatViewModel : ViewModel() {
             val chatId = currentChatId ?: return false
 
             val contextMessages = withContext(Dispatchers.IO) {
-                ChatApi.getChatMessages(client, token, chatId, targetMsgId + 50, targetMsgId - 1, 50)
+                MessageApi.getChatMessages(client, token, chatId, targetMsgId + 50, targetMsgId - 1, 50)
             }
 
             if (contextMessages.isNotEmpty()) {
@@ -1289,7 +1291,7 @@ class ChatViewModel : ViewModel() {
                 if (editingMsgId != null) {
                     // ★ 修复 2：走编辑接口
                     withContext(Dispatchers.IO) {
-                        ChatApi.editChatMessage(client, token, chatId, editingMsgId, finalText, finalEntities)
+                        MessageApi.editChatMessage(client, token, chatId, editingMsgId, finalText, finalEntities)
                     }
                     // 编辑成功，不需要在本地插入消息，因为 WS 会推回 Message_Edited_Event
                     withContext(Dispatchers.Main) {
@@ -1304,7 +1306,7 @@ class ChatViewModel : ViewModel() {
                 } else if (tempId != null) {
                     // ★ 修复 3：走新建消息接口
                     val newMsgId = withContext(Dispatchers.IO) {
-                        ChatApi.sendChatMessage(client, token, chatId, finalText, finalEntities, UUID.randomUUID().toString())
+                        MessageApi.sendChatMessage(client, token, chatId, finalText, finalEntities, UUID.randomUUID().toString())
                     }
 
                     withContext(Dispatchers.Main) {

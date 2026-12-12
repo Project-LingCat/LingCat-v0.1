@@ -33,7 +33,7 @@ internal static class ChatDiscoveryDialog
                 {
                     var join = new FilledButton().Content("加入对话");
                     join.Click += () => dialog.Run("正在加入...", "加入对话失败", () =>
-                        ChatApi.JoinChatAsync(auth.Client, new(auth.Stored.Token, chat.Id)), result =>
+                        GroupApi.JoinChatAsync(auth.Client, new(auth.Stored.Token, chat.Id)), result =>
                         {
                             if (result.PendingApproval)
                             {

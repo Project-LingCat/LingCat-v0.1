@@ -34,6 +34,7 @@ import lingcat.methods.Methods.Meeting_Title_Changed_Event
 import lingcat.protocol.Methods
 import android.app.Activity
 import android.content.Intent
+import lingcat.client_protocol.GroupApi
 
 enum class MeetingPhase { IDLE, CONNECTING, CONNECTED, ERROR }
 
@@ -248,7 +249,7 @@ object MeetingManager {
                 // 调用 ChatApi 获取管理员列表
                 // 注意：根据你的 Java SDK 定义，方法名或返回值可能略有不同
                 // 假设返回的是一个包含 id, role, permissions 的对象列表
-                val admins = ChatApi.getChatAdmins(client, token, chatId)
+                val admins = GroupApi.getChatAdmins(client, token, chatId)
                 val myUserId = LingCatClientManager.currentUserId
                 
                 // 查找自己是否在管理员列表中

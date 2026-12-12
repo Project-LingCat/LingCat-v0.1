@@ -20,6 +20,7 @@ import lingcat.client_protocol.ChatApi
 import lingcat.client_protocol.MessageParser
 import org.json.JSONArray
 import org.json.JSONObject
+import lingcat.client_protocol.MessageApi
 
 class ReplyReceiver : BroadcastReceiver() {
     private val TAG = "ReplyReceiver"
@@ -145,7 +146,7 @@ class ReplyReceiver : BroadcastReceiver() {
                 }
 
                 // 3. 发送
-                ChatApi.sendChatMessage(client, token, chatId, finalText, finalEntities, UUID.randomUUID().toString())
+                MessageApi.sendChatMessage(client, token, chatId, finalText, finalEntities, UUID.randomUUID().toString())
                 Log.d(TAG, "Notification reply sent successfully")
 
                 // 4. 更新通知栏

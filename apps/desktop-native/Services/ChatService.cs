@@ -48,7 +48,7 @@ internal sealed class ChatService(AuthSession session)
     public async Task<IReadOnlyList<ChatMessage>> GetMessagesAsync(string chatId, uint? before = null, uint? after = null,
         uint limit = HistoryPageSize)
     {
-        var page = await ChatApi.GetChatMessagesPageAsync(session.Client,
+        var page = await MessageApi.GetChatMessagesPageAsync(session.Client,
             new(session.Stored.Token, chatId, Before: before, After: after, Limit: limit)).ConfigureAwait(false);
         var messages = page.Messages;
         if (before is null && after is null && messages.Count > 0)
@@ -70,7 +70,7 @@ internal sealed class ChatService(AuthSession session)
 
     public async Task<ChatMessage?> GetMessageAsync(string chatId, uint id)
     {
-        var messages = await ChatApi.GetChatMessagesAsync(session.Client,
+        var messages = await MessageApi.GetChatMessagesAsync(session.Client,
             new(session.Stored.Token, chatId, Before: id == uint.MaxValue ? null : id + 1, Limit: 1)).ConfigureAwait(false);
         var message = messages.FirstOrDefault(item => item.Id == id);
         return message is null ? null : ToMessage(message.Id, message.Text, message.Time,
@@ -136,7 +136,7 @@ internal sealed class ChatService(AuthSession session)
         token.ThrowIfCancellationRequested();
         progress("正在发送…", null);
         var finalText = parsed.Text;
-        uint id = await ChatApi.SendChatMessageAsync(session.Client,
+        uint id = await MessageApi.SendChatMessageAsync(session.Client,
             new(session.Stored.Token, chatId, finalText, entities, Guid.NewGuid().ToString())).ConfigureAwait(false);
         return ToMessage(id, finalText, (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), session.User.Id, false, entities);
     }

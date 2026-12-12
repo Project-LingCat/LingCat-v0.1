@@ -28,6 +28,7 @@ import lingcat.client_protocol.UserApi
 import lingcat.protocol.Methods
 import lingcat.protocol.Package
 import java.util.UUID
+import lingcat.client_protocol.GroupApi
 
 // ★ 新增 IDLE 状态
 enum class ListLoadState { IDLE, CONNECTING, LOADING_DATA, SUCCESS, ERROR }
@@ -383,7 +384,7 @@ class ChatListViewModel : ViewModel() {
                     ?: throw UiTextException(uiText(R.string.error_not_signed_in))
 
                 val chatId = withContext(Dispatchers.IO) {
-                    ChatApi.createGroup(client, token, title, unique)
+                    GroupApi.createGroup(client, token, title, unique)
                 }
 
                 if (chatId.isNullOrEmpty()) {

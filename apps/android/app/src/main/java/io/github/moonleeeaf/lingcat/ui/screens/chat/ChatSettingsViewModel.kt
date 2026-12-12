@@ -25,6 +25,7 @@ import lingcat.classes.Classes.IChatAdmin
 import lingcat.client_protocol.ChatApi
 import lingcat.client_protocol.FileApi
 import org.json.JSONObject
+import lingcat.client_protocol.GroupApi
 
 /** 对话设定里可以修改的群组资料字段。 */
 enum class ChatProfileField {
@@ -108,7 +109,7 @@ class ChatSettingsViewModel : ViewModel() {
                 // 普通成员也能成功请求这个接口，失败时按“无权限”处理即可。
                 val admins = try {
                     withContext(Dispatchers.IO) {
-                        ChatApi.getChatAdmins(client, token, chatId)
+                        GroupApi.getChatAdmins(client, token, chatId)
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -186,7 +187,7 @@ class ChatSettingsViewModel : ViewModel() {
                 }.toString()
 
                 withContext(Dispatchers.IO) {
-                    ChatApi.updateChatSettings(client, token, chatId, settingsJson)
+                    GroupApi.updateChatSettings(client, token, chatId, settingsJson)
                 }
 
                 val updatedChat = previous.chat?.let {
@@ -238,11 +239,11 @@ class ChatSettingsViewModel : ViewModel() {
                     when (field) {
                         // 服务端约定：null 表示不修改该字段。
                         ChatProfileField.TITLE ->
-                            ChatApi.updateChatProfile(client, token, chatId, null, trimmed, null, null)
+                            GroupApi.updateChatProfile(client, token, chatId, null, trimmed, null, null)
                         ChatProfileField.DESCRIPTION ->
-                            ChatApi.updateChatProfile(client, token, chatId, null, null, trimmed, null)
+                            GroupApi.updateChatProfile(client, token, chatId, null, null, trimmed, null)
                         ChatProfileField.UNIQUE ->
-                            ChatApi.updateChatProfile(client, token, chatId, null, null, null, trimmed)
+                            GroupApi.updateChatProfile(client, token, chatId, null, null, null, trimmed)
                     }
                 }
 
@@ -301,7 +302,7 @@ class ChatSettingsViewModel : ViewModel() {
                 } ?: throw UiTextException(uiText(R.string.edit_profile_err_upload))
 
                 withContext(Dispatchers.IO) {
-                    ChatApi.updateChatProfile(client, token, chatId, hash, null, null, null)
+                    GroupApi.updateChatProfile(client, token, chatId, hash, null, null, null)
                 }
 
                 val updatedChat = IChat.newBuilder(chat).setAvatarFileHash(hash).build()

@@ -19,6 +19,7 @@ import lingcat.classes.Classes
 import lingcat.client_protocol.ChatApi
 import lingcat.methods.Methods.Receive_Chat_Message_Event
 import lingcat.protocol.Methods
+import lingcat.client_protocol.MessageApi
 
 class ConnectionKeepAliveService : Service() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -153,7 +154,7 @@ class ConnectionKeepAliveService : Service() {
                     val token = LingCatClientManager.currentToken
                     if (client != null && token != null) {
                         val fetched = withContext(Dispatchers.IO) {
-                            ChatApi.getChatMessages(client, token, msg.chatId, targetSeq + 1, targetSeq - 1, 1)
+                            MessageApi.getChatMessages(client, token, msg.chatId, targetSeq + 1, targetSeq - 1, 1)
                         }
                         val targetMsg = fetched.find { it.id == targetSeq }
                         if (targetMsg?.senderUserId == LingCatClientManager.currentUserId) {

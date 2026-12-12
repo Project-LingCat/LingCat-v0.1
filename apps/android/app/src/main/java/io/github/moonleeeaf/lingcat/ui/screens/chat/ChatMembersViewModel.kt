@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 import lingcat.classes.Classes.IChatAdmin
 import lingcat.classes.Classes.IUser
 import lingcat.client_protocol.ChatApi
+import lingcat.client_protocol.GroupApi
 
 data class MemberUiModel(
     val user: IUser,
@@ -94,13 +95,13 @@ class ChatMembersViewModel : ViewModel() {
 
                 // 1. 拉取成员列表
                 val rawMembers = withContext(Dispatchers.IO) {
-                    ChatApi.getChatMembers(client, token, chatId)
+                    GroupApi.getChatMembers(client, token, chatId)
                 }
 
                 // 2. 拉取管理员列表
                 val rawAdmins = try {
                     withContext(Dispatchers.IO) {
-                        ChatApi.getChatAdmins(client, token, chatId)
+                        GroupApi.getChatAdmins(client, token, chatId)
                     }
                 } catch (e: Exception) {
                     emptyList<IChatAdmin>() // 容错，如果没有管理员接口或没权限
@@ -153,7 +154,7 @@ class ChatMembersViewModel : ViewModel() {
                 val client = LingCatClientManager.currentClient ?: return@launch
                 val token = LingCatClientManager.currentToken ?: return@launch
                 withContext(Dispatchers.IO) {
-                    ChatApi.removeChatMember(client, token, chatId, user.id)
+                    GroupApi.removeChatMember(client, token, chatId, user.id)
                 }
                 // 成功后刷新列表
                 loadMembers(chatId)
@@ -171,7 +172,7 @@ class ChatMembersViewModel : ViewModel() {
                 val token = LingCatClientManager.currentToken ?: return@launch
                 withContext(Dispatchers.IO) {
                     // 默认给予空权限，后续可再编辑
-                    ChatApi.addChatAdmin(client, token, chatId, user.id, "{}")
+                    GroupApi.addChatAdmin(client, token, chatId, user.id, "{}")
                 }
                 loadMembers(chatId)
             } catch (e: Exception) {
@@ -187,7 +188,7 @@ class ChatMembersViewModel : ViewModel() {
                 val client = LingCatClientManager.currentClient ?: return@launch
                 val token = LingCatClientManager.currentToken ?: return@launch
                 withContext(Dispatchers.IO) {
-                    ChatApi.removeChatAdmin(client, token, chatId, user.id)
+                    GroupApi.removeChatAdmin(client, token, chatId, user.id)
                 }
                 loadMembers(chatId)
             } catch (e: Exception) {
