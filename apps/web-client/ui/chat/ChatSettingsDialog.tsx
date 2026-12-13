@@ -34,15 +34,15 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
 
     React.useEffect(() => {
         let cancelled = false
-        ;(async () => {
-            try {
-                const chat = await ProfileCache.queryChatInfo(chatId)
-                if (!cancelled) setProfile(chat ?? undefined)
-            } catch (e) {
-                if (!cancelled) tipError(e, '加载失败')
-            }
-            if (!cancelled) setLoading(false)
-        })()
+            ; (async () => {
+                try {
+                    const chat = await ProfileCache.queryChatInfo(chatId)
+                    if (!cancelled) setProfile(chat ?? undefined)
+                } catch (e) {
+                    if (!cancelled) tipError(e, '加载失败')
+                }
+                if (!cancelled) setLoading(false)
+            })()
         return () => { cancelled = true }
     }, [chatId])
 
@@ -145,7 +145,7 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
             if (profile) {
                 profile.settings = JSON.stringify(next)
                 if ((ProfileCache as any).chat_info) {
-                    ;(ProfileCache as any).chat_info[chatId] = profile
+                    ; (ProfileCache as any).chat_info[chatId] = profile
                 }
             }
         } catch (e) {
@@ -258,6 +258,7 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                 <mdui-tabs value="资料" ref={tabsRef}>
                     <mdui-tab value="资料">资料</mdui-tab>
                     <mdui-tab value="入群">入群</mdui-tab>
+                    <mdui-tab value="本地设定">本地设定</mdui-tab>
 
                     <mdui-tab-panel slot="panel" value="资料">
                         <mdui-list>
@@ -348,8 +349,40 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                             </mdui-list-item>
                         </mdui-list>
                     </mdui-tab-panel>
+                    <mdui-tab-panel slot="panel" value="本地设定">
+                        <mdui-list-item
+                            icon="wallpaper"
+                            rounded
+                            onClick={() => backgroundInputRef.current?.click()}
+                        >
+                            {hasBackground ? '更换对话背景' : '设置对话背景'}
+                        </mdui-list-item>
+                        {hasBackground && (
+                            <mdui-list-item icon="delete" rounded onClick={clearBackground}>
+                                清除对话背景
+                            </mdui-list-item>
+                        )}
+                    </mdui-tab-panel>
                 </mdui-tabs>
-            ) : null}
+            ) : (
+                <mdui-tabs value="本地设定" ref={tabsRef}>
+                    <mdui-tab value="本地设定">本地设定</mdui-tab>
+                    <mdui-tab-panel slot="panel" value="本地设定">
+                        <mdui-list-item
+                            icon="wallpaper"
+                            rounded
+                            onClick={() => backgroundInputRef.current?.click()}
+                        >
+                            {hasBackground ? '更换对话背景' : '设置对话背景'}
+                        </mdui-list-item>
+                        {hasBackground && (
+                            <mdui-list-item icon="delete" rounded onClick={clearBackground}>
+                                清除对话背景
+                            </mdui-list-item>
+                        )}
+                    </mdui-tab-panel>
+                </mdui-tabs>
+            )}
 
             <input
                 accept="image/*"
@@ -358,20 +391,6 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                 style={{ display: 'none' }}
                 onChange={handleBackgroundPick}
             />
-            <mdui-list>
-                <mdui-list-item
-                    icon="wallpaper"
-                    rounded
-                    onClick={() => backgroundInputRef.current?.click()}
-                >
-                    {hasBackground ? '更换对话背景' : '设置对话背景'}
-                </mdui-list-item>
-                {hasBackground && (
-                    <mdui-list-item icon="delete" rounded onClick={clearBackground}>
-                        清除对话背景
-                    </mdui-list-item>
-                )}
-            </mdui-list>
         </mdui-dialog>
     )
 }
