@@ -57,13 +57,13 @@ public final class MessageApi {
     }
 
     /** 搜索当前用户可见的消息；chatId 为 null 时跨会话搜索。 */
-    public static List<IMessage> searchChatMessages(LingCatClient client,
-                                                     String accessToken,
-                                                     String chatId,
-                                                     String query,
-                                                     Integer limit,
-                                                     Integer offset,
-                                                     long timeoutMs)
+    public static ChatMessagesPage searchChatMessagesPage(LingCatClient client,
+                                                           String accessToken,
+                                                           String chatId,
+                                                           String query,
+                                                           Integer limit,
+                                                           Integer offset,
+                                                           long timeoutMs)
             throws InterruptedException, ExecutionException, TimeoutException {
         lingcat.methods.Methods.Search_Chat_Messages_Request.Builder b =
                 lingcat.methods.Methods.Search_Chat_Messages_Request.newBuilder()
@@ -76,7 +76,22 @@ public final class MessageApi {
                 b.build().toByteArray(), timeoutMs).data;
         lingcat.methods.Methods.Search_Chat_Messages_Response re =
                 ChatApi.decode(lingcat.methods.Methods.Search_Chat_Messages_Response.parser(), data);
-        return re.getMessagesList();
+        return new ChatMessagesPage(re.getMessagesList(), re.getHasMore(), null);
+    }
+
+    public static ChatMessagesPage searchChatMessagesPage(LingCatClient client, String accessToken,
+                                                           String chatId, String query,
+                                                           Integer limit, Integer offset)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return searchChatMessagesPage(client, accessToken, chatId, query, limit, offset, ChatApi.DEFAULT_TIMEOUT_MS);
+    }
+
+    public static List<IMessage> searchChatMessages(LingCatClient client, String accessToken,
+                                                     String chatId, String query,
+                                                     Integer limit, Integer offset,
+                                                     long timeoutMs)
+            throws InterruptedException, ExecutionException, TimeoutException {
+        return searchChatMessagesPage(client, accessToken, chatId, query, limit, offset, timeoutMs).messages;
     }
 
     public static List<IMessage> searchChatMessages(LingCatClient client, String accessToken,
