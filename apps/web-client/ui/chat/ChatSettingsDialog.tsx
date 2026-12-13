@@ -258,6 +258,7 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                 <mdui-tabs value="资料" ref={tabsRef}>
                     <mdui-tab value="资料">资料</mdui-tab>
                     <mdui-tab value="入群">入群</mdui-tab>
+                    <mdui-tab value="入群">会议</mdui-tab>
                     <mdui-tab value="本地设定">本地设定</mdui-tab>
 
                     <mdui-tab-panel slot="panel" value="资料">
@@ -332,23 +333,27 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                             >
                                 入群申请
                             </mdui-list-item>
-                            <mdui-list-item
-                                rounded
-                                onClick={() => updateSetting('allow_meeting', !localSettings.allow_meeting)}
-                            >
-                                <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-                                    <span style={{ flex: 1 }}>允许会议</span>
-                                    <mdui-switch
-                                        checked={localSettings.allow_meeting !== false}
-                                        disabled={isSaving}
-                                        checked-icon=""
-                                        onClick={(e: any) => e.stopPropagation()}
-                                        onChange={(v: any) => updateSetting('allow_meeting', v.target.checked)}
-                                    />
-                                </div>
-                            </mdui-list-item>
                         </mdui-list>
                     </mdui-tab-panel>
+
+                    <mdui-tab-panel slot="panel" value="会议">
+                        <mdui-list-item
+                            rounded
+                            onClick={() => updateSetting('allow_meeting', !localSettings.allow_meeting)}
+                        >
+                            <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+                                <span style={{ flex: 1 }}>允许会议</span>
+                                <mdui-switch
+                                    checked={localSettings.allow_meeting !== false}
+                                    disabled={isSaving}
+                                    checked-icon=""
+                                    onClick={(e: any) => e.stopPropagation()}
+                                    onChange={(v: any) => updateSetting('allow_meeting', v.target.checked)}
+                                />
+                            </div>
+                        </mdui-list-item>
+                    </mdui-tab-panel>
+
                     <mdui-tab-panel slot="panel" value="本地设定">
                         <mdui-list-item
                             icon="wallpaper"
