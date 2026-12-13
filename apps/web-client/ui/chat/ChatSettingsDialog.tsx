@@ -258,7 +258,7 @@ export default function ChatSettingsDialog({ ref, chatId, onClose }: ChatSetting
                 <mdui-tabs value="资料" ref={tabsRef}>
                     <mdui-tab value="资料">资料</mdui-tab>
                     <mdui-tab value="入群">入群</mdui-tab>
-                    <mdui-tab value="入群">会议</mdui-tab>
+                    <mdui-tab value="会议">会议</mdui-tab>
                     <mdui-tab value="本地设定">本地设定</mdui-tab>
 
                     <mdui-tab-panel slot="panel" value="资料">
