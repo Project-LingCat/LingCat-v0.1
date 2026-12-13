@@ -38,6 +38,11 @@ test('message search is member-scoped, filterable and escapes wildcards', async 
             await Messages.addMessage({ chat_id: second, sender_user_id: 'u1', text: 'hello again', time: 300 });
             await Messages.addMessage({ chat_id: privateChat, sender_user_id: 'u2', text: 'hello private', time: 400 });
 
+            if (await db.schema.hasTable('MessageSearch')) {
+                const virtual = await db.raw("SELECT name FROM sqlite_master WHERE type='table' AND name='MessageSearch'");
+                assert.ok(virtual.length > 0);
+            }
+
             const all = await Messages.search('u1', 'hello', {});
             assert.deepEqual(all.messages.map(m => m.text), ['hello again', 'hello world']);
             assert.equal(all.hasMore, false);
@@ -54,6 +59,10 @@ test('message search is member-scoped, filterable and escapes wildcards', async 
             const next = await Messages.search('u1', 'hello', { limit: 1, offset: 1 });
             assert.equal(next.messages.length, 1);
             assert.notEqual(next.messages[0].chat_id + ':' + next.messages[0].id, page.messages[0].chat_id + ':' + page.messages[0].id);
+
+            await Messages.editText(first, 1, 'changed searchable text');
+            const edited = await Messages.search('u1', 'searchable', {});
+            assert.deepEqual(edited.messages.map(m => m.text), ['changed searchable text']);
         } finally { await Messages.close(); await db.destroy(); }
     `
     await promisify(execFile)(process.execPath, [...process.execArgv, '--input-type=module', '--eval', source], {

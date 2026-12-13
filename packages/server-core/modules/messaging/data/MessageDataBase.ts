@@ -91,16 +91,24 @@ export default class MessageDataBase {
     static async search(user_id: string, query: string, options: { chat_id?: string, limit?: number, offset?: number }) {
         const limit = Math.max(1, Math.min(options.limit ?? 30, 100))
         const offset = Math.max(0, Math.min(options.offset ?? 0, 10000))
-        const escaped = query.toLowerCase().replace(/[\\%_]/g, ch => '\\' + ch)
-        const pattern = `%${escaped}%`
+        const useFts = databaseClient === 'sqlite' && query.length >= 3
+
         const statement = db('Messages as m')
             .join('ChatMembers as cm', 'm.chat_id', 'cm.chat_id')
             .where('cm.user_id', user_id)
-            .whereRaw("lower(m.text) LIKE ? ESCAPE '\\'", [pattern])
+            .whereNull('m.recalled_at')
             .orderBy([{ column: 'm.time', order: 'desc' }, { column: 'm.id', order: 'desc' }])
             .offset(offset)
             .limit(limit + 1)
             .select('m.*')
+
+        if (useFts) {
+            statement.joinRaw('JOIN MessageSearch ON MessageSearch.rowid = m.key_id')
+            statement.whereRaw('MessageSearch MATCH ?', [`"${query.replace(/"/g, '""')}"`])
+        } else {
+            const escaped = query.toLowerCase().replace(/[\\%_]/g, ch => '\\' + ch)
+            statement.whereRaw("lower(m.text) LIKE ? ESCAPE '\\'", [`%${escaped}%`])
+        }
         if (options.chat_id) statement.where('m.chat_id', options.chat_id)
 
         const rows = await statement as any[]

@@ -30,7 +30,7 @@ interface E2EState {
     generateNewKey: (password: string, newVersion: number) => Promise<void>
     unlock: (password: string) => Promise<boolean>
     lock: () => void
-    fetchPeerKeys: (userIds: string[], force: boolean) => Promise<void>
+    fetchPeerKeys: (userIds: string[], force?: boolean) => Promise<void>
     setPeerVerified: (userId: string) => void
     encryptForPeer: (plaintext: string, peerUserId: string) => Promise<string | null>
     decryptFromPeer: (entityJson: string, senderUserId: string) => Promise<string | null>

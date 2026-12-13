@@ -57,7 +57,30 @@ internal static class ChatDiscoveryDialog
         return selected;
     }
 
-    private static readonly List<string> SearchHistory = [];
+    private static readonly string SearchHistoryPath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LingCat", "search_history.txt");
+    private static readonly List<string> SearchHistory = LoadSearchHistory();
+
+    private static List<string> LoadSearchHistory()
+    {
+        try
+        {
+            return File.Exists(SearchHistoryPath)
+                ? File.ReadAllLines(SearchHistoryPath).Where(line => !string.IsNullOrWhiteSpace(line)).Take(8).ToList()
+                : [];
+        }
+        catch { return []; }
+    }
+
+    private static void SaveSearchHistory()
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(SearchHistoryPath)!);
+            File.WriteAllLines(SearchHistoryPath, SearchHistory);
+        }
+        catch { }
+    }
 
     public static ChatSearchSelection? Search(Window owner, AuthSession auth)
     {
@@ -100,6 +123,7 @@ internal static class ChatDiscoveryDialog
             SearchHistory.RemoveAll(item => item == term);
             SearchHistory.Insert(0, term);
             if (SearchHistory.Count > 8) SearchHistory.RemoveRange(8, SearchHistory.Count - 8);
+            SaveSearchHistory();
         }
 
         void ShowHistory()
@@ -169,10 +193,17 @@ internal static class ChatDiscoveryDialog
         void AddMessageRow(Chat chat, Message message)
         {
             var summary = ChatService.ToSummary(chat);
-            var title = ProfileDialog.Text($"{auth.Profiles.ChatTitle(summary)} · {message.Text.ReplaceLineEndings(" ")}");
-            var snippet = ProfileDialog.Text($"{message.SenderUserId ?? "未知用户"} · {DateTimeOffset.FromUnixTimeMilliseconds((long)message.Time).ToLocalTime():yyyy-MM-dd HH:mm}", 12, UiTheme.TextSecondary);
-            title.TextWrapping = snippet.TextWrapping = TextWrapping.NoWrap;
-            title.TextTrimming = snippet.TextTrimming = TextTrimming.CharacterEllipsis;
+            var snippetText = Snippet(message.Text.ReplaceLineEndings(" "), messageQuery);
+            var title = new RichMessageText(snippetText, HighlightEntities(snippetText, messageQuery), _ => { })
+            {
+                FontSize = 13,
+                Foreground = UiTheme.Text,
+            };
+            var snippet = ProfileDialog.Text(
+                $"{auth.Profiles.ChatTitle(summary)} · {message.SenderUserId ?? "未知用户"} · {DateTimeOffset.FromUnixTimeMilliseconds((long)message.Time).ToLocalTime():yyyy-MM-dd HH:mm}",
+                12, UiTheme.TextSecondary);
+            snippet.TextWrapping = TextWrapping.NoWrap;
+            snippet.TextTrimming = TextTrimming.CharacterEllipsis;
             var avatar = new UserAvatar(chat.AvatarFileHash, auth, 36).Root;
             var row = new Grid().Columns("Auto,*").Children(avatar.VerticalAlignment(VerticalAlignment.Center).GridPosition(0, 0),
                 new StackPanel().Spacing(2).Children(title, snippet).Margin(10, 0, 0, 0).GridPosition(0, 1));
@@ -329,6 +360,31 @@ internal static class ChatDiscoveryDialog
         try { window.ShowDialog(owner); }
         finally { closed = true; }
         return selected;
+    }
+
+    private static string Snippet(string text, string keyword)
+    {
+        const int max = 120;
+        if (text.Length <= max) return text;
+        int index = keyword.Length == 0 ? -1 : text.IndexOf(keyword, StringComparison.OrdinalIgnoreCase);
+        int start = index < 0 ? 0 : Math.Max(0, index - 36);
+        if (start + max >= text.Length) start = Math.Max(0, text.Length - max);
+        return (start > 0 ? "…" : "") + text.Substring(start, Math.Min(max, text.Length - start)) + (start + max < text.Length ? "…" : "");
+    }
+
+    private static IReadOnlyList<MessageEntity> HighlightEntities(string text, string keyword)
+    {
+        var entities = new List<MessageEntity>();
+        if (keyword.Length == 0) return entities;
+        int start = 0;
+        while (start < text.Length)
+        {
+            int index = text.IndexOf(keyword, start, StringComparison.OrdinalIgnoreCase);
+            if (index < 0) break;
+            entities.Add(new MessageEntity { Type = "link", Offset = (uint)index, Length = (uint)keyword.Length });
+            start = index + keyword.Length;
+        }
+        return entities;
     }
 
     private static bool CanJoin(Chat chat)
