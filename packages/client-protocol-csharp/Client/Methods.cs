@@ -42,6 +42,8 @@ public static class Methods
     public const uint Review_Join_Request_Response = 0xc7;
     public const uint Join_Requests_Changed_Event = 0xc8;
     public const uint Join_Request_Reviewed_Event = 0xc9;
+    public const uint Search_Chat_Messages_Request = 0xca;
+    public const uint Search_Chat_Messages_Response = 0xcb;
     public const uint Request_File_Upload_Request = 0x9;
     public const uint Request_File_Upload_Response = 0x10;
     public const uint Authorize_Request = 0x11;

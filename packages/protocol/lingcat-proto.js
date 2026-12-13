@@ -23101,6 +23101,736 @@ export const lingcat = $root.lingcat = (() => {
             return Get_Chat_Messages_Response;
         })();
 
+        methods.Search_Chat_Messages_Request = (function() {
+
+            /**
+             * Properties of a Search_Chat_Messages_Request.
+             * @typedef {Object} lingcat.methods.Search_Chat_Messages_Request.$Properties
+             * @property {string|null} [accessToken] Search_Chat_Messages_Request accessToken
+             * @property {string|null} [chatId] Search_Chat_Messages_Request chatId
+             * @property {string|null} [query] Search_Chat_Messages_Request query
+             * @property {number|null} [limit] Search_Chat_Messages_Request limit
+             * @property {number|null} [offset] Search_Chat_Messages_Request offset
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Search_Chat_Messages_Request.
+             * @memberof lingcat.methods
+             * @interface ISearch_Chat_Messages_Request
+             * @augments lingcat.methods.Search_Chat_Messages_Request.$Properties
+             * @deprecated Use lingcat.methods.Search_Chat_Messages_Request.$Properties instead.
+             */
+
+            /**
+             * Shape of a Search_Chat_Messages_Request.
+             * @typedef {lingcat.methods.Search_Chat_Messages_Request.$Properties} lingcat.methods.Search_Chat_Messages_Request.$Shape
+             */
+
+            /**
+             * Constructs a new Search_Chat_Messages_Request.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Search_Chat_Messages_Request.
+             * @constructor
+             * @param {lingcat.methods.Search_Chat_Messages_Request.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Search_Chat_Messages_Request = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Search_Chat_Messages_Request accessToken.
+             * @member {string} accessToken
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @instance
+             */
+            Search_Chat_Messages_Request.prototype.accessToken = "";
+
+            /**
+             * Search_Chat_Messages_Request chatId.
+             * @member {string|null|undefined} chatId
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @instance
+             */
+            Search_Chat_Messages_Request.prototype.chatId = null;
+
+            /**
+             * Search_Chat_Messages_Request query.
+             * @member {string} query
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @instance
+             */
+            Search_Chat_Messages_Request.prototype.query = "";
+
+            /**
+             * Search_Chat_Messages_Request limit.
+             * @member {number|null|undefined} limit
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @instance
+             */
+            Search_Chat_Messages_Request.prototype.limit = null;
+
+            /**
+             * Search_Chat_Messages_Request offset.
+             * @member {number|null|undefined} offset
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @instance
+             */
+            Search_Chat_Messages_Request.prototype.offset = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Search_Chat_Messages_Request.prototype, "_chatId", {
+                get: $util.oneOfGetter($oneOfFields = ["chatId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Search_Chat_Messages_Request.prototype, "_limit", {
+                get: $util.oneOfGetter($oneOfFields = ["limit"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(Search_Chat_Messages_Request.prototype, "_offset", {
+                get: $util.oneOfGetter($oneOfFields = ["offset"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new Search_Chat_Messages_Request instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Request.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Search_Chat_Messages_Request} Search_Chat_Messages_Request instance
+             * @type {{
+             *   (properties: lingcat.methods.Search_Chat_Messages_Request.$Shape): lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape;
+             *   (properties?: lingcat.methods.Search_Chat_Messages_Request.$Properties): lingcat.methods.Search_Chat_Messages_Request;
+             * }}
+             */
+            Search_Chat_Messages_Request.create = function(properties) {
+                return new Search_Chat_Messages_Request(properties);
+            };
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Request message. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Request.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Request.$Properties} message Search_Chat_Messages_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Search_Chat_Messages_Request.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken") && message.accessToken !== "")
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.accessToken);
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.chatId);
+                if (message.query != null && $Object.hasOwnProperty.call(message, "query") && message.query !== "")
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.query);
+                if (message.limit != null && $Object.hasOwnProperty.call(message, "limit"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.limit);
+                if (message.offset != null && $Object.hasOwnProperty.call(message, "offset"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.offset);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Request message, length delimited. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Request.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Request.$Properties} message Search_Chat_Messages_Request message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Search_Chat_Messages_Request.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Search_Chat_Messages_Request message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape} Search_Chat_Messages_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Search_Chat_Messages_Request.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Search_Chat_Messages_Request();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.accessToken = value;
+                            else
+                                delete message.accessToken;
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            message.chatId = reader.stringVerify();
+                            message._chatId = "chatId";
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            if ((value = reader.stringVerify()).length)
+                                message.query = value;
+                            else
+                                delete message.query;
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.limit = reader.uint32();
+                            message._limit = "limit";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 0)
+                                break;
+                            message.offset = reader.uint32();
+                            message._offset = "offset";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Search_Chat_Messages_Request message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape} Search_Chat_Messages_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Search_Chat_Messages_Request.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Search_Chat_Messages_Request message.
+             * @function verify
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Search_Chat_Messages_Request.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    if (!$util.isString(message.accessToken))
+                        return "accessToken: string expected";
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId")) {
+                    properties._chatId = 1;
+                    if (!$util.isString(message.chatId))
+                        return "chatId: string expected";
+                }
+                if (message.query != null && $Object.hasOwnProperty.call(message, "query"))
+                    if (!$util.isString(message.query))
+                        return "query: string expected";
+                if (message.limit != null && $Object.hasOwnProperty.call(message, "limit")) {
+                    properties._limit = 1;
+                    if (!$util.isInteger(message.limit))
+                        return "limit: integer expected";
+                }
+                if (message.offset != null && $Object.hasOwnProperty.call(message, "offset")) {
+                    properties._offset = 1;
+                    if (!$util.isInteger(message.offset))
+                        return "offset: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a Search_Chat_Messages_Request message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Search_Chat_Messages_Request} Search_Chat_Messages_Request
+             */
+            Search_Chat_Messages_Request.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Search_Chat_Messages_Request)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Search_Chat_Messages_Request: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Search_Chat_Messages_Request();
+                if (object.accessToken != null)
+                    if (typeof object.accessToken !== "string" || object.accessToken.length)
+                        message.accessToken = $String(object.accessToken);
+                if (object.chatId != null)
+                    message.chatId = $String(object.chatId);
+                if (object.query != null)
+                    if (typeof object.query !== "string" || object.query.length)
+                        message.query = $String(object.query);
+                if (object.limit != null)
+                    message.limit = object.limit >>> 0;
+                if (object.offset != null)
+                    message.offset = object.offset >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Search_Chat_Messages_Request message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Request} message Search_Chat_Messages_Request
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Search_Chat_Messages_Request.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults) {
+                    object.accessToken = "";
+                    object.query = "";
+                }
+                if (message.accessToken != null && $Object.hasOwnProperty.call(message, "accessToken"))
+                    object.accessToken = message.accessToken;
+                if (message.chatId != null && $Object.hasOwnProperty.call(message, "chatId"))
+                    object.chatId = message.chatId;
+                if (message.query != null && $Object.hasOwnProperty.call(message, "query"))
+                    object.query = message.query;
+                if (message.limit != null && $Object.hasOwnProperty.call(message, "limit"))
+                    object.limit = message.limit;
+                if (message.offset != null && $Object.hasOwnProperty.call(message, "offset"))
+                    object.offset = message.offset;
+                return object;
+            };
+
+            /**
+             * Converts this Search_Chat_Messages_Request to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Search_Chat_Messages_Request.prototype.toJSON = function() {
+                return Search_Chat_Messages_Request.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Search_Chat_Messages_Request
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Search_Chat_Messages_Request
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Search_Chat_Messages_Request.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Search_Chat_Messages_Request";
+            };
+
+            return Search_Chat_Messages_Request;
+        })();
+
+        methods.Search_Chat_Messages_Response = (function() {
+
+            /**
+             * Properties of a Search_Chat_Messages_Response.
+             * @typedef {Object} lingcat.methods.Search_Chat_Messages_Response.$Properties
+             * @property {Array.<lingcat.classes.IMessage.$Properties>|null} [messages] Search_Chat_Messages_Response messages
+             * @property {boolean|null} [hasMore] Search_Chat_Messages_Response hasMore
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a Search_Chat_Messages_Response.
+             * @memberof lingcat.methods
+             * @interface ISearch_Chat_Messages_Response
+             * @augments lingcat.methods.Search_Chat_Messages_Response.$Properties
+             * @deprecated Use lingcat.methods.Search_Chat_Messages_Response.$Properties instead.
+             */
+
+            /**
+             * Shape of a Search_Chat_Messages_Response.
+             * @typedef {lingcat.methods.Search_Chat_Messages_Response.$Properties} lingcat.methods.Search_Chat_Messages_Response.$Shape
+             */
+
+            /**
+             * Constructs a new Search_Chat_Messages_Response.
+             * @memberof lingcat.methods
+             * @classdesc Represents a Search_Chat_Messages_Response.
+             * @constructor
+             * @param {lingcat.methods.Search_Chat_Messages_Response.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const Search_Chat_Messages_Response = function (properties) {
+                this.messages = [];
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * Search_Chat_Messages_Response messages.
+             * @member {Array.<lingcat.classes.IMessage.$Properties>} messages
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @instance
+             */
+            Search_Chat_Messages_Response.prototype.messages = $util.emptyArray;
+
+            /**
+             * Search_Chat_Messages_Response hasMore.
+             * @member {boolean} hasMore
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @instance
+             */
+            Search_Chat_Messages_Response.prototype.hasMore = false;
+
+            /**
+             * Creates a new Search_Chat_Messages_Response instance using the specified properties.
+             * @function create
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Response.$Properties=} [properties] Properties to set
+             * @returns {lingcat.methods.Search_Chat_Messages_Response} Search_Chat_Messages_Response instance
+             * @type {{
+             *   (properties: lingcat.methods.Search_Chat_Messages_Response.$Shape): lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape;
+             *   (properties?: lingcat.methods.Search_Chat_Messages_Response.$Properties): lingcat.methods.Search_Chat_Messages_Response;
+             * }}
+             */
+            Search_Chat_Messages_Response.create = function(properties) {
+                return new Search_Chat_Messages_Response(properties);
+            };
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Response message. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Response.verify|verify} messages.
+             * @function encode
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Response.$Properties} message Search_Chat_Messages_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Search_Chat_Messages_Response.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.messages != null && message.messages.length)
+                    for (let i = 0; i < message.messages.length; ++i)
+                        $root.lingcat.classes.IMessage.encode(message.messages[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+                if (message.hasMore != null && $Object.hasOwnProperty.call(message, "hasMore") && message.hasMore !== false)
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.hasMore);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Response message, length delimited. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Response.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Response.$Properties} message Search_Chat_Messages_Response message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            Search_Chat_Messages_Response.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a Search_Chat_Messages_Response message from the specified reader or buffer.
+             * @function decode
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape} Search_Chat_Messages_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Search_Chat_Messages_Response.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message, value;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.lingcat.methods.Search_Chat_Messages_Response();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 2)
+                                break;
+                            if (!(message.messages && message.messages.length))
+                                message.messages = [];
+                            message.messages.push($root.lingcat.classes.IMessage.decode(reader, reader.size(), $undefined, _depth + 1));
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            if (value = reader.bool())
+                                message.hasMore = value;
+                            else
+                                delete message.hasMore;
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a Search_Chat_Messages_Response message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape} Search_Chat_Messages_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            Search_Chat_Messages_Response.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a Search_Chat_Messages_Response message.
+             * @function verify
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            Search_Chat_Messages_Response.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.messages != null && $Object.hasOwnProperty.call(message, "messages")) {
+                    if (!$Array.isArray(message.messages))
+                        return "messages: array expected";
+                    for (let i = 0; i < message.messages.length; ++i) {
+                        let error = $root.lingcat.classes.IMessage.verify(message.messages[i], _depth + 1);
+                        if (error)
+                            return "messages." + error;
+                    }
+                }
+                if (message.hasMore != null && $Object.hasOwnProperty.call(message, "hasMore"))
+                    if (typeof message.hasMore !== "boolean")
+                        return "hasMore: boolean expected";
+                return null;
+            };
+
+            /**
+             * Creates a Search_Chat_Messages_Response message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {lingcat.methods.Search_Chat_Messages_Response} Search_Chat_Messages_Response
+             */
+            Search_Chat_Messages_Response.fromObject = function (object, _depth) {
+                if (object instanceof $root.lingcat.methods.Search_Chat_Messages_Response)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".lingcat.methods.Search_Chat_Messages_Response: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.lingcat.methods.Search_Chat_Messages_Response();
+                if (object.messages) {
+                    if (!$Array.isArray(object.messages))
+                        throw $TypeError(".lingcat.methods.Search_Chat_Messages_Response.messages: array expected");
+                    message.messages = $Array(object.messages.length);
+                    for (let i = 0; i < object.messages.length; ++i) {
+                        if (!$util.isObject(object.messages[i]))
+                            throw $TypeError(".lingcat.methods.Search_Chat_Messages_Response.messages: object expected");
+                        message.messages[i] = $root.lingcat.classes.IMessage.fromObject(object.messages[i], _depth + 1);
+                    }
+                }
+                if (object.hasMore != null)
+                    if (object.hasMore)
+                        message.hasMore = $Boolean(object.hasMore);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a Search_Chat_Messages_Response message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {lingcat.methods.Search_Chat_Messages_Response} message Search_Chat_Messages_Response
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            Search_Chat_Messages_Response.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.arrays || options.defaults)
+                    object.messages = [];
+                if (options.defaults)
+                    object.hasMore = false;
+                if (message.messages && message.messages.length) {
+                    object.messages = $Array(message.messages.length);
+                    for (let j = 0; j < message.messages.length; ++j)
+                        object.messages[j] = $root.lingcat.classes.IMessage.toObject(message.messages[j], options, _depth + 1);
+                }
+                if (message.hasMore != null && $Object.hasOwnProperty.call(message, "hasMore"))
+                    object.hasMore = message.hasMore;
+                return object;
+            };
+
+            /**
+             * Converts this Search_Chat_Messages_Response to JSON.
+             * @function toJSON
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            Search_Chat_Messages_Response.prototype.toJSON = function() {
+                return Search_Chat_Messages_Response.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for Search_Chat_Messages_Response
+             * @function getTypeUrl
+             * @memberof lingcat.methods.Search_Chat_Messages_Response
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            Search_Chat_Messages_Response.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/lingcat.methods.Search_Chat_Messages_Response";
+            };
+
+            return Search_Chat_Messages_Response;
+        })();
+
         methods.Query_Chat_Info_Request = (function() {
 
             /**

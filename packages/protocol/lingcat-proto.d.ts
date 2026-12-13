@@ -8505,6 +8505,270 @@ export namespace lingcat {
         }
 
         /**
+         * Properties of a Search_Chat_Messages_Request.
+         * @deprecated Use lingcat.methods.Search_Chat_Messages_Request.$Properties instead.
+         */
+        interface ISearch_Chat_Messages_Request extends lingcat.methods.Search_Chat_Messages_Request.$Properties {
+        }
+
+        /** Represents a Search_Chat_Messages_Request. */
+        class Search_Chat_Messages_Request {
+
+            /**
+             * Constructs a new Search_Chat_Messages_Request.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Search_Chat_Messages_Request.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Search_Chat_Messages_Request accessToken. */
+            accessToken: string;
+
+            /** Search_Chat_Messages_Request chatId. */
+            chatId?: (string|null);
+
+            /** Search_Chat_Messages_Request query. */
+            query: string;
+
+            /** Search_Chat_Messages_Request limit. */
+            limit?: (number|null);
+
+            /** Search_Chat_Messages_Request offset. */
+            offset?: (number|null);
+
+            /**
+             * Creates a new Search_Chat_Messages_Request instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Search_Chat_Messages_Request instance
+             */
+            static create(properties: lingcat.methods.Search_Chat_Messages_Request.$Shape): lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape;
+            static create(properties?: lingcat.methods.Search_Chat_Messages_Request.$Properties): lingcat.methods.Search_Chat_Messages_Request;
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Request message. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Request.verify|verify} messages.
+             * @param message Search_Chat_Messages_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Search_Chat_Messages_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Request message, length delimited. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Request.verify|verify} messages.
+             * @param message Search_Chat_Messages_Request message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Search_Chat_Messages_Request.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Search_Chat_Messages_Request message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape} Search_Chat_Messages_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape;
+
+            /**
+             * Decodes a Search_Chat_Messages_Request message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape} Search_Chat_Messages_Request
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Search_Chat_Messages_Request & lingcat.methods.Search_Chat_Messages_Request.$Shape;
+
+            /**
+             * Verifies a Search_Chat_Messages_Request message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Search_Chat_Messages_Request message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Search_Chat_Messages_Request
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Search_Chat_Messages_Request;
+
+            /**
+             * Creates a plain object from a Search_Chat_Messages_Request message. Also converts values to other types if specified.
+             * @param message Search_Chat_Messages_Request
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Search_Chat_Messages_Request, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Search_Chat_Messages_Request to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Search_Chat_Messages_Request
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Search_Chat_Messages_Request {
+
+            /** Properties of a Search_Chat_Messages_Request. */
+            interface $Properties {
+
+                /** Search_Chat_Messages_Request accessToken */
+                accessToken?: (string|null);
+
+                /** Search_Chat_Messages_Request chatId */
+                chatId?: (string|null);
+
+                /** Search_Chat_Messages_Request query */
+                query?: (string|null);
+
+                /** Search_Chat_Messages_Request limit */
+                limit?: (number|null);
+
+                /** Search_Chat_Messages_Request offset */
+                offset?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Search_Chat_Messages_Request. */
+            type $Shape = lingcat.methods.Search_Chat_Messages_Request.$Properties;
+        }
+
+        /**
+         * Properties of a Search_Chat_Messages_Response.
+         * @deprecated Use lingcat.methods.Search_Chat_Messages_Response.$Properties instead.
+         */
+        interface ISearch_Chat_Messages_Response extends lingcat.methods.Search_Chat_Messages_Response.$Properties {
+        }
+
+        /** Represents a Search_Chat_Messages_Response. */
+        class Search_Chat_Messages_Response {
+
+            /**
+             * Constructs a new Search_Chat_Messages_Response.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: lingcat.methods.Search_Chat_Messages_Response.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** Search_Chat_Messages_Response messages. */
+            messages: lingcat.classes.IMessage.$Properties[];
+
+            /** Search_Chat_Messages_Response hasMore. */
+            hasMore: boolean;
+
+            /**
+             * Creates a new Search_Chat_Messages_Response instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns Search_Chat_Messages_Response instance
+             */
+            static create(properties: lingcat.methods.Search_Chat_Messages_Response.$Shape): lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape;
+            static create(properties?: lingcat.methods.Search_Chat_Messages_Response.$Properties): lingcat.methods.Search_Chat_Messages_Response;
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Response message. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Response.verify|verify} messages.
+             * @param message Search_Chat_Messages_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: lingcat.methods.Search_Chat_Messages_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified Search_Chat_Messages_Response message, length delimited. Does not implicitly {@link lingcat.methods.Search_Chat_Messages_Response.verify|verify} messages.
+             * @param message Search_Chat_Messages_Response message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: lingcat.methods.Search_Chat_Messages_Response.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a Search_Chat_Messages_Response message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape} Search_Chat_Messages_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape;
+
+            /**
+             * Decodes a Search_Chat_Messages_Response message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape} Search_Chat_Messages_Response
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): lingcat.methods.Search_Chat_Messages_Response & lingcat.methods.Search_Chat_Messages_Response.$Shape;
+
+            /**
+             * Verifies a Search_Chat_Messages_Response message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a Search_Chat_Messages_Response message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns Search_Chat_Messages_Response
+             */
+            static fromObject(object: { [k: string]: any }): lingcat.methods.Search_Chat_Messages_Response;
+
+            /**
+             * Creates a plain object from a Search_Chat_Messages_Response message. Also converts values to other types if specified.
+             * @param message Search_Chat_Messages_Response
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: lingcat.methods.Search_Chat_Messages_Response, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this Search_Chat_Messages_Response to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for Search_Chat_Messages_Response
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace Search_Chat_Messages_Response {
+
+            /** Properties of a Search_Chat_Messages_Response. */
+            interface $Properties {
+
+                /** Search_Chat_Messages_Response messages */
+                messages?: (lingcat.classes.IMessage.$Properties[]|null);
+
+                /** Search_Chat_Messages_Response hasMore */
+                hasMore?: (boolean|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a Search_Chat_Messages_Response. */
+            type $Shape = lingcat.methods.Search_Chat_Messages_Response.$Properties;
+        }
+
+        /**
          * Properties of a Query_Chat_Info_Request.
          * @deprecated Use lingcat.methods.Query_Chat_Info_Request.$Properties instead.
          */

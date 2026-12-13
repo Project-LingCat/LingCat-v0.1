@@ -20166,6 +20166,1163 @@ public final class Methods {
     }
   }
 
+  public interface Search_Chat_Messages_RequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Search_Chat_Messages_Request)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    java.lang.String getAccessToken();
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    com.google.protobuf.ByteString
+        getAccessTokenBytes();
+
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @return Whether the chatId field is set.
+     */
+    boolean hasChatId();
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @return The chatId.
+     */
+    java.lang.String getChatId();
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @return The bytes for chatId.
+     */
+    com.google.protobuf.ByteString
+        getChatIdBytes();
+
+    /**
+     * <code>string query = 3;</code>
+     * @return The query.
+     */
+    java.lang.String getQuery();
+    /**
+     * <code>string query = 3;</code>
+     * @return The bytes for query.
+     */
+    com.google.protobuf.ByteString
+        getQueryBytes();
+
+    /**
+     * <code>optional uint32 limit = 4;</code>
+     * @return Whether the limit field is set.
+     */
+    boolean hasLimit();
+    /**
+     * <code>optional uint32 limit = 4;</code>
+     * @return The limit.
+     */
+    int getLimit();
+
+    /**
+     * <code>optional uint32 offset = 5;</code>
+     * @return Whether the offset field is set.
+     */
+    boolean hasOffset();
+    /**
+     * <code>optional uint32 offset = 5;</code>
+     * @return The offset.
+     */
+    int getOffset();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Search_Chat_Messages_Request}
+   */
+  public  static final class Search_Chat_Messages_Request extends
+      com.google.protobuf.GeneratedMessageLite<
+          Search_Chat_Messages_Request, Search_Chat_Messages_Request.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Search_Chat_Messages_Request)
+      Search_Chat_Messages_RequestOrBuilder {
+    private Search_Chat_Messages_Request() {
+      accessToken_ = "";
+      chatId_ = "";
+      query_ = "";
+    }
+    private int bitField0_;
+    public static final int ACCESS_TOKEN_FIELD_NUMBER = 1;
+    private java.lang.String accessToken_;
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The accessToken.
+     */
+    @java.lang.Override
+    public java.lang.String getAccessToken() {
+      return accessToken_;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @return The bytes for accessToken.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getAccessTokenBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(accessToken_);
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The accessToken to set.
+     */
+    private void setAccessToken(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      accessToken_ = value;
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     */
+    private void clearAccessToken() {
+
+      accessToken_ = getDefaultInstance().getAccessToken();
+    }
+    /**
+     * <code>string access_token = 1;</code>
+     * @param value The bytes for accessToken to set.
+     */
+    private void setAccessTokenBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      accessToken_ = value.toStringUtf8();
+
+    }
+
+    public static final int CHAT_ID_FIELD_NUMBER = 2;
+    private java.lang.String chatId_;
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @return Whether the chatId field is set.
+     */
+    @java.lang.Override
+    public boolean hasChatId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @return The chatId.
+     */
+    @java.lang.Override
+    public java.lang.String getChatId() {
+      return chatId_;
+    }
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @return The bytes for chatId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getChatIdBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(chatId_);
+    }
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @param value The chatId to set.
+     */
+    private void setChatId(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+  bitField0_ |= 0x00000001;
+      chatId_ = value;
+    }
+    /**
+     * <code>optional string chat_id = 2;</code>
+     */
+    private void clearChatId() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      chatId_ = getDefaultInstance().getChatId();
+    }
+    /**
+     * <code>optional string chat_id = 2;</code>
+     * @param value The bytes for chatId to set.
+     */
+    private void setChatIdBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      chatId_ = value.toStringUtf8();
+      bitField0_ |= 0x00000001;
+    }
+
+    public static final int QUERY_FIELD_NUMBER = 3;
+    private java.lang.String query_;
+    /**
+     * <code>string query = 3;</code>
+     * @return The query.
+     */
+    @java.lang.Override
+    public java.lang.String getQuery() {
+      return query_;
+    }
+    /**
+     * <code>string query = 3;</code>
+     * @return The bytes for query.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getQueryBytes() {
+      return com.google.protobuf.ByteString.copyFromUtf8(query_);
+    }
+    /**
+     * <code>string query = 3;</code>
+     * @param value The query to set.
+     */
+    private void setQuery(
+        java.lang.String value) {
+      java.lang.Class<?> valueClass = value.getClass();
+
+      query_ = value;
+    }
+    /**
+     * <code>string query = 3;</code>
+     */
+    private void clearQuery() {
+
+      query_ = getDefaultInstance().getQuery();
+    }
+    /**
+     * <code>string query = 3;</code>
+     * @param value The bytes for query to set.
+     */
+    private void setQueryBytes(
+        com.google.protobuf.ByteString value) {
+      checkByteStringIsUtf8(value);
+      query_ = value.toStringUtf8();
+
+    }
+
+    public static final int LIMIT_FIELD_NUMBER = 4;
+    private int limit_;
+    /**
+     * <code>optional uint32 limit = 4;</code>
+     * @return Whether the limit field is set.
+     */
+    @java.lang.Override
+    public boolean hasLimit() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional uint32 limit = 4;</code>
+     * @return The limit.
+     */
+    @java.lang.Override
+    public int getLimit() {
+      return limit_;
+    }
+    /**
+     * <code>optional uint32 limit = 4;</code>
+     * @param value The limit to set.
+     */
+    private void setLimit(int value) {
+      bitField0_ |= 0x00000002;
+      limit_ = value;
+    }
+    /**
+     * <code>optional uint32 limit = 4;</code>
+     */
+    private void clearLimit() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      limit_ = 0;
+    }
+
+    public static final int OFFSET_FIELD_NUMBER = 5;
+    private int offset_;
+    /**
+     * <code>optional uint32 offset = 5;</code>
+     * @return Whether the offset field is set.
+     */
+    @java.lang.Override
+    public boolean hasOffset() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <code>optional uint32 offset = 5;</code>
+     * @return The offset.
+     */
+    @java.lang.Override
+    public int getOffset() {
+      return offset_;
+    }
+    /**
+     * <code>optional uint32 offset = 5;</code>
+     * @param value The offset to set.
+     */
+    private void setOffset(int value) {
+      bitField0_ |= 0x00000004;
+      offset_ = value;
+    }
+    /**
+     * <code>optional uint32 offset = 5;</code>
+     */
+    private void clearOffset() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      offset_ = 0;
+    }
+
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Search_Chat_Messages_Request prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Search_Chat_Messages_Request}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Search_Chat_Messages_Request, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Search_Chat_Messages_Request)
+        lingcat.methods.Methods.Search_Chat_Messages_RequestOrBuilder {
+      // Construct using lingcat.methods.Methods.Search_Chat_Messages_Request.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The accessToken.
+       */
+      @java.lang.Override
+      public java.lang.String getAccessToken() {
+        return instance.getAccessToken();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return The bytes for accessToken.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getAccessTokenBytes() {
+        return instance.getAccessTokenBytes();
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessToken(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setAccessToken(value);
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAccessToken() {
+        copyOnWrite();
+        instance.clearAccessToken();
+        return this;
+      }
+      /**
+       * <code>string access_token = 1;</code>
+       * @param value The bytes for accessToken to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccessTokenBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setAccessTokenBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional string chat_id = 2;</code>
+       * @return Whether the chatId field is set.
+       */
+      @java.lang.Override
+      public boolean hasChatId() {
+        return instance.hasChatId();
+      }
+      /**
+       * <code>optional string chat_id = 2;</code>
+       * @return The chatId.
+       */
+      @java.lang.Override
+      public java.lang.String getChatId() {
+        return instance.getChatId();
+      }
+      /**
+       * <code>optional string chat_id = 2;</code>
+       * @return The bytes for chatId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getChatIdBytes() {
+        return instance.getChatIdBytes();
+      }
+      /**
+       * <code>optional string chat_id = 2;</code>
+       * @param value The chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatId(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setChatId(value);
+        return this;
+      }
+      /**
+       * <code>optional string chat_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChatId() {
+        copyOnWrite();
+        instance.clearChatId();
+        return this;
+      }
+      /**
+       * <code>optional string chat_id = 2;</code>
+       * @param value The bytes for chatId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChatIdBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setChatIdBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>string query = 3;</code>
+       * @return The query.
+       */
+      @java.lang.Override
+      public java.lang.String getQuery() {
+        return instance.getQuery();
+      }
+      /**
+       * <code>string query = 3;</code>
+       * @return The bytes for query.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString
+          getQueryBytes() {
+        return instance.getQueryBytes();
+      }
+      /**
+       * <code>string query = 3;</code>
+       * @param value The query to set.
+       * @return This builder for chaining.
+       */
+      public Builder setQuery(
+          java.lang.String value) {
+        copyOnWrite();
+        instance.setQuery(value);
+        return this;
+      }
+      /**
+       * <code>string query = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearQuery() {
+        copyOnWrite();
+        instance.clearQuery();
+        return this;
+      }
+      /**
+       * <code>string query = 3;</code>
+       * @param value The bytes for query to set.
+       * @return This builder for chaining.
+       */
+      public Builder setQueryBytes(
+          com.google.protobuf.ByteString value) {
+        copyOnWrite();
+        instance.setQueryBytes(value);
+        return this;
+      }
+
+      /**
+       * <code>optional uint32 limit = 4;</code>
+       * @return Whether the limit field is set.
+       */
+      @java.lang.Override
+      public boolean hasLimit() {
+        return instance.hasLimit();
+      }
+      /**
+       * <code>optional uint32 limit = 4;</code>
+       * @return The limit.
+       */
+      @java.lang.Override
+      public int getLimit() {
+        return instance.getLimit();
+      }
+      /**
+       * <code>optional uint32 limit = 4;</code>
+       * @param value The limit to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLimit(int value) {
+        copyOnWrite();
+        instance.setLimit(value);
+        return this;
+      }
+      /**
+       * <code>optional uint32 limit = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLimit() {
+        copyOnWrite();
+        instance.clearLimit();
+        return this;
+      }
+
+      /**
+       * <code>optional uint32 offset = 5;</code>
+       * @return Whether the offset field is set.
+       */
+      @java.lang.Override
+      public boolean hasOffset() {
+        return instance.hasOffset();
+      }
+      /**
+       * <code>optional uint32 offset = 5;</code>
+       * @return The offset.
+       */
+      @java.lang.Override
+      public int getOffset() {
+        return instance.getOffset();
+      }
+      /**
+       * <code>optional uint32 offset = 5;</code>
+       * @param value The offset to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOffset(int value) {
+        copyOnWrite();
+        instance.setOffset(value);
+        return this;
+      }
+      /**
+       * <code>optional uint32 offset = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOffset() {
+        copyOnWrite();
+        instance.clearOffset();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Search_Chat_Messages_Request)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Search_Chat_Messages_Request();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "bitField0_",
+              "accessToken_",
+              "chatId_",
+              "query_",
+              "limit_",
+              "offset_",
+            };
+            java.lang.String info =
+                "\u0000\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001\u0208\u0002\u1208" +
+                "\u0000\u0003\u0208\u0004\u100b\u0001\u0005\u100b\u0002";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Search_Chat_Messages_Request> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Search_Chat_Messages_Request.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Search_Chat_Messages_Request>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Search_Chat_Messages_Request)
+    private static final lingcat.methods.Methods.Search_Chat_Messages_Request DEFAULT_INSTANCE;
+    static {
+      Search_Chat_Messages_Request defaultInstance = new Search_Chat_Messages_Request();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Search_Chat_Messages_Request.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Search_Chat_Messages_Request getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Search_Chat_Messages_Request> PARSER;
+
+    public static com.google.protobuf.Parser<Search_Chat_Messages_Request> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
+  public interface Search_Chat_Messages_ResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:lingcat.methods.Search_Chat_Messages_Response)
+      com.google.protobuf.MessageLiteOrBuilder {
+
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    java.util.List<lingcat.classes.Classes.IMessage>
+        getMessagesList();
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    lingcat.classes.Classes.IMessage getMessages(int index);
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    int getMessagesCount();
+
+    /**
+     * <code>bool has_more = 2;</code>
+     * @return The hasMore.
+     */
+    boolean getHasMore();
+  }
+  /**
+   * Protobuf type {@code lingcat.methods.Search_Chat_Messages_Response}
+   */
+  public  static final class Search_Chat_Messages_Response extends
+      com.google.protobuf.GeneratedMessageLite<
+          Search_Chat_Messages_Response, Search_Chat_Messages_Response.Builder> implements
+      // @@protoc_insertion_point(message_implements:lingcat.methods.Search_Chat_Messages_Response)
+      Search_Chat_Messages_ResponseOrBuilder {
+    private Search_Chat_Messages_Response() {
+      messages_ = emptyProtobufList();
+    }
+    public static final int MESSAGES_FIELD_NUMBER = 1;
+    private com.google.protobuf.Internal.ProtobufList<lingcat.classes.Classes.IMessage> messages_;
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<lingcat.classes.Classes.IMessage> getMessagesList() {
+      return messages_;
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    public java.util.List<? extends lingcat.classes.Classes.IMessageOrBuilder>
+        getMessagesOrBuilderList() {
+      return messages_;
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    @java.lang.Override
+    public int getMessagesCount() {
+      return messages_.size();
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    @java.lang.Override
+    public lingcat.classes.Classes.IMessage getMessages(int index) {
+      return messages_.get(index);
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    public lingcat.classes.Classes.IMessageOrBuilder getMessagesOrBuilder(
+        int index) {
+      return messages_.get(index);
+    }
+    private void ensureMessagesIsMutable() {
+      com.google.protobuf.Internal.ProtobufList<lingcat.classes.Classes.IMessage> tmp = messages_;
+      if (!tmp.isModifiable()) {
+        messages_ =
+            com.google.protobuf.GeneratedMessageLite.mutableCopy(tmp);
+       }
+    }
+
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    private void setMessages(
+        int index, lingcat.classes.Classes.IMessage value) {
+      value.getClass();
+  ensureMessagesIsMutable();
+      messages_.set(index, value);
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    private void addMessages(lingcat.classes.Classes.IMessage value) {
+      value.getClass();
+  ensureMessagesIsMutable();
+      messages_.add(value);
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    private void addMessages(
+        int index, lingcat.classes.Classes.IMessage value) {
+      value.getClass();
+  ensureMessagesIsMutable();
+      messages_.add(index, value);
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    private void addAllMessages(
+        java.lang.Iterable<? extends lingcat.classes.Classes.IMessage> values) {
+      ensureMessagesIsMutable();
+      com.google.protobuf.AbstractMessageLite.addAll(
+          values, messages_);
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    private void clearMessages() {
+      messages_ = emptyProtobufList();
+    }
+    /**
+     * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+     */
+    private void removeMessages(int index) {
+      ensureMessagesIsMutable();
+      messages_.remove(index);
+    }
+
+    public static final int HAS_MORE_FIELD_NUMBER = 2;
+    private boolean hasMore_;
+    /**
+     * <code>bool has_more = 2;</code>
+     * @return The hasMore.
+     */
+    @java.lang.Override
+    public boolean getHasMore() {
+      return hasMore_;
+    }
+    /**
+     * <code>bool has_more = 2;</code>
+     * @param value The hasMore to set.
+     */
+    private void setHasMore(boolean value) {
+
+      hasMore_ = value;
+    }
+    /**
+     * <code>bool has_more = 2;</code>
+     */
+    private void clearHasMore() {
+
+      hasMore_ = false;
+    }
+
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, data, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return parseDelimitedFrom(DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input);
+    }
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageLite.parseFrom(
+          DEFAULT_INSTANCE, input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() {
+      return (Builder) DEFAULT_INSTANCE.createBuilder();
+    }
+    public static Builder newBuilder(lingcat.methods.Methods.Search_Chat_Messages_Response prototype) {
+      return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
+    }
+
+    /**
+     * Protobuf type {@code lingcat.methods.Search_Chat_Messages_Response}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageLite.Builder<
+          lingcat.methods.Methods.Search_Chat_Messages_Response, Builder> implements
+        // @@protoc_insertion_point(builder_implements:lingcat.methods.Search_Chat_Messages_Response)
+        lingcat.methods.Methods.Search_Chat_Messages_ResponseOrBuilder {
+      // Construct using lingcat.methods.Methods.Search_Chat_Messages_Response.newBuilder()
+      private Builder() {
+        super(DEFAULT_INSTANCE);
+      }
+
+
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      @java.lang.Override
+      public java.util.List<lingcat.classes.Classes.IMessage> getMessagesList() {
+        return java.util.Collections.unmodifiableList(
+            instance.getMessagesList());
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      @java.lang.Override
+      public int getMessagesCount() {
+        return instance.getMessagesCount();
+      }/**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      @java.lang.Override
+      public lingcat.classes.Classes.IMessage getMessages(int index) {
+        return instance.getMessages(index);
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder setMessages(
+          int index, lingcat.classes.Classes.IMessage value) {
+        copyOnWrite();
+        instance.setMessages(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder setMessages(
+          int index, lingcat.classes.Classes.IMessage.Builder builderForValue) {
+        copyOnWrite();
+        instance.setMessages(index,
+            builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder addMessages(lingcat.classes.Classes.IMessage value) {
+        copyOnWrite();
+        instance.addMessages(value);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder addMessages(
+          int index, lingcat.classes.Classes.IMessage value) {
+        copyOnWrite();
+        instance.addMessages(index, value);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder addMessages(
+          lingcat.classes.Classes.IMessage.Builder builderForValue) {
+        copyOnWrite();
+        instance.addMessages(builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder addMessages(
+          int index, lingcat.classes.Classes.IMessage.Builder builderForValue) {
+        copyOnWrite();
+        instance.addMessages(index,
+            builderForValue.build());
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder addAllMessages(
+          java.lang.Iterable<? extends lingcat.classes.Classes.IMessage> values) {
+        copyOnWrite();
+        instance.addAllMessages(values);
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder clearMessages() {
+        copyOnWrite();
+        instance.clearMessages();
+        return this;
+      }
+      /**
+       * <code>repeated .lingcat.classes.IMessage messages = 1;</code>
+       */
+      public Builder removeMessages(int index) {
+        copyOnWrite();
+        instance.removeMessages(index);
+        return this;
+      }
+
+      /**
+       * <code>bool has_more = 2;</code>
+       * @return The hasMore.
+       */
+      @java.lang.Override
+      public boolean getHasMore() {
+        return instance.getHasMore();
+      }
+      /**
+       * <code>bool has_more = 2;</code>
+       * @param value The hasMore to set.
+       * @return This builder for chaining.
+       */
+      public Builder setHasMore(boolean value) {
+        copyOnWrite();
+        instance.setHasMore(value);
+        return this;
+      }
+      /**
+       * <code>bool has_more = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearHasMore() {
+        copyOnWrite();
+        instance.clearHasMore();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:lingcat.methods.Search_Chat_Messages_Response)
+    }
+    @java.lang.Override
+    @java.lang.SuppressWarnings({"unchecked", "fallthrough"})
+    protected final java.lang.Object dynamicMethod(
+        com.google.protobuf.GeneratedMessageLite.MethodToInvoke method,
+        java.lang.Object arg0, java.lang.Object arg1) {
+      switch (method) {
+        case NEW_MUTABLE_INSTANCE: {
+          return new lingcat.methods.Methods.Search_Chat_Messages_Response();
+        }
+        case NEW_BUILDER: {
+          return new Builder();
+        }
+        case BUILD_MESSAGE_INFO: {
+            java.lang.Object[] objects = new java.lang.Object[] {
+              "messages_",
+              lingcat.classes.Classes.IMessage.class,
+              "hasMore_",
+            };
+            java.lang.String info =
+                "\u0000\u0002\u0000\u0000\u0001\u0002\u0002\u0000\u0001\u0000\u0001\u001b\u0002\u0007" +
+                "";
+            return newMessageInfo(DEFAULT_INSTANCE, info, objects);
+        }
+        // fall through
+        case GET_DEFAULT_INSTANCE: {
+          return DEFAULT_INSTANCE;
+        }
+        case GET_PARSER: {
+          com.google.protobuf.Parser<lingcat.methods.Methods.Search_Chat_Messages_Response> parser = PARSER;
+          if (parser == null) {
+            synchronized (lingcat.methods.Methods.Search_Chat_Messages_Response.class) {
+              parser = PARSER;
+              if (parser == null) {
+                parser =
+                    new DefaultInstanceBasedParser<lingcat.methods.Methods.Search_Chat_Messages_Response>(
+                        DEFAULT_INSTANCE);
+                PARSER = parser;
+              }
+            }
+          }
+          return parser;
+      }
+      case GET_MEMOIZED_IS_INITIALIZED: {
+        return (byte) 1;
+      }
+      case SET_MEMOIZED_IS_INITIALIZED: {
+        return null;
+      }
+      }
+      throw new UnsupportedOperationException();
+    }
+
+
+    // @@protoc_insertion_point(class_scope:lingcat.methods.Search_Chat_Messages_Response)
+    private static final lingcat.methods.Methods.Search_Chat_Messages_Response DEFAULT_INSTANCE;
+    static {
+      Search_Chat_Messages_Response defaultInstance = new Search_Chat_Messages_Response();
+      // New instances are implicitly immutable so no need to make
+      // immutable.
+      DEFAULT_INSTANCE = defaultInstance;
+      com.google.protobuf.GeneratedMessageLite.registerDefaultInstance(
+        Search_Chat_Messages_Response.class, defaultInstance);
+    }
+
+    public static lingcat.methods.Methods.Search_Chat_Messages_Response getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static volatile com.google.protobuf.Parser<Search_Chat_Messages_Response> PARSER;
+
+    public static com.google.protobuf.Parser<Search_Chat_Messages_Response> parser() {
+      return DEFAULT_INSTANCE.getParserForType();
+    }
+  }
+
   public interface Query_Chat_Info_RequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:lingcat.methods.Query_Chat_Info_Request)
       com.google.protobuf.MessageLiteOrBuilder {

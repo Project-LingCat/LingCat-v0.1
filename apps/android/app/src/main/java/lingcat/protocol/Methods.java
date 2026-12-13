@@ -35,6 +35,8 @@ public class Methods {
     public static final int Review_Join_Request_Response = 0xc7;
     public static final int Join_Requests_Changed_Event = 0xc8;
     public static final int Join_Request_Reviewed_Event = 0xc9;
+    public static final int Search_Chat_Messages_Request = 0xca;
+    public static final int Search_Chat_Messages_Response = 0xcb;
     public static final int Request_File_Upload_Request = 0x9;
     public static final int Request_File_Upload_Response = 0x10;
     public static final int Authorize_Request = 0x11;

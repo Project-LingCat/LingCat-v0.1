@@ -126,6 +126,9 @@ export default class Methods {
     static Join_Requests_Changed_Event = 0xc8
     static Join_Request_Reviewed_Event = 0xc9
 
+    static Search_Chat_Messages_Request = 0xca
+    static Search_Chat_Messages_Response = 0xcb
+
     static Get_Online_Status_Request = 0x9e
     static Get_Online_Status_Response = 0x9f
 

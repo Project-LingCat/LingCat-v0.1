@@ -133,6 +133,54 @@ case Methods.Get_Chat_Messages_Request: {
                 }))
                 break
             }
+case Methods.Search_Chat_Messages_Request: {
+                const data = LingCatProto.methods.Search_Chat_Messages_Request.decode(mPackage.data)
+                const user_id = (await TokenManager.verifyAccessToken(data.accessToken)).user_id
+                const chat_id = data.chatId || undefined
+                const query = data.query?.trim() ?? ''
+                if (!query) {
+                    return sendPackage(Package.encode({
+                        method_id: Methods.Search_Chat_Messages_Response,
+                        flags: 0,
+                        data: LingCatProto.methods.Search_Chat_Messages_Response.encode({
+                            messages: [],
+                            hasMore: false,
+                        }).finish()
+                    }))
+                }
+                if (query.length > 200) {
+                    return sendError(sendPackage, mPackage.method_id, '搜索关键词过长', Code.Bad_Request)
+                }
+                if (chat_id && !await UserChatLinker.isUserChatLinked(user_id, chat_id)) {
+                    return sendError(sendPackage, mPackage.method_id, '用户不属于此对话', Code.Forbidden)
+                }
+
+                const result = await MessageDataBase.search(user_id, query, {
+                    chat_id,
+                    limit: data.limit || 30,
+                    offset: data.offset || 0,
+                })
+                sendPackage(Package.encode({
+                    method_id: Methods.Search_Chat_Messages_Response,
+                    flags: 0,
+                    data: LingCatProto.methods.Search_Chat_Messages_Response.encode({
+                        messages: result.messages.map((v) => ({
+                            id: v.id,
+                            chatId: v.chat_id,
+                            senderUserId: v.sender_user_id,
+                            text: v.text,
+                            time: v.time,
+                            system: v.system,
+                            entities: v.entities ?? [],
+                            editedAt: v.edited_at,
+                            clientMessageId: v.client_message_id,
+                            recalledAt: v.recalled_at,
+                        })),
+                        hasMore: result.hasMore,
+                    }).finish()
+                }))
+                break
+            }
             // 获取我的所有对话
 case Methods.Edit_Chat_Message_Request: {
                 const data = LingCatProto.methods.Edit_Chat_Message_Request.decode(mPackage.data)

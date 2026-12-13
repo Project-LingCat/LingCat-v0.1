@@ -1,4 +1,4 @@
-import { Code, type IMessageEntity } from 'lingcat-protocol'
+import { Code, type IMessage, type IMessageEntity } from 'lingcat-protocol'
 import { db } from "../../../core/database/db.ts"
 import { randomUUID } from 'node:crypto'
 import { type AppendResult, type MessageSummary, type NewMessage } from './MessageStore.ts'
@@ -86,6 +86,34 @@ export default class MessageDataBase {
             after: options.after ?? undefined,
             limit: options.limit || 20,
         })
+    }
+
+    static async search(user_id: string, query: string, options: { chat_id?: string, limit?: number, offset?: number }) {
+        const limit = Math.max(1, Math.min(options.limit ?? 30, 100))
+        const offset = Math.max(0, Math.min(options.offset ?? 0, 10000))
+        const escaped = query.toLowerCase().replace(/[\\%_]/g, ch => '\\' + ch)
+        const pattern = `%${escaped}%`
+        const statement = db('Messages as m')
+            .join('ChatMembers as cm', 'm.chat_id', 'cm.chat_id')
+            .where('cm.user_id', user_id)
+            .whereRaw("lower(m.text) LIKE ? ESCAPE '\\'", [pattern])
+            .orderBy([{ column: 'm.time', order: 'desc' }, { column: 'm.id', order: 'desc' }])
+            .offset(offset)
+            .limit(limit + 1)
+            .select('m.*')
+        if (options.chat_id) statement.where('m.chat_id', options.chat_id)
+
+        const rows = await statement as any[]
+        const hasMore = rows.length > limit
+        const page = rows.slice(0, limit).map((row) => ({
+            ...row,
+            id: Number(row.id),
+            time: Number(row.time),
+            entities: (() => {
+                try { return JSON.parse(String(row.entities ?? '[]')) as IMessageEntity[] } catch { return [] }
+            })(),
+        })) as IMessage[]
+        return { messages: page, hasMore }
     }
 
     static async editText(chat_id: string, id: number, text: string, entities?: IMessageEntity[]) {

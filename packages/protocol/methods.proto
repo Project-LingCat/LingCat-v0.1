@@ -255,6 +255,19 @@ message Get_Chat_Messages_Response {
     optional uint32 next_cursor = 3;
 }
 
+message Search_Chat_Messages_Request {
+    string access_token = 1;
+    optional string chat_id = 2;
+    string query = 3;
+    optional uint32 limit = 4;
+    optional uint32 offset = 5;
+}
+
+message Search_Chat_Messages_Response {
+    repeated lingcat.classes.IMessage messages = 1;
+    bool has_more = 2;
+}
+
 message Query_Chat_Info_Request {
     string access_token = 1;
     string chat_id = 2;
