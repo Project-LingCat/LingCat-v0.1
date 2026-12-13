@@ -660,6 +660,21 @@ internal sealed partial class MainWindowView : Grid
         }
     }
 
+    private void OpenSearchSelection(ChatSearchSelection selection)
+    {
+        var chat = _chats.Find(item => item.Id == selection.Chat.Id) ?? ChatService.ToSummary(selection.Chat);
+        _selectedChatId = chat.Id;
+        _chatList?.SelectChat(chat.Id);
+        _chatPage?.SetChat(chat);
+        if (selection.MessageId is { } messageId)
+        {
+            _ = JumpToMessageAsync(chat, messageId);
+            return;
+        }
+        if (!chat.HistoryInitialized || (!chat.InHistoryWindow && chat.LastMessageId > (chat.Messages.LastOrDefault()?.Id ?? 0)))
+            _ = LoadHistoryAsync(chat);
+    }
+
     private void OpenChatById(string chatId)
     {
         if (_chats.Find(chat => chat.Id == chatId) is not { } chat) return;
@@ -734,8 +749,8 @@ internal sealed partial class MainWindowView : Grid
         };
         sidebar.SearchChatsRequested += () =>
         {
-            if (FindVisualRoot() is Window owner && ChatDiscoveryDialog.Search(owner, _auth) is { } chat)
-                ShowChatProfile(_chats.Find(item => item.Id == chat.Id) ?? ChatService.ToSummary(chat));
+            if (FindVisualRoot() is Window owner && ChatDiscoveryDialog.Search(owner, _auth) is { } result)
+                OpenSearchSelection(result);
         };
         chatList.ChatSelected += chat =>
         {

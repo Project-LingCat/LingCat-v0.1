@@ -71,6 +71,37 @@ public static class MessageApi
             response.HasNextCursor ? response.NextCursor : null);
     }
 
+    public sealed record SearchChatMessagesOptions(
+        string AccessToken,
+        string Query,
+        string? ChatId = null,
+        uint Limit = 30,
+        uint Offset = 0,
+        int TimeoutMs = 20000);
+
+    public sealed record MessageSearchPage(IReadOnlyList<Message> Messages, bool HasMore);
+
+    /// <summary>搜索当前用户可见的消息；不传 ChatId 时跨会话搜索。</summary>
+    public static async Task<MessageSearchPage> SearchChatMessagesAsync(
+        LingCatClient client,
+        SearchChatMessagesOptions options)
+    {
+        var request = new ProtoMethods.Search_Chat_Messages_Request
+        {
+            AccessToken = options.AccessToken,
+            Query = options.Query,
+            Limit = options.Limit,
+            Offset = options.Offset,
+        };
+        if (!string.IsNullOrWhiteSpace(options.ChatId)) request.ChatId = options.ChatId;
+        var response = await client.InvokeAndDecodeAsync(
+            Methods.Search_Chat_Messages_Request,
+            request,
+            ProtoMethods.Search_Chat_Messages_Response.Parser,
+            options.TimeoutMs).ConfigureAwait(false);
+        return new MessageSearchPage(response.Messages.Select(ProtoMapping.ToMessage).ToArray(), response.HasMore);
+    }
+
     public sealed record SendChatMessageOptions(
         string AccessToken,
         string ChatId,

@@ -208,15 +208,32 @@ class ChatViewModel : ViewModel() {
             _uiState.value = _uiState.value.copy(isSearching = true)
             try {
                 val chatId = currentChatId ?: return@launch
-                val results = withContext(Dispatchers.IO) {
-                    messageDao.searchMessages(chatId, keyword)
+                val client = LingCatClientManager.currentClient
+                val token = LingCatClientManager.currentToken
+                val results = if (client != null && token != null) {
+                    withContext(Dispatchers.IO) {
+                        MessageApi.searchChatMessages(client, token, chatId, keyword, 50, 0)
+                    }
+                } else {
+                    withContext(Dispatchers.IO) {
+                        messageDao.searchMessages(chatId, keyword).map { it.toIMessage() }
+                    }
                 }
                 _uiState.value = _uiState.value.copy(
-                    searchResults = results.map { it.toIMessage() },
+                    searchResults = results,
                     isSearching = false
                 )
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(isSearching = false)
+                try {
+                    val chatId = currentChatId ?: return@launch
+                    val local = withContext(Dispatchers.IO) { messageDao.searchMessages(chatId, keyword) }
+                    _uiState.value = _uiState.value.copy(
+                        searchResults = local.map { it.toIMessage() },
+                        isSearching = false,
+                    )
+                } catch (_: Exception) {
+                    _uiState.value = _uiState.value.copy(isSearching = false)
+                }
             }
         }
     }

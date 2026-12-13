@@ -104,8 +104,8 @@ internal sealed class SidebarView
         }
 
         return new StackPanel().Spacing(4).Margin(0, 12, 0, 0).HorizontalAlignment(HorizontalAlignment.Center)
-            .Children(ActionButton("ic_add.svg", "打开对话", () => OpenChatRequested?.Invoke()),
-                ActionButton("ic_search.svg", "搜索对话", () => SearchChatsRequested?.Invoke()),
+            .Children(ActionButton("ic_search.svg", "搜索", () => SearchChatsRequested?.Invoke()),
+                ActionButton("ic_add.svg", "打开对话", () => OpenChatRequested?.Invoke()),
                 CreateNotificationNavItem());
     }
 

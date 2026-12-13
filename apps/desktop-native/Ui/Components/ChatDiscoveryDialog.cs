@@ -7,6 +7,8 @@ using MewUI.Material.Controls;
 
 namespace LingCat_Desktop.Ui.Components;
 
+internal sealed record ChatSearchSelection(Chat Chat, uint? MessageId = null);
+
 internal static class ChatDiscoveryDialog
 {
     public static Chat? Open(Window owner, AuthSession auth)
@@ -55,15 +57,15 @@ internal static class ChatDiscoveryDialog
         return selected;
     }
 
-    public static Chat? Search(Window owner, AuthSession auth)
+    public static ChatSearchSelection? Search(Window owner, AuthSession auth)
     {
-        var window = new Window { Title = "搜索对话", StartupLocation = WindowStartupLocation.CenterOwner, Padding = Thickness.Zero };
+        var window = new Window { Title = "搜索", StartupLocation = WindowStartupLocation.CenterOwner, Padding = Thickness.Zero };
         window.Resizable(500, 470, 360, 300, 850, 750);
-        var input = new MaterialSearchBar { Variant = MaterialTextFieldVariant.Outlined, Placeholder = "搜索对话标题、标识符或用户...", ClearButtonText = "清除" };
-        var feedback = ProfileDialog.Text("输入关键词查找对话", 12, UiTheme.TextSecondary);
+        var input = new MaterialSearchBar { Variant = MaterialTextFieldVariant.Outlined, Placeholder = "搜索对话或消息...", ClearButtonText = "清除" };
+        var feedback = ProfileDialog.Text("输入关键词查找对话或消息", 12, UiTheme.TextSecondary);
         var results = new StackPanel().Spacing(4);
         var progress = new MaterialProgressBar { IsVisible = false, Height = 4 };
-        Chat? selected = null;
+        ChatSearchSelection? selected = null;
         int revision = 0;
         bool closed = false;
         window.Closed += () => closed = true;
@@ -78,7 +80,7 @@ internal static class ChatDiscoveryDialog
             bool searching = keyword.Length != 0;
             progress.IsVisible = progress.IsIndeterminate = searching;
             feedback.Foreground = UiTheme.TextSecondary;
-            feedback.Text = searching ? "正在搜索…" : "输入关键词查找对话";
+            feedback.Text = searching ? "正在搜索…" : "输入关键词查找对话或消息";
             if (!searching) return;
 
             await Task.Delay(300).ConfigureAwait(false);
@@ -91,15 +93,33 @@ internal static class ChatDiscoveryDialog
         async Task FetchAsync(string keyword, int request)
         {
             IReadOnlyList<Chat> chats;
-            try { chats = await ChatApi.SearchMyChatsAsync(auth.Client, new(auth.Stored.Token, keyword, Limit: 100)).ConfigureAwait(false); }
+            MessageApi.MessageSearchPage messagePage;
+            try
+            {
+                chats = await ChatApi.SearchMyChatsAsync(auth.Client, new(auth.Stored.Token, keyword, Limit: 100)).ConfigureAwait(false);
+                messagePage = await MessageApi.SearchChatMessagesAsync(auth.Client,
+                    new MessageApi.SearchChatMessagesOptions(auth.Stored.Token, keyword, Limit: 50)).ConfigureAwait(false);
+            }
             catch (Exception ex)
             {
                 UiThread.Post(() => Complete(request, $"搜索失败：{ex.Message}", error: true));
                 return;
             }
+
+            var messageChats = new Dictionary<string, Chat>();
+            foreach (var chatId in messagePage.Messages.Select(message => message.ChatId).Distinct())
+            {
+                try
+                {
+                    messageChats[chatId] = await ChatApi.QueryChatInfoAsync(auth.Client, new(auth.Stored.Token, chatId)).ConfigureAwait(false);
+                }
+                catch { }
+            }
+
             UiThread.Post(() =>
             {
-                if (!Complete(request, chats.Count == 0 ? "没有找到匹配的对话" : $"找到 {chats.Count} 个对话")) return;
+                int total = chats.Count + messagePage.Messages.Count;
+                if (!Complete(request, total == 0 ? "没有找到匹配结果" : $"找到 {chats.Count} 个对话、{messagePage.Messages.Count} 条消息")) return;
                 foreach (var chat in chats)
                 {
                     var summary = ChatService.ToSummary(chat);
@@ -111,7 +131,24 @@ internal static class ChatDiscoveryDialog
                     var avatar = new UserAvatar(chat.AvatarFileHash, auth, 36).Root;
                     var row = new Grid().Columns("Auto,*").Children(avatar.VerticalAlignment(VerticalAlignment.Center).GridPosition(0, 0),
                         new StackPanel().Spacing(2).Children(title, snippet).Margin(10, 0, 0, 0).GridPosition(0, 1));
-                    results.Add(new TextButton { Content = row }.Padding(8, 4).OnClick(() => { selected = chat; window.Close(); }));
+                    results.Add(new TextButton { Content = row }.Padding(8, 4).OnClick(() => { selected = new ChatSearchSelection(chat); window.Close(); }));
+                }
+                foreach (var message in messagePage.Messages)
+                {
+                    if (!messageChats.TryGetValue(message.ChatId, out var chat)) continue;
+                    var summary = ChatService.ToSummary(chat);
+                    var title = ProfileDialog.Text($"{auth.Profiles.ChatTitle(summary)} · {message.Text.ReplaceLineEndings(" ")}");
+                    var snippet = ProfileDialog.Text($"{message.SenderUserId ?? "未知用户"} · {DateTimeOffset.FromUnixTimeMilliseconds((long)message.Time).ToLocalTime():yyyy-MM-dd HH:mm}", 12, UiTheme.TextSecondary);
+                    title.TextWrapping = snippet.TextWrapping = TextWrapping.NoWrap;
+                    title.TextTrimming = snippet.TextTrimming = TextTrimming.CharacterEllipsis;
+                    var avatar = new UserAvatar(chat.AvatarFileHash, auth, 36).Root;
+                    var row = new Grid().Columns("Auto,*").Children(avatar.VerticalAlignment(VerticalAlignment.Center).GridPosition(0, 0),
+                        new StackPanel().Spacing(2).Children(title, snippet).Margin(10, 0, 0, 0).GridPosition(0, 1));
+                    results.Add(new TextButton { Content = row }.Padding(8, 4).OnClick(() =>
+                    {
+                        selected = new ChatSearchSelection(chat, message.Id);
+                        window.Close();
+                    }));
                 }
             });
         }

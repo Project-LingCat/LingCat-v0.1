@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
@@ -65,6 +66,7 @@ fun ChatListScreen(
     var addMenuExpanded by remember { mutableStateOf(false) }
     var showOpenChatDialog by rememberSaveable { mutableStateOf(false) }
     var showCreateGroupDialog by rememberSaveable { mutableStateOf(false) }
+    var showGlobalSearch by rememberSaveable { mutableStateOf(false) }
 
     // 全部对话与收藏对话共用同一份数据，只保留“只看收藏”一个筛选。
     var showFavourites by rememberSaveable { mutableStateOf(false) }
@@ -93,6 +95,9 @@ fun ChatListScreen(
             TopAppBar(
                 title = { Text(LingCatClientManager.currentServer?.siteTitle ?: "LingCat") },
                 actions = {
+                    IconButton(onClick = { showGlobalSearch = true }) {
+                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.global_search))
+                    }
                     Box {
                         IconButton(onClick = { addMenuExpanded = true }) {
                             Icon(Icons.Default.Add, contentDescription = stringResource(R.string.chat_list_add))
@@ -254,6 +259,16 @@ fun ChatListScreen(
     // ==========================================
     // 打开对话 / 创建群组
     // ==========================================
+    if (showGlobalSearch) {
+        GlobalSearchDialog(
+            onDismiss = { showGlobalSearch = false },
+            onOpenChat = { chatId ->
+                showGlobalSearch = false
+                onChatClick(chatId)
+            },
+        )
+    }
+
     if (showOpenChatDialog) {
         OpenChatDialog(
             state = uiState.openChat,

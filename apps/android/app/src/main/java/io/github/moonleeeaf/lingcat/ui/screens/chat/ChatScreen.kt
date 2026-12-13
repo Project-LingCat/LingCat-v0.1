@@ -386,6 +386,12 @@ fun ChatScreen(
         if (anchorScrollSettled && isAtBottom) viewModel.markCurrentChatRead()
     }
 
+    LaunchedEffect(chatId, uiState.isLoading, uiState.isMember) {
+        if (uiState.isLoading || !uiState.isMember) return@LaunchedEffect
+        val target = ChatNavigationTarget.consume(chatId) ?: return@LaunchedEffect
+        viewModel.jumpToMessage(target, listState)
+    }
+
     val shouldLoadMore by remember {
         derivedStateOf {
             val layoutInfo = listState.layoutInfo

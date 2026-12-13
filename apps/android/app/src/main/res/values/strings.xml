@@ -125,6 +125,14 @@
     <string name="chat_saved_to_downloads">已保存到 Download/LingCat</string>
     <string name="chat_search_empty">没有找到相关消息</string>
     <string name="chat_search_hint">搜索聊天记录...</string>
+    <string name="global_search">搜索</string>
+    <string name="global_search_chats">对话</string>
+    <string name="global_search_messages">消息</string>
+    <string name="global_search_chat_hint">搜索对话标题、标识符或用户...</string>
+    <string name="global_search_message_hint">搜索消息内容...</string>
+    <string name="global_search_empty">没有找到匹配结果</string>
+    <string name="global_search_failed">搜索失败</string>
+    <string name="global_search_message_from">%1$s · %2$s</string>
     <string name="chat_send_failed_retry">发送失败，点击重试</string>
     <string name="chat_settings_allow_join">允许加入</string>
     <string name="chat_settings_allow_join_desc">允许其他用户通过对话 ID 或标识符加入</string>

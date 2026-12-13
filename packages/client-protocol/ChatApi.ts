@@ -302,6 +302,58 @@ export default class ChatApi {
             timeout,
         })).data)
     }
+    /** 搜索当前用户可见的消息；不传 chat_id 时跨会话搜索。 */
+    static async searchChatMessages(client: LingCatClient, {
+        access_token,
+        query,
+        chat_id,
+        limit,
+        offset,
+        timeout,
+    }: {
+        access_token: string
+        query: string
+        chat_id?: string
+        limit?: number
+        offset?: number
+        timeout?: number
+    }) {
+        const response = decodeOrThrow<LingCatProto.methods.Search_Chat_Messages_Response>(
+            LingCatProto.methods.Search_Chat_Messages_Response,
+            (await client.invoke({
+                method_id: Methods.Search_Chat_Messages_Request,
+                data: LingCatProto.methods.Search_Chat_Messages_Request.encode({
+                    accessToken: access_token,
+                    chatId: chat_id,
+                    query,
+                    limit,
+                    offset,
+                }).finish(),
+                timeout,
+            })).data,
+        )
+        return {
+            messages: (response.messages ?? []).map(message => ({
+                id: message.id ?? 0,
+                chat_id: message.chatId ?? '',
+                sender_user_id: message.senderUserId,
+                system: message.system,
+                text: message.text ?? '',
+                time: Number(message.time ?? 0),
+                entities: (message.entities ?? []).map(e => ({
+                    type: e.type as IMessageEntity['type'],
+                    offset: e.offset ?? 0,
+                    length: e.length ?? 0,
+                    data: e.data ?? undefined,
+                })),
+                edited_at: message.editedAt == null ? undefined : Number(message.editedAt),
+                client_message_id: message.clientMessageId,
+                recalled_at: message.recalledAt == null ? undefined : Number(message.recalledAt),
+            })) as IMessage[],
+            has_more: response.hasMore ?? false,
+        }
+    }
+
     /**
      * 更新群设置（JSON 格式）
      * @param client
