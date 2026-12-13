@@ -149,9 +149,9 @@ export default function ChatSearchDialog({ ref, onClose }: ChatSearchDialogProps
 
     return (
         <mdui-dialog ref={ref as any} close-on-overlay-click close-on-esc headline="搜索">
-            <div style={{ display: 'flex', gap: '6px', marginBottom: '8px' }}>
-                <mdui-button variant={mode === 'chats' ? 'filled' : 'text'} onClick={() => setMode('chats')}>对话</mdui-button>
-                <mdui-button variant={mode === 'messages' ? 'filled' : 'text'} onClick={() => setMode('messages')}>消息</mdui-button>
+            <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+                <mdui-chip variant="filter" selectable selected={mode === 'chats'} onClick={() => setMode('chats')}>对话</mdui-chip>
+                <mdui-chip variant="filter" selectable selected={mode === 'messages'} onClick={() => setMode('messages')}>消息</mdui-chip>
             </div>
             <mdui-text-field
                 variant="outlined"
