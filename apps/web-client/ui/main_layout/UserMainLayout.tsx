@@ -353,7 +353,7 @@ export function UserMainLayout({ children }: { children: React.ReactNode }) {
             // ============================================================
             //  4. 浏览器系统通知 (Notification)
             // ============================================================
-            if (Notification.permission === 'granted'/*  && document.visibilityState === 'hidden' */) {
+            if (typeof Notification !== 'undefined' && Notification.permission === 'granted'/*  && document.visibilityState === 'hidden' */) {
                 const senderId = msg.senderUserId
                 const sender = senderId ? await ProfileCache.queryUserInfo(senderId) : null
                 const senderName = senderId ? (RemarksCache.get(senderId) || sender?.nickname || sender?.username || senderId) : '未知'

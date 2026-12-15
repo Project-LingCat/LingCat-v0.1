@@ -19,6 +19,7 @@ import getFileUrl from '../../lib/getFileUrl.ts'
 import default_avatar from '../../default_avatar.png'
 import StickerPanel, { type StickerPick } from './StickerPanel.tsx'
 import { buildStickerText } from '../../lib/sticker.ts'
+import randomUUID from '../../lib/randomUUID.ts'
 
 // ============================================================
 //                  contenteditable 光标 / @提及 工具
@@ -476,7 +477,7 @@ export const MessageInput = React.forwardRef<MessageInputHandle, MessageInputPro
                         chat_id: chatId,
                         text: sendText,
                         entities: sendEntities,
-                        client_message_id: crypto.randomUUID(),
+                        client_message_id: randomUUID(),
                     })
                 }
 
